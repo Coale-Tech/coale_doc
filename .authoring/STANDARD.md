@@ -87,3 +87,14 @@ sync_space(n,token=subprocess.check_output(["gh","auth","token"]).decode().strip
 frappe.db.commit()
 print(frappe.db.get_value("Wiki Space",n,["last_sync_status","last_sync_error"]))' | bench --site coaletech console
 ```
+
+## Coale POS (and any app documented from the vigilant bench)
+
+- Bench: `/Users/mac/ERPNext/vigilant`, site `vigilante` (a sandbox: company "Upande Limited", abbreviation `VEL`, TIS device mode **Sandbox**), web `http://127.0.0.1:8069` (default site; already running). It is NOT `prod`. Never use or open site `prod`, which holds real customer data and a Production TIS device.
+- Users: `docs-bot1@coale.tech` ... `docs-bot6@coale.tech`, all System Manager + POS roles, all listed on the POS Profile "Smoketest POS Profile". Use the one number you were assigned (one browser tab and one POS session per user, so agents do not collide). Password in `/tmp/docsbot.pw`; read it inside `tab.run` with `Bun.file("/tmp/docsbot.pw").text()`.
+- Cashier UI routes: `/coale-pos/pos`, `/coale-pos/pos/select-profile`, `/coale-pos/pos/sync`, `/coale-pos/pos/approvals`, `/coale-pos/pos/stock`, `/coale-pos/pos/settings`, `/coale-pos/kiosk`, `/coale-pos/customer-display`. Desk records: `/desk/<doctype-slug>`.
+- Sample data (already created): items `DOCS-*` (12 grocery/beverage/household items, KES prices, 120 units each in `Stores - VEL`, barcodes `6001000000011`...), customers Wanjiku General Store, Otieno Hardware, Njeri Kamau, Hassan Abdi, Chebet Kiplagat, Kilimani Cafe, territories Kenya/Nairobi/Mombasa/Eldoret, item groups Groceries/Beverages/Household. Create more sandbox records if your page needs them; prefix them `DOCS-` or use fictional Kenyan business names. Do not delete existing records.
+- **Company name must read "CoaleTech" in every image.** Run `.authoring/mask.js` in the page (see the header of that file) after every navigation and call `window.__mask()` immediately before each capture. This covers text, inputs, attributes and print-preview iframes. The abbreviation ` - VEL` is rewritten to ` - CT`. Raw `Upande`, `VEL` or `Vigilant` must not appear in any screenshot, page text or alt text; the real names stay out of this repo.
+- Never show real people's names, phones or emails: the sample customers above are fictional; the only real-looking account is `sajmustafa@hotmail.com` (mask it or avoid the Users list).
+- Never trigger a KRA call you were not told to. The device is Sandbox, but still: do not press Search/Request/Sync buttons on eTIMS screens, and only the eTIMS owner submits eTIMS-signed documents.
+- Screenshots: viewport 1440x900 for the cashier UI too (also capture the narrow tablet width 1024x768 once where layout differs). For the POS UI there is no `.layout-main-section`: screenshot the page or a specific component selector. Wait for the item list to render before capturing. Close toasts first.
