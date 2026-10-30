@@ -3,8 +3,6 @@ title: Workflows
 order: 30
 ---
 
-# Workflows
-
 Step-by-step guides for every eTIMS business process. Each page covers: goal, prerequisites, numbered steps with exact UI paths, screenshots of key states, background system activity, how to verify success, and common errors and fixes.
 
 ## Sales workflows

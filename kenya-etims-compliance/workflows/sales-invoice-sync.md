@@ -3,8 +3,6 @@ title: Sales Invoice Sync
 order: 10
 ---
 
-# Sales Invoice Sync
-
 This page explains how a standard ERPNext Sales Invoice is picked up by the eTIMS app, assigned a KRA fiscal invoice number, transmitted to the Kenya Revenue Authority, and updated with the resulting receipt data. The mechanism is identical whether the company is VAT-registered or not.
 
 ## Goal

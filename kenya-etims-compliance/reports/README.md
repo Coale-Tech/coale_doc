@@ -3,8 +3,6 @@ title: Reports
 order: 50
 ---
 
-# Reports
-
 The app ships nine Script Reports that surface eTIMS compliance data directly from the Frappe database. All reports are read-only; they query submitted documents and eTIMS-specific fields added by the app's custom fields.
 
 | Report | Purpose | Section |

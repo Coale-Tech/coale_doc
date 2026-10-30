@@ -3,8 +3,6 @@ title: eTIMS Purchase Register Entry
 order: 90
 ---
 
-# eTIMS Purchase Register Entry
-
 ## Purpose
 
 An **eTIMS Purchase Register Entry** is one purchase as KRA records it (a header only, with no items). The scheduled job `tasks.fetch_purchase_transactions` writes these entries, and the [reconciliation](../workflows/kra-purchase-pull.md#reconciliation) process matches them against your submitted Purchase Invoices.

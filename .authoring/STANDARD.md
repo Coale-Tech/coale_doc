@@ -22,6 +22,8 @@ Document what the application actually does, verified against its source and a r
 
 Each folder has a `README.md` (with `title:` and `order:` front matter) that introduces the section and links its pages. Section `order` values: getting-started 20, workflows 30, reference 40, reports 50, administration 60, developer 70; the app `README.md` is 10. Page `order` inside a section increments by 10. No numeric prefixes in file or folder names: they leak into URLs.
 
+Do not start a page body with a `# H1`: Wiki renders `title:` as the page heading, so an H1 duplicates it. Start with a lead paragraph, then `##` sections.
+
 ## Page front matter
 
 ```

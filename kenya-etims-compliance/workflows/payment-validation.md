@@ -3,8 +3,6 @@ title: Payment Validation
 order: 60
 ---
 
-# Payment Validation
-
 Payment Validation stops a **Payment Entry** from being submitted while it pays a Purchase Invoice that has not been verified through the [Invoice Checker](./invoice-checker.md). The check runs on the Payment Entry `before_submit` event (`custom_methods.payment_entry.validate_payment_for_etims_invoice`). Three switches in [eTIMS Settings](../getting-started/etims-settings.md) control it.
 
 ## Goal

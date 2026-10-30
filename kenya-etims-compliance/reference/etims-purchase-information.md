@@ -3,8 +3,6 @@ title: eTIMS Purchase Information
 order: 80
 ---
 
-# eTIMS Purchase Information
-
 ## Purpose
 
 **eTIMS Purchase Information** is the screen you use to pull purchases (other taxpayers' sales to you) from KRA on demand. You pick a start date and time and click **Search Purchases**. Each purchase KRA returns becomes an [eTIMS Purchase Invoice](etims-purchase-invoice.md). See [KRA purchase pull](../workflows/kra-purchase-pull.md) for the full procedure.

@@ -3,8 +3,6 @@ title: eTIMS Branch Item
 order: 50
 ---
 
-# eTIMS Branch Item
-
 `eTIMS Branch Item` is the child table behind the **Branch Details** table (`branch_details_tab`) on [eTIMS Branch Information](etims-branch-information.md). Each row is one branch returned by KRA `selectBhfList`. The search procedure is described on the parent page.
 
 ## Source discrepancy

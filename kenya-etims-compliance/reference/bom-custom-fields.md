@@ -3,8 +3,6 @@ title: BOM custom fields
 order: 10
 ---
 
-# BOM custom fields
-
 The app adds an eTIMS item code, a sync flag and a **Save Item Composition** button to **BOM**, and an eTIMS item code and sync flag to each **BOM Item** row. These fields are not fixtures. They ship as `custom/*.json` files (`sync_on_migrate: 1`), so `bench migrate` creates or updates them. The tables below are generated from those files, in `idx` order.
 
 ![Cost Allocation / Process Loss section of a submitted BOM showing Updated to eTIMS and the Save Item Composition button](../images/bom-sync-02-bom-etims-section-submitted.png)

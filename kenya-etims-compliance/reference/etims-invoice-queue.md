@@ -3,8 +3,6 @@ title: eTIMS Invoice Queue
 order: 170
 ---
 
-# eTIMS Invoice Queue
-
 The **eTIMS Invoice Queue** is the persistence layer for asynchronous KRA submissions. Every Sales Invoice, Purchase Invoice, and Stock Entry that is marked for eTIMS sync gets exactly one queue entry per submission attempt. The queue decouples the Frappe submit transaction from the KRA network call and provides retry, visibility, and audit trail.
 
 ## Screenshot

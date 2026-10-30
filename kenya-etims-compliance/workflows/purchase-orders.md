@@ -3,8 +3,6 @@ title: Purchase orders
 order: 70
 ---
 
-# Purchase orders
-
 ## Goal
 
 Track a Purchase Order locally from order, to invoice, to payment for audit purposes. Purchase Orders are **not** sent to KRA. This feature exists only as server API functions in `custom_methods/purchase_order.py`. No hook, form script or button calls them, and the Purchase Order form has no eTIMS button. You run them from code, the System Console, or an API client.

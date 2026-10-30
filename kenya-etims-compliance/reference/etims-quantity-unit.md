@@ -3,8 +3,6 @@ title: eTIMS Quantity Unit
 order: 280
 ---
 
-# eTIMS Quantity Unit
-
 KRA quantity unit codes (class "Quantity Unit" in KRA's code list). The Item field **Default Quantity Unit** (`custom_default_quantity_unit`) links here. When an item is sent to KRA, `get_item_qty_unit_codes` in `custom_methods/item.py` loads the linked record and sends its `etims_code` (for example `U`). Open it from **Master Data > eTIMS Quantity Unit** in the eTIMS sidebar.
 
 ![eTIMS Quantity Unit list](../images/etims-quantity-unit-01-list.png)

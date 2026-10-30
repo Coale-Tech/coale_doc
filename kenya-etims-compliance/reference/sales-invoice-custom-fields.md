@@ -3,8 +3,6 @@ title: Sales Invoice — eTIMS Custom Fields
 order: 410
 ---
 
-# Sales Invoice — eTIMS Custom Fields
-
 The `kenya_etims_compliance` app adds custom fields to the stock ERPNext **Sales Invoice** DocType. These fields are installed as fixtures (`fixtures/custom_field.json` and database records created during install). They appear in the Sales Invoice form and are populated by the app's hooks and background workers.
 
 This page documents only the eTIMS-relevant custom fields. Other custom fields visible on your site (e.g. `lease_information`, `job_card`, `shopify_order_id`, `workflow_state`) were added by other modules or apps and are out of scope.

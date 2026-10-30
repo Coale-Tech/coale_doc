@@ -3,8 +3,6 @@ title: Tax Branch Office
 order: 440
 ---
 
-# Tax Branch Office
-
 A KRA branch ID (`bhfId`, for example `00` for the head office) as a record. Other records link to it:
 
 - the `User Permission` that assigns a user to a branch;

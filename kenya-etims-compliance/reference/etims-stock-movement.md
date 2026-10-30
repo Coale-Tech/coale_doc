@@ -3,8 +3,6 @@ title: eTIMS Stock Movement
 order: 350
 ---
 
-# eTIMS Stock Movement
-
 `eTIMS Stock Movement` stores one stock movement as KRA recorded it: a stored-and-released (SAR) number, the counterparty TIN and branch, totals and item lines. Records are created by **Search Stock Movement** on [eTIMS Stock Information](etims-stock-information.md). Open the list from **eTIMS → Transactions → Stock Movement**.
 
 ![eTIMS Stock Movement sandbox record (hand-entered sample, not from KRA) with totals and one Stock Movement Items row](../images/etims-stock-movement-01-form.png)

@@ -3,8 +3,6 @@ title: Administration
 order: 60
 ---
 
-# Administration
-
 This section covers day-to-day operation and monitoring of the eTIMS compliance system for system administrators and eTIMS Administrators.
 
 ![eTIMS Compliance workspace showing dashboard charts and quick actions](../images/administration-readme-01-workspace.png)

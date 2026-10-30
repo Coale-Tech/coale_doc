@@ -3,8 +3,6 @@ title: Architecture
 order: 10
 ---
 
-# Architecture
-
 ## Module map
 
 The app is organised as a single Frappe app with the following Python package structure:

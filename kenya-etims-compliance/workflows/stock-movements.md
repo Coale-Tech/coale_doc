@@ -3,8 +3,6 @@ title: Stock Movements
 order: 20
 ---
 
-# Stock Movements
-
 ## Goal
 
 Report stock that enters or moves between branches to KRA. When you submit a **Stock Entry** with **Send Stock Info to eTIMS** ticked, the app:

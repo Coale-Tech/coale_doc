@@ -3,8 +3,6 @@ title: eTIMS Reconciliation Log
 order: 290
 ---
 
-# eTIMS Reconciliation Log
-
 eTIMS Reconciliation Log is a summary record of one purchase-reconciliation run. Each run writes a new log with the counts and the match rate. See [Reconciliation](../administration/reconciliation.md) for the run itself.
 
 ![eTIMS Reconciliation Log list: one log per daily run](../images/etims-reconciliation-log-01-list.png)

@@ -3,8 +3,6 @@ title: Receipts and QR Codes
 order: 40
 ---
 
-# Receipts and QR Codes
-
 After KRA accepts a Sales Invoice submission, the app generates two outputs: a **receipt signature** (and associated control-unit data) stored on the Sales Invoice, and a **QR code PNG** attached to the invoice and encoded into all printed formats. This page covers both the A4 tax invoice format and the ESC/POS thermal receipt format, and explains how to print copies and verify receipts.
 
 ## Receipt labels

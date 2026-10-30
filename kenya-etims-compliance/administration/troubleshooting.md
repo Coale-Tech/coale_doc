@@ -3,8 +3,6 @@ title: Troubleshooting
 order: 80
 ---
 
-# Troubleshooting
-
 Each entry below gives the symptom, the cause and the fix. Messages in quotes are the exact strings in the app's code. Start with the [quick checklist](#quick-checklist) if you do not know where to look.
 
 ## Quick checklist

@@ -3,8 +3,6 @@ title: eTIMS Purchase Order Tracking
 order: 100
 ---
 
-# eTIMS Purchase Order Tracking
-
 ## Purpose
 
 **eTIMS Purchase Order Tracking** keeps a local audit trail from a Purchase Order to its invoice and payment. It never talks to KRA. Records are created only through the API described in [Purchase orders](../workflows/purchase-orders.md); no button or hook creates them.

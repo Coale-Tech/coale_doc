@@ -3,8 +3,6 @@ title: eTIMS Country
 order: 110
 ---
 
-# eTIMS Country
-
 `eTIMS Country` is a lookup table that stores KRA's country codes. These codes are used in eTIMS transactions that reference a country of origin or export destination (for example, import items and customs-related fields).
 
 The records are fetched from KRA via the `selectCodeList` API and are populated automatically during setup. You should not need to add records manually.

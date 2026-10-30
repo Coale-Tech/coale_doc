@@ -3,8 +3,6 @@ title: Stock Release Numbers
 order: 30
 ---
 
-# Stock Release Numbers
-
 A Stock Release Number (SAR) is a sequential identifier assigned to each stock movement reported to KRA eTIMS. Every stockIO payload requires a SAR number. This page explains the SAR type codes, how SAR numbers are generated, and how to manage the **eTIMS Stock Release Number** DocType.
 
 ## What is a SAR type?

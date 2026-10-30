@@ -3,8 +3,6 @@ title: Kenya eTIMS Compliance
 order: 10
 ---
 
-# Kenya eTIMS Compliance
-
 The **Kenya eTIMS Compliance** app (`kenya_etims_compliance`, app title **eTIMS**, publisher Upande Ltd) connects ERPNext to the Kenya Revenue Authority (KRA) **eTIMS** API. When documents are submitted it sends sales, purchases, stock movements and item registrations to KRA. It also pulls KRA reference data (codes, item classifications, notices, purchase records) and provides reports and compliance tooling.
 
 The app adds an **eTIMS** tile to the apps screen (route `/app/etims-compliance`) and an **eTIMS Compliance** workspace.

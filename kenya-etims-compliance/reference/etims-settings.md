@@ -3,8 +3,6 @@ title: eTIMS Settings
 order: 320
 ---
 
-# eTIMS Settings
-
 `eTIMS Settings` is the app's site-wide configuration. It is a Single DocType: there is one record, named `eTIMS Settings`, opened at `/app/etims-settings` or from **eTIMS Settings** in the eTIMS workspace sidebar. `after_install` creates it on install. For a task-oriented walkthrough, see [eTIMS Settings (Getting Started)](../getting-started/etims-settings.md).
 
 ![eTIMS Settings, upper part: General Settings, Role Based Access Control, API Settings](../images/etims-settings-01-form.png)

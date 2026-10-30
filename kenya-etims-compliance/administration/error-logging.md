@@ -3,8 +3,6 @@ title: Error Logging
 order: 20
 ---
 
-# Error Logging
-
 The app has two places where errors land:
 
 - **Frappe's built-in Error Log** (`/app/error-log`). All current eTIMS API and queue errors are written here with `frappe.log_error`. Start here.

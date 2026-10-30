@@ -3,8 +3,6 @@ title: eTIMS Packing Unit
 order: 220
 ---
 
-# eTIMS Packing Unit
-
 KRA packing unit codes (class "Packing Unit" in KRA's code list). The Item field **Default Packing Unit** (`custom_default_packing_unit`) links here. When an item is sent to KRA, `get_item_pkg_unit_codes` in `custom_methods/item.py` loads the linked record and sends its `etims_code` (for example `TN`). Open it from **Master Data > eTIMS Packing Unit** in the eTIMS sidebar.
 
 ![eTIMS Packing Unit list](../images/etims-packing-unit-01-list.png)

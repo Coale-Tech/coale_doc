@@ -3,8 +3,6 @@ title: eTIMS Insurance
 order: 160
 ---
 
-# eTIMS Insurance
-
 Registers a branch insurance (insurer code, name and premium rate) with KRA through the `saveBhfInsurance` endpoint. Open it from **Master Data > eTIMS Insurance** in the eTIMS sidebar.
 
 ![New eTIMS Insurance form](../images/etims-insurance-02-form.png)

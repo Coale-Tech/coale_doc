@@ -3,8 +3,6 @@ title: Hooks
 order: 20
 ---
 
-# Hooks
-
 All Frappe hook registrations are in `kenya_etims_compliance/hooks.py`. This page documents every active entry.
 
 ## App metadata

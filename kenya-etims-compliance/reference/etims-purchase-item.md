@@ -3,8 +3,6 @@ title: eTIMS Purchase Item
 order: 70
 ---
 
-# eTIMS Purchase Item
-
 ## Purpose
 
 **eTIMS Purchase Item** is the child table (`istable = 1`) behind the `items` field of [eTIMS Purchase Invoice](etims-purchase-invoice.md). Each row is one line of KRA's `itemList` for a purchase, filled by `assign_purchase_item` during the [KRA purchase pull](../workflows/kra-purchase-pull.md). It has no list or form of its own. The parent page has the screenshot and the full controller behaviour.

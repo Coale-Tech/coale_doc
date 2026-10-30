@@ -3,8 +3,6 @@ title: eTIMS Stock Information
 order: 330
 ---
 
-# eTIMS Stock Information
-
 `eTIMS Stock Information` is the **Data Search** form for stock. Section 1 pulls the stock movements KRA has recorded for your branch (`selectStockMoveList`) into [eTIMS Stock Movement](etims-stock-movement.md) records. Section 2 sends on-hand quantities to KRA's stock master (`saveStockMaster`). It is a normal DocType named by hash, not a Single. Open it from **eTIMS → Data Search → Stock Information**.
 
 ![New eTIMS Stock Information form with the Search Stock Movement and Stock Master Save sections](../images/etims-stock-information-01-form.png)

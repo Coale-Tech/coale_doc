@@ -3,8 +3,6 @@ title: Import Items
 order: 40
 ---
 
-# Import Items
-
 ## Goal
 
 Goods you import are declared to customs, and KRA makes each declared line available to your PIN as an import item with a **task code**. This workflow:

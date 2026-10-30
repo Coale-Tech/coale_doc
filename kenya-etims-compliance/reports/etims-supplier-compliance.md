@@ -3,8 +3,6 @@ title: eTIMS Supplier Compliance
 order: 60
 ---
 
-# eTIMS Supplier Compliance
-
 Lists each enabled supplier with a KRA PIN, showing:
 
 - the compliance status and score stored on the Supplier by the weekly scoring job,

@@ -3,8 +3,6 @@ title: Item Registration
 order: 10
 ---
 
-# Item Registration
-
 ## Goal
 
 Every item you sell or move in stock must be registered with KRA before eTIMS accepts an invoice or stock movement for it. Registration sends the item to KRA's `saveItem` endpoint and stores the KRA item code in `custom_item_code` on the Item. You can register one item from its form, or many from the Item list ([Bulk Operations](bulk-operations.md)).

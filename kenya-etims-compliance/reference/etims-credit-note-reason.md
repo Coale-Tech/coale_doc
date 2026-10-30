@@ -3,8 +3,6 @@ title: eTIMS Credit Note Reason
 order: 120
 ---
 
-# eTIMS Credit Note Reason
-
 **eTIMS Credit Note Reason** is a fixture-loaded lookup table of KRA-mandated reason codes for credit notes (returns). The codes are required by the KRA eTIMS specification whenever a reverse-invoice (`rcptTyCd = R`) is submitted. Users select a reason code on the Sales Invoice before submitting a credit note.
 
 ## Screenshot

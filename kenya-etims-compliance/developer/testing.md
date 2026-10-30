@@ -3,8 +3,6 @@ title: Testing
 order: 60
 ---
 
-# Testing
-
 The app ships Frappe unit tests in two places. This page lists them, explains what each covers, and warns you about the one module that calls live KRA endpoints.
 
 > **Unverified:** the suite was not run during this documentation pass. The test site's only active TIS device is in Production, and running tests is out of scope for documentation.

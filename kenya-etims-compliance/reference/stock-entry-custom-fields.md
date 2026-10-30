@@ -3,8 +3,6 @@ title: Stock Entry custom fields
 order: 420
 ---
 
-# Stock Entry custom fields
-
 The app adds eTIMS flags, branch fields and tax totals to **Stock Entry** and **Stock Entry Detail**, and the **Tax Branch Office** link to **Warehouse** that the branch fields fetch from. These fields are not fixtures. They ship as `custom/*.json` files (`sync_on_migrate: 1`), so `bench migrate` creates or updates them. The tables below are generated from those files, in `idx` order.
 
 ![Submitted Stock Entry showing Is Import Stock, Update Both Branches, Is Return, Send Stock Info to eTIMS, Updated in eTIMS and the eTIMS totals](../images/stock-movements-02-stock-entry-form.png)

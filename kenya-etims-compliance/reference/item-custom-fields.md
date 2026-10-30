@@ -3,8 +3,6 @@ title: Item custom fields
 order: 390
 ---
 
-# Item custom fields
-
 The app adds an **eTIMS Information** tab and an **Import Item Information** tab to **Item**, plus a few fields on the **Details** tab. It also adds the lookup fields that item registration reads from **Item Group** and **Item Tax Template**. These fields are not fixtures. They ship as `custom/*.json` files (`sync_on_migrate: 1`), so `bench migrate` creates or updates them. The tables below are generated from those files, in `idx` order.
 
 ![Item Details tab of a registered item showing the eTIMS fields Is Import Item, Default Quantity Unit, Default Packing Unit and Country of Origin](../images/item-registration-02-details-etims-fields.png)

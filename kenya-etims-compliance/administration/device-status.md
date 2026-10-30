@@ -3,8 +3,6 @@ title: Device Status
 order: 40
 ---
 
-# Device Status
-
 The `device_status.py` module exposes two whitelisted API functions used by the Desk UI to check OSCU/VSCU connectivity and manage copy receipts.
 
 ## `check_connection`

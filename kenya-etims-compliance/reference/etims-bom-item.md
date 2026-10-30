@@ -3,8 +3,6 @@ title: eTIMS BOM Item
 order: 30
 ---
 
-# eTIMS BOM Item
-
 `eTIMS BOM Item` is a child table intended for item-composition lines (component item, eTIMS code, quantity, parent BOM). **No parent DocType has a Table field that uses it**, so it never shows up on any form. The live BOM composition feature uses custom fields on **BOM** and **BOM Item** instead ([BOM custom fields](bom-custom-fields.md)).
 
 ## Fields

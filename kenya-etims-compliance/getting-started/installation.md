@@ -3,8 +3,6 @@ title: Installation
 order: 10
 ---
 
-# Installation
-
 How to install `kenya_etims_compliance` on a Frappe bench, what the install and migrate hooks do, and how to check the result.
 
 ## Prerequisites

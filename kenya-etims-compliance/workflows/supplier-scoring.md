@@ -3,8 +3,6 @@ title: Supplier Scoring
 order: 40
 ---
 
-# Supplier Scoring
-
 The app gives each supplier a 0–100 eTIMS compliance score and a status. The score combines PIN verification, eTIMS registration, how many of the supplier's invoices KRA has on record, the share of returns, and whether you have paid the supplier. The weekly job `calculate_supplier_scores` writes the result to three read-only Supplier fields: **Compliance Score**, **eTIMS Compliance Status** and **Transmission Rate** ([Supplier custom fields](../reference/supplier-custom-fields.md)).
 
 > **Defect, verified on this site:** the job crashes before it scores any supplier, so every supplier stays at `Unknown` / 0 / 0%. See [Known defect](#known-defect-the-job-fails) below.

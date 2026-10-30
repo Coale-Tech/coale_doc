@@ -3,8 +3,6 @@ title: eTIMS Stock Register Entry
 order: 370
 ---
 
-# eTIMS Stock Register Entry
-
 `eTIMS Stock Register Entry` holds one KRA stock-register line (SAR number, item, quantity, date) and its reconciliation result against ERPNext. It is used only by `custom_methods/stock_reconciliation_etims.py`, which compares KRA stock movements with the ERPNext Stock Ledger.
 
 ![New eTIMS Stock Register Entry form with the Reconciliation section](../images/etims-stock-register-entry-01-form.png)

@@ -3,8 +3,6 @@ title: eTIMS Income/Expense Validation
 order: 10
 ---
 
-# eTIMS Income/Expense Validation
-
 Lists every submitted Sales Invoice and Purchase Invoice in a date range, with an eTIMS status and a **Backed** flag. The summary cards compare total income and expenses with the "backed" amounts.
 
 **Access:** System Manager, Accounts Manager.

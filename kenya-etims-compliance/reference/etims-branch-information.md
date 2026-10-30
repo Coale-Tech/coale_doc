@@ -3,8 +3,6 @@ title: eTIMS Branch Information
 order: 40
 ---
 
-# eTIMS Branch Information
-
 `eTIMS Branch Information` is a search sheet. You enter a taxpayer PIN and a start date and time, then click **Search**, and KRA's branch list (`selectBhfList`) is loaded into the **Branch Details** table. It reads KRA data only and creates no other records. Use it to see which branch IDs (`bhfId`) KRA holds for a PIN before you create [Tax Branch Office](tax-branch-office.md) and [TIS Device Initialization](tis-device-initialization.md) records.
 
 ![eTIMS Branch Information form with Pin, Data From Datetime, the Search button and the Branch Details table](../images/etims-branch-information-01-form.png)

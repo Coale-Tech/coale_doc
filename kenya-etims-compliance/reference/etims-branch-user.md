@@ -3,8 +3,6 @@ title: eTIMS Branch User
 order: 60
 ---
 
-# eTIMS Branch User
-
 `eTIMS Branch User` holds one KRA branch user and links it to a Frappe login. The **Register User** button sends the record to KRA through the `saveBhfUser` endpoint.
 
 For how to register a branch user and the registration workflow, see [Branches](../getting-started/branches.md).

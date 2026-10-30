@@ -3,8 +3,6 @@ title: Roles and Permissions
 order: 40
 ---
 
-# Roles and Permissions
-
 Access in this app is controlled at three levels:
 
 1. **Standard Frappe DocType permissions.** These are the `permissions` rows in each DocType JSON. They control who can open, create and delete records.

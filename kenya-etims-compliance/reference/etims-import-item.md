@@ -3,8 +3,6 @@ title: eTIMS Import Item
 order: 140
 ---
 
-# eTIMS Import Item
-
 `eTIMS Import Item` stores one customs import line that KRA returns from `selectImportItemList`, keyed by task code. Inserting one creates and links a draft ERPNext Material Receipt. Open the list from **eTIMS → Transactions → Import Items**.
 
 ![New eTIMS Import Item form showing the import fields and the Transactions menu in the sidebar](../images/etims-import-item-01-form.png)

@@ -3,8 +3,6 @@ title: Error Logging
 order: 20
 ---
 
-# Error Logging
-
 Error Logging is the app's own log DocType. It is separate from the standard Frappe **Error Log**. Use it to review permission-check entries and the older eTIMS errors that are still stored on the site.
 
 ![Error Logging list on the local site](../images/error-logging-01-list.png)

@@ -3,8 +3,6 @@ title: eTIMS Z Daily Report
 order: 90
 ---
 
-# eTIMS Z Daily Report
-
 The end-of-day (Z) report for one date: totals by receipt type, tax code and payment method, plus discounts and the number of items sold. The code comment cites TIS Specification section 16. Run it at close of business and keep a printed or exported copy.
 
 **Access:** System Manager, eTIMS Administrator, eTIMS Auditor.

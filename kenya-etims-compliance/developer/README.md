@@ -3,8 +3,6 @@ title: Developer
 order: 70
 ---
 
-# Developer
-
 Reference material for engineers extending or maintaining the `kenya_etims_compliance` app.
 
 | Page | Description |

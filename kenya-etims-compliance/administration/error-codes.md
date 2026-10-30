@@ -3,8 +3,6 @@ title: Error Codes
 order: 30
 ---
 
-# Error Codes
-
 The file `utils/error_codes.py` maps KRA eTIMS API `resultCd` values (TIS Spec §21.3, §21.6.3) and `wrnCd` warning codes (Spec §21.6.4) to human-readable messages and recommended actions. The `KRAClient._handle_response` method looks up every non-`000` result code in this table and appends the message and action to the error string that appears in the Frappe error log.
 
 ## Result codes

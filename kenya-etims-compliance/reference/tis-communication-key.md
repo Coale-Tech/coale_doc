@@ -3,8 +3,6 @@ title: TIS Communication Key
 order: 450
 ---
 
-# TIS Communication Key
-
 A copy of each branch's communication key (`cmcKey`), written when a device is initialised. **No code reads it:** the key sent to KRA in request headers always comes from `TIS Device Initialization.communication_key`. Treat this DocType as a record of the last key received; editing it changes nothing.
 
 Open it from **Configuration > TIS Communication Key** in the eTIMS sidebar.

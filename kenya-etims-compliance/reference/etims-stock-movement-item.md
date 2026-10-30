@@ -3,8 +3,6 @@ title: eTIMS Stock Movement Item
 order: 360
 ---
 
-# eTIMS Stock Movement Item
-
 `eTIMS Stock Movement Item` is the child table **Stock Movement Items** on [eTIMS Stock Movement](etims-stock-movement.md). Each row is one `itemList` entry of a KRA stock movement.
 
 ## Fields

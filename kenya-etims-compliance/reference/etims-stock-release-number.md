@@ -3,8 +3,6 @@ title: eTIMS Stock Release Number
 order: 380
 ---
 
-# eTIMS Stock Release Number
-
 `eTIMS Stock Release Number` records each stored-and-released (SAR) number the app allocates per tax branch. `get_next_sar_number` creates one record every time a Sales Invoice, Purchase Invoice or Stock Entry payload is built. The next number is the highest `sr_number` for that branch plus one. Open the list from **eTIMS → Transactions → Stock Release Number**.
 
 ![eTIMS Stock Release Number sample record 00-9001 for Stock Entry MAT-STE-2026-00001 with SAR type 06](../images/stock-release-numbers-02-form.png)

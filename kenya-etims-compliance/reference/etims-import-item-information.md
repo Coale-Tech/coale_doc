@@ -3,8 +3,6 @@ title: eTIMS Import Item Information
 order: 150
 ---
 
-# eTIMS Import Item Information
-
 `eTIMS Import Item Information` is the **Data Search** form that pulls import items declared to customs under your PIN from KRA (`selectImportItemList`). Open it from **eTIMS → Data Search → Import Item Information**.
 
 ![New eTIMS Import Item Information form with Data From Date and the Search Import Item button](../images/etims-import-item-information-01-form.png)

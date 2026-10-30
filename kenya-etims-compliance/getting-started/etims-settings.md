@@ -3,8 +3,6 @@ title: eTIMS Settings
 order: 30
 ---
 
-# eTIMS Settings
-
 **eTIMS Settings** holds the site-wide options of the app: the KRA URLs, timeouts and retries, the background queue, training mode, VAT status and the purchase-payment rule. It is a single record. Device credentials and the Sandbox/Production choice are **not** here; they are per branch on [TIS Device Initialization](../reference/tis-device-initialization.md).
 
 Open it from **eTIMS Settings** in the sidebar of the eTIMS workspace, or at `/app/etims-settings`. Only **System Manager** and **eTIMS Administrator** can change it; **eTIMS Auditor** can read and print it.

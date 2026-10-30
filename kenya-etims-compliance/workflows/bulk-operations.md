@@ -3,8 +3,6 @@ title: Bulk Operations
 order: 60
 ---
 
-# Bulk Operations
-
 ## Goal
 
 Register or re-send many items at once instead of opening each Item. The server functions live in `custom_methods/bulk_operations.py`. The setup wizard and the Item list call them.

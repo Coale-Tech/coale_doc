@@ -3,8 +3,6 @@ title: KRA Client
 order: 30
 ---
 
-# KRA Client
-
 `utils/kra_client.py` provides `KRAClient`, the sole entry point for all outbound KRA eTIMS API calls. All business logic modules use `KRAClient` instead of calling `requests` directly.
 
 ## Instantiation

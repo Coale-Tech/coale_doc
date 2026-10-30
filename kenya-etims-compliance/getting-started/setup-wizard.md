@@ -3,8 +3,6 @@ title: Setup Wizard
 order: 20
 ---
 
-# Setup Wizard
-
 The eTIMS Setup Wizard takes a new site through the eight steps needed before invoices can be sent to KRA. It is a Frappe page (`etims-setup-wizard`, open it at `/app/etims-setup-wizard`) backed by whitelisted methods in `kenya_etims_compliance/custom_methods/setup_wizard.py`. When it opens, it calls `get_setup_status` to work out which steps are already done, and marks those steps complete.
 
 ![eTIMS Setup Wizard on a configured site: steps 1 to 6 complete, step 7 active](../images/setup-wizard-01-step1.png)

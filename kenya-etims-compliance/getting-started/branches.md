@@ -3,8 +3,6 @@ title: Branches
 order: 60
 ---
 
-# Branches
-
 KRA registers every place of business of a taxpayer as a **branch** (KRA abbreviation `bhf`). Each branch has a two-character ID, `bhfId`. The head office is `00`. Every eTIMS call carries the `bhfId` of the branch it is made for, in the request headers. Device credentials, invoice numbering, stock release numbers and stores warehouses are all kept per branch.
 
 The app models a branch with these DocTypes:

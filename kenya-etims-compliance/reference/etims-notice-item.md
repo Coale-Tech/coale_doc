@@ -3,8 +3,6 @@ title: eTIMS Notice Item
 order: 210
 ---
 
-# eTIMS Notice Item
-
 eTIMS Notice Item is a child table (`istable: 1`). It is the **Notices** table (`notices`) on **eTIMS Code Information**, in section **3. Notice Search**. It has no permissions of its own and no list view.
 
 ## Fields

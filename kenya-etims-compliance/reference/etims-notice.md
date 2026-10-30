@@ -3,8 +3,6 @@ title: eTIMS Notice
 order: 200
 ---
 
-# eTIMS Notice
-
 eTIMS Notice stores notices that KRA publishes to taxpayers through the OSCU/VSCU API (`selectNoticeList`). Each notice is one record, named after the KRA notice number.
 
 ![eTIMS Notice list with one KRA notice](../images/etims-notice-01-list.png)

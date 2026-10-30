@@ -3,8 +3,6 @@ title: Sandbox and Production
 order: 50
 ---
 
-# Sandbox and Production
-
 KRA runs two eTIMS environments, **Sandbox** and **Production**. In this app the environment is chosen **per device**, not site-wide: every `TIS Device Initialization` record has an **API Mode** (`api_mode`, options `Sandbox` / `Production`), and each API call uses the mode of the active device for the user's branch.
 
 ## The two URLs

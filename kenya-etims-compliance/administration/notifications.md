@@ -3,8 +3,6 @@ title: Notifications
 order: 50
 ---
 
-# Notifications
-
 The app has one email notification that actually runs: the VAT filing deadline reminder. Two more email helpers exist in code but nothing calls them. The app also uses in-app messages and realtime events. None of this uses Frappe's Notification DocType. The emails are sent with `frappe.sendmail` from `custom_methods/notifications.py`.
 
 ## What is active

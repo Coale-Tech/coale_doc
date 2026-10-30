@@ -3,8 +3,6 @@ title: eTIMS Item Information
 order: 190
 ---
 
-# eTIMS Item Information
-
 `eTIMS Item Information` is the **Data Search** form for two KRA lookups: the item classification list (`selectItemClsList`) and the list of items registered under your PIN (`selectItemList`). It is a normal (non-Single) DocType named by hash, so every saved search is a separate record. Open it from **eTIMS → Data Search → Item Information**.
 
 > **Unverified:** the KRA calls on this page were read from code only. The documentation site's only active TIS device runs in Production mode, so the buttons were not exercised (except where a screenshot says otherwise).

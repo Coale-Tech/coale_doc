@@ -3,8 +3,6 @@ title: Invoice Queue and Retry
 order: 30
 ---
 
-# Invoice Queue and Retry
-
 The eTIMS app submits Sales Invoices, Purchase Invoices, and Stock Entries to KRA asynchronously through the **eTIMS Invoice Queue**. This page explains the queue lifecycle, the automatic 5-minute retry cron, exponential backoff, how failures surface to users, and how to retry a failed entry manually.
 
 ## Why a queue?

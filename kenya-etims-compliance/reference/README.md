@@ -3,8 +3,6 @@ title: Reference
 order: 40
 ---
 
-# Reference
-
 One page per DocType of the app, plus pages for the custom fields the app adds to standard ERPNext DocTypes. Each DocType page lists every field, the naming rule, the permission rows and what the controller does. Pages are listed alphabetically.
 
 | Page | Description |

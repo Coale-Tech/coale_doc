@@ -3,8 +3,6 @@ title: eTIMS Purchase Invoice
 order: 60
 ---
 
-# eTIMS Purchase Invoice
-
 ## Purpose
 
 An **eTIMS Purchase Invoice** is a raw copy of a purchase (a supplier's sale to you) that KRA returns from `selectTrnsPurchaseSalesList`. A record is created when you click **Search Purchases** on [eTIMS Purchase Information](etims-purchase-information.md) (see [KRA purchase pull](../workflows/kra-purchase-pull.md)). When the record is inserted, the controller creates a Supplier if needed and a **draft** ERPNext Purchase Invoice linked back to it.

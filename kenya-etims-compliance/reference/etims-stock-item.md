@@ -3,8 +3,6 @@ title: eTIMS Stock Item
 order: 340
 ---
 
-# eTIMS Stock Item
-
 `eTIMS Stock Item` is the child table **Items** in section **2. Stock Master Save** of [eTIMS Stock Information](etims-stock-information.md). Each row is one item whose remaining quantity is sent to KRA's `saveStockMaster`.
 
 ## Fields

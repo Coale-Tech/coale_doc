@@ -3,8 +3,6 @@ title: eTIMS Item Classification
 order: 180
 ---
 
-# eTIMS Item Classification
-
 KRA's item classification codes (`itemClsCd`). The Item field **Item Classification Code** (`custom_item_classification_code`) links here, and an item is registered with KRA under that code. Open it from **Master Data > eTIMS Item Classification** in the eTIMS sidebar.
 
 ![eTIMS Item Classification list](../images/etims-item-classification-01-list.png)

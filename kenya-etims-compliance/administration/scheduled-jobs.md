@@ -3,8 +3,6 @@ title: Scheduled Jobs
 order: 10
 ---
 
-# Scheduled Jobs
-
 The app registers nine scheduler jobs in `hooks.py` under `scheduler_events`. Frappe's scheduler runs them on background (RQ) workers. They only run when the scheduler is enabled for the site and the bench's `schedule` and `worker` processes are running. Eight job functions are in `kenya_etims_compliance/tasks.py`. The queue retry job is in `custom_methods/queue_processor.py`.
 
 ## Summary

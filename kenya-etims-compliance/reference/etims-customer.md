@@ -3,8 +3,6 @@ title: eTIMS Customer
 order: 130
 ---
 
-# eTIMS Customer
-
 Child table behind the **Customer Details** table (`customer_details`) on [eTIMS Code Information](etims-code-information.md). Each row is one taxpayer returned by the **Search Customer** button (`custSearchReq`, KRA endpoint `selectCustomer`). The parent page describes the search itself.
 
 ![Customer Details table on eTIMS Code Information](../images/etims-code-information-02-form.png)

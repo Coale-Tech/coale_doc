@@ -3,8 +3,6 @@ title: eTIMS X Daily Report
 order: 80
 ---
 
-# eTIMS X Daily Report
-
 The interim (X) report: sales totals from the day after the last Z report up to today, by receipt type, tax code and payment method. The code comment cites TIS Specification section 15. Running it changes nothing.
 
 **Access:** System Manager, eTIMS Administrator, eTIMS Auditor.

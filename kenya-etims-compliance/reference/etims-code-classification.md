@@ -3,8 +3,6 @@ title: eTIMS Code Classification
 order: 70
 ---
 
-# eTIMS Code Classification
-
 `eTIMS Code Classification` stores the top-level groupings of KRA lookup codes. Each classification (e.g. `CS`, `PK`, `QT`, `CC`) represents a category of values used throughout the eTIMS API — such as packaging types, quantity units, country codes, and credit note reasons.
 
 Each `eTIMS Code Classification` record has a child table of [eTIMS Code Classification Items](etims-code-classification-item.md) that list the individual codes within that group.

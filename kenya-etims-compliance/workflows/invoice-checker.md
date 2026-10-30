@@ -3,8 +3,6 @@ title: Invoice Checker
 order: 50
 ---
 
-# Invoice Checker
-
 The Invoice Checker confirms that a supplier's invoice exists in KRA's records before you pay it. It works from the Purchase Invoice form:
 
 - **Verify Invoice with KRA** looks the invoice up, first in the locally pulled [eTIMS Purchase Register Entry](../reference/etims-purchase-register-entry.md) records and then in KRA's purchase list.

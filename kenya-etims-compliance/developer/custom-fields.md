@@ -3,8 +3,6 @@ title: Custom fields
 order: 40
 ---
 
-# Custom fields
-
 The app adds fields to standard ERPNext DocTypes from three sources. This page lists every field. When a field you need is missing on a site, use it to work out which source should have created it.
 
 | Source | Location | When it is applied | Fields |

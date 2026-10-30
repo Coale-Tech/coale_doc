@@ -3,8 +3,6 @@ title: Getting Started
 order: 20
 ---
 
-# Getting Started
-
 This section takes you from a Frappe bench to a working eTIMS integration with KRA. Follow the pages in order.
 
 | Page | Description |

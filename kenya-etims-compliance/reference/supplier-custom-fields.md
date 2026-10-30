@@ -3,8 +3,6 @@ title: Supplier custom fields
 order: 430
 ---
 
-# Supplier custom fields
-
 The app adds 10 fields to the ERPNext **Supplier**. They hold four things:
 
 - the supplier's KRA PIN and eTIMS branch, which are sent with every purchase

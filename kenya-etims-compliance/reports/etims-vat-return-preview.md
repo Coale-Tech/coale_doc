@@ -3,8 +3,6 @@ title: eTIMS VAT Return Preview
 order: 70
 ---
 
-# eTIMS VAT Return Preview
-
 A four-row summary for a VAT period:
 
 - output VAT on Sales Invoices that KRA accepted,

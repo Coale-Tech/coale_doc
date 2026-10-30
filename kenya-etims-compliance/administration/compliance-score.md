@@ -3,8 +3,6 @@ title: Compliance Score
 order: 60
 ---
 
-# Compliance Score
-
 The `eTIMS Compliance Score` DocType stores a monthly composite score for each branch that quantifies how well the business is meeting its eTIMS obligations. The monthly scheduler task `tasks.generate_compliance_score` creates the score for the **previous month**. You can also run it from the console (see [Running manually](#running-manually)). The computation is in `custom_methods/compliance_scoring.py` (`generate_monthly_score`).
 
 The scheduler task calls `generate_monthly_score()` without a branch, so scheduled scores are always company-wide (branch empty). Per-branch scores exist only if you call the function with a `branch`. The site has six company-wide scores, all grade A, shown below.

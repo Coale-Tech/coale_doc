@@ -3,8 +3,6 @@ title: eTIMS PLU Report
 order: 30
 ---
 
-# eTIMS PLU Report
-
 Totals the lines of submitted Sales Invoices that have **Update Invoice In TIMS** (`custom_update_invoice_in_tims`) ticked, grouped by item and KRA tax code. PLU means Price Look-Up. The report is a per-item sales summary for the period; it does not send anything to KRA.
 
 **Access:** System Manager, eTIMS Administrator, eTIMS Auditor.

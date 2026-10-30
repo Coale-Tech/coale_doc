@@ -3,8 +3,6 @@ title: eTIMS Compliance Score
 order: 100
 ---
 
-# eTIMS Compliance Score
-
 eTIMS Compliance Score stores one monthly compliance grade per period and branch. The monthly scheduler job computes it, so you do not create these records by hand. The method is described on [Compliance score](../administration/compliance-score.md).
 
 ![eTIMS Compliance Score list](../images/etims-compliance-score-01-list.png)

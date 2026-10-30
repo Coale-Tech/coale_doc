@@ -3,8 +3,6 @@ title: eTIMS Registered Items
 order: 300
 ---
 
-# eTIMS Registered Items
-
 `eTIMS Registered Items` is the child table **Registered Items** on [eTIMS Item Information](etims-item-information.md). Each row is one item returned by KRA's `selectItemList`. Rows are written by `itemSearchReq`; you do not normally edit them.
 
 The sidebar entry **eTIMS → Master Data → Registered Items** points at this child table. Child tables have no list view of their own, so that link does not show the rows. Open the parent **Item Information** record instead.

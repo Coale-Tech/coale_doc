@@ -3,8 +3,6 @@ title: Credit Notes and Returns
 order: 20
 ---
 
-# Credit Notes and Returns
-
 A credit note (return invoice) in ERPNext is a Sales Invoice with **Is Return (Credit Note)** ticked and a **Return Against** link pointing at the original invoice. The eTIMS app maps this to a KRA reverse-invoice submission with a mandatory reason code. This page covers the full flow from creating the credit note in ERPNext through KRA acceptance.
 
 ## Goal

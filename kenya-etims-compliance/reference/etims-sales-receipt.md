@@ -3,8 +3,6 @@ title: eTIMS Sales Receipt
 order: 310
 ---
 
-# eTIMS Sales Receipt
-
 An **eTIMS Sales Receipt** record is created automatically each time the KRA queue processor successfully submits a Sales Invoice to KRA. It stores the raw fiscal receipt data returned by the KRA `saveTrnsSalesOsdc` endpoint and links back to the originating Sales Invoice. Users do not create these records manually.
 
 ## Screenshot

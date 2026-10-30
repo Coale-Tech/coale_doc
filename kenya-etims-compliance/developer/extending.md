@@ -3,8 +3,6 @@ title: Extending
 order: 50
 ---
 
-# Extending
-
 This page shows how to add behaviour to eTIMS from your own Frappe app without editing `kenya_etims_compliance`. Changes made inside the app are lost on the next update. Every extension point below exists in the code. Function paths are relative to the `kenya_etims_compliance` package.
 
 ## 1. Add document hooks in your own app

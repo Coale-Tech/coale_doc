@@ -3,8 +3,6 @@ title: TIS Device Initialization
 order: 460
 ---
 
-# TIS Device Initialization
-
 One record per branch device (OSCU/VSCU). It holds the company PIN, the KRA branch ID, the device serial number, the API mode (Sandbox or Production) and the credentials KRA returns when the device is initialised. Every authenticated KRA call made by the app reads `tin`, `bhfId` and `cmcKey` from the **active** record for the user's branch; see [Branches](../getting-started/branches.md) for how the branch is chosen.
 
 Open it from **Configuration > TIS Device Initialization** in the eTIMS sidebar.

@@ -3,8 +3,6 @@ title: eTIMS Stock Reconciliation
 order: 50
 ---
 
-# eTIMS Stock Reconciliation
-
 Compares KRA stock movement records in `eTIMS Stock Register Entry` with the ERPNext **Stock Ledger** (`tabStock Ledger Entry`) per item. The report lists items where KRA's in/out quantities and your ledger's in/out quantities differ.
 
 ![eTIMS Stock Reconciliation report](../images/etims-stock-reconciliation-01-report.png)

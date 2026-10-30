@@ -3,8 +3,6 @@ title: eTIMS Payment Reconciliation
 order: 20
 ---
 
-# eTIMS Payment Reconciliation
-
 Lists submitted Payment Entries, one row per invoice reference, with whether the referenced invoice is backed by eTIMS. A Sales Invoice is backed when KRA accepted it. A Purchase Invoice is backed when reconciliation matched it to a KRA record. Use it to see which payments rest on invoices KRA knows about.
 
 **Access:** System Manager, Accounts Manager.

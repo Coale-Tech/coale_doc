@@ -3,8 +3,6 @@ title: BOM Sync
 order: 50
 ---
 
-# BOM Sync
-
 ## Goal
 
 KRA keeps an item composition for manufactured or bundled items: which registered component items, and how many, make up one finished item. The app sends the components of a **BOM** to KRA's `saveItemComposition` endpoint, one call per component.

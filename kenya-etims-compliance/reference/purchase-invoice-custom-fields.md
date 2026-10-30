@@ -3,8 +3,6 @@ title: Purchase Invoice custom fields
 order: 400
 ---
 
-# Purchase Invoice custom fields
-
 The app adds 33 fields to the ERPNext **Purchase Invoice** and 3 to its child table **Purchase Invoice Item**. They hold four kinds of data:
 
 - the KRA purchase payload codes

@@ -3,8 +3,6 @@ title: eTIMS Purchase Reconciliation
 order: 40
 ---
 
-# eTIMS Purchase Reconciliation
-
 Shows the purchases KRA holds for you (`eTIMS Purchase Register Entry`, pulled by the `fetch_purchase_transactions` job) next to your local Purchase Invoices, using the statuses that the reconciliation engine wrote. The report itself only reads. Matching is done by the engine, which you start with the **Run Reconciliation** button or which runs daily.
 
 **Access:** System Manager, Accounts Manager.

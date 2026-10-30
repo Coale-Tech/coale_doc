@@ -3,8 +3,6 @@ title: eTIMS Code Classification Item
 order: 80
 ---
 
-# eTIMS Code Classification Item
-
 `eTIMS Code Classification Item` is a child table DocType that holds the individual code entries within an [eTIMS Code Classification](etims-code-classification.md) record.
 
 For field details and context, see the parent page: [eTIMS Code Classification](etims-code-classification.md).

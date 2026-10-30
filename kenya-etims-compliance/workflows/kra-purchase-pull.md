@@ -3,8 +3,6 @@ title: KRA purchase pull and reconciliation
 order: 20
 ---
 
-# KRA purchase pull and reconciliation
-
 ## Goal
 
 Bring purchases that suppliers have reported to KRA into ERPNext, and reconcile them against your own Purchase Invoices. The app has two independent pull paths, plus a reconciliation job:

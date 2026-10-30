@@ -3,8 +3,6 @@ title: Reconciliation
 order: 70
 ---
 
-# Reconciliation
-
 Purchase reconciliation compares two sets of records:
 
 - KRA's view of your purchases: [eTIMS Purchase Register Entry](../reference/etims-purchase-register-entry.md) records, pulled every 15 minutes by `fetch_purchase_transactions`.

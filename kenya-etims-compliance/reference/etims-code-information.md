@@ -3,8 +3,6 @@ title: eTIMS Code Information
 order: 90
 ---
 
-# eTIMS Code Information
-
 `eTIMS Code Information` is a search form with three buttons that pull KRA reference data into ERPNext:
 
 - **Search Code** loads KRA standard codes into code classifications, packing units, quantity units and countries.
