@@ -119,7 +119,7 @@ The `ContactlessPayment.vue` component presents three sub-tabs:
 1. Click **Generate QR Payment**.
 2. The component calls `coale_pos.api.contactless_payment.generate_qr_payment` with the remaining amount and the outstanding invoice reference (if any).
 3. The server stores the payment reference in the Frappe cache for 10 minutes.
-4. A payment reference code is shown (the full QR image is not rendered in the current sandbox; only the reference text is visible).
+4. A scannable QR code image (192 × 192 px canvas, rendered via the `qrcode` library) is displayed containing the payment reference. The customer scans the QR with their payment app.
 5. The component polls `verify_qr_payment` every few seconds. When confirmed, a green ✓ **Payment Received!** state appears.
 6. On timeout the QR expires; click **Generate New QR** to retry.
 
@@ -197,7 +197,6 @@ When the cashier opens a held/outstanding invoice from `PendingOrdersList` and c
 |-------|-------|-----|
 | "No payment methods configured" | POS Profile has no Payment Methods rows | Add methods in Desk → POS Profile → Payment Methods |
 | **Complete Payment** remains disabled | Total paid < amount due | Enter an amount ≥ remaining balance |
-| QR payment shows only reference text, no image | `html5-qrcode` QR renderer not loaded | The QR library may need an additional canvas dependency; check the browser console |
 | "Offline Mode" banner in dialog | Device is offline | Payment will save locally and sync on reconnect; see [Offline Mode and Sync](offline-mode-and-sync.md) |
 
 ---

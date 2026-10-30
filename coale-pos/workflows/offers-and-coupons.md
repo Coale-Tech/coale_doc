@@ -44,7 +44,7 @@ Scroll down the right-hand cart panel past **Discount** and **Coupon** to find t
 The server:
 1. Loads all `Coale POS Offer` records where `disable = 0` and the company/POS profile match (blank = wildcard).
 2. Filters by date validity (`valid_from ≤ today ≤ valid_upto`).
-3. For each offer, calls `_evaluate_offer` → `_filter_relevant_items` → `_compute_reward`.
+3. For each offer, calls `_evaluate_offer`, which first checks the usage limit (`usage_limit > 0 and times_used >= usage_limit` → excluded), then runs `_filter_relevant_items` and `_compute_reward`.
 4. Returns a sorted list: highest `priority` first; among equal priority, `auto_apply = 1` before `auto_apply = 0`; then alphabetical by title.
 
 The `OfferSelector` renders the list. **Auto-apply** offers are applied immediately without cashier action.

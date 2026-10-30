@@ -69,17 +69,14 @@ Inspect each row in the child table. Selling prices are editable. Adjust individ
 
 ![Global Item Pricing form GIP-2026-00005 showing DOCS items priced at retail margin 25%](../images/global-item-pricing-02-form.png)
 
-The sandbox GIP `GIP-2026-00005` prices two grocery items:
+The sandbox GIP `GIP-2026-00005` (a draft) prices two grocery items with `tax_rate = 16%` and no rounding. The child table prices were manually set for illustration; they do not reflect the formula output. Applying `calculate_selling_prices` to the same inputs gives:
 
 | Item | Buying | Min Selling (10%) | Retail (25%) | Max (40%) |
 |---|---|---|---|---|
-| DOCS-SUGAR-1KG | KES 150 | KES 171 | KES 190 | KES 228 |
-| DOCS-FLOUR-2KG | KES 165 | KES 189 | KES 210 | KES 252 |
+| DOCS-SUGAR-1KG | KES 150 | KES 191.40 | KES 217.50 | KES 243.60 |
+| DOCS-FLOUR-2KG | KES 165 | KES 210.54 | KES 239.25 | KES 268.02 |
 
-Tax rate 16%. Rounded to nearest 1 (no rounding set). Formula check for Sugar retail:
-`150 × 1.25 × 1.16 = 217.50` → but the stored value is 190, suggesting these were set directly as `retail_selling_price` without tax (or tax-inclusive buying price). Verify your buying price convention with the tax settings.
-
-> **Note:** The formula `Selling = Buying × (1 + margin) × (1 + tax)` in `calculate_selling_prices` treats `buying_price` as the **ex-tax** cost. If your PR items include tax in their `valuation_rate`, the effective margin will be lower than set.
+Formula: `buying × (1 + margin/100) × (1 + tax/100)`. Example — Sugar retail: `150 × 1.25 × 1.16 = 217.50`.
 
 ### 5. Submit
 
@@ -115,9 +112,7 @@ In the POS **Pricing Panel** (requires `show_pricing_panel = 1` in Coale POS Set
 
 ## Territory price lists
 
-The **Territory Price Lists** child DocType (`territory_price_lists`) on POS Store allows different price lists to be served to customers from different territories. When `apply_pricing_rules_to_cart` resolves the price list for a transaction, it checks the customer's territory against the POS Store's territory-price-list mappings and overrides the POS Profile's default selling price list accordingly.
-
-> **Unverified:** The exact resolution order between `Customer.default_price_list`, `Customer Group.default_price_list`, POS Profile price list, and Territory Price Lists has multiple overrides in `pricing_rules.py:apply_pricing_rules_to_cart`. The code checks in order: customer default price list → customer group default price list → POS profile price list. Territory-specific price lists from `territory_price_lists` are documented in the DocType but the lookup integration with `apply_pricing_rules_to_cart` was not verified by reading the frontend pricing store.
+The **Territory Price Lists** child table (`custom_price_list` field on the `Territory` DocType) is editable in Desk. However, it is **not currently integrated** into the price list resolution in `apply_pricing_rules_to_cart`. The price list is resolved in order: `Customer.default_price_list` → `Customer Group.default_price_list` → POS Profile `selling_price_list`. Territory rows in the child table do not override this chain. See [Territory Price Lists reference](../reference/territory-price-lists.md) for the confirmed code trace.
 
 ## Amending a submitted GIP
 

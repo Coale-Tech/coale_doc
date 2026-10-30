@@ -297,6 +297,6 @@ Returns: `{"success": true, "recommendations": [{item_code, item_name, reason, s
 Returns a plain-text AI summary of sales patterns for the past `days` days: total orders, revenue, average order value, top 5 items, and peak hours.
 
 Permission: Sales Invoice read.  
-Returns: `{"success": true, "summary": "...", "ai_powered": false}`.
+Returns: `{"success": true, "summary": "...", "ai_powered": bool}`.
 
-> **Note:** `ai_powered` is currently always `false` — the engine uses statistical heuristics, not an LLM.
+`ai_powered` is `true` when `call_openrouter` succeeded (i.e. an `openrouter_api_key` is configured in Coale POS Settings and the API call returned a response). It is `false` in the statistical fallback path (no key, network error, or quota exceeded). The flag accurately reflects whether an LLM produced the summary.

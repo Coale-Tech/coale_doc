@@ -119,9 +119,7 @@ If a barcode is linked to a non-stock UOM (e.g. a "Case" barcode for an item nor
 cart_qty = scanned_qty × conversion_factor
 ```
 
-The rate displayed in the cart is the per-stock-UOM rate. The cart item carries both the original `uom` (from the barcode) and the `stock_qty` used for inventory deduction.
-
-> **Unverified:** UOM conversion on camera-scanned barcodes follows the same path as hardware-scanner barcodes, but this was not independently exercised with a non-stock UOM item on the sandbox site.
+The rate displayed in the cart is the per-stock-UOM rate. The cart item carries both the original `uom` (from the barcode) and the `stock_qty` used for inventory deduction. Camera-scanned barcodes follow the same code path as hardware-scanner barcodes (`handleBarcodeScan` in `Retail.vue` → `coale_pos.api.pos.get_items_by_barcode`), so UOM conversion applies identically to both input methods.
 
 ---
 

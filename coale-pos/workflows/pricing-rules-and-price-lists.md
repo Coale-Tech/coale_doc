@@ -100,13 +100,14 @@ This means if a coupon-backed Pricing Rule also happens to be active without a c
 
 ## Territory Price Lists
 
-The `Territory Price Lists` child table on **POS Store** allows assigning different selling price lists to different territories. When a customer with a set territory checks out:
+The `Territory Price Lists` child table (custom fields on the `Territory` DocType, fieldname `custom_price_list`) holds per-territory price list assignments. It is defined and editable in Desk but is **not currently integrated** into price list resolution in `apply_pricing_rules_to_cart`.
 
-1. `apply_pricing_rules_to_cart` resolves `customer.territory`.
-2. The territory is passed in the `args` dict to `get_pricing_rules`.
-3. ERPNext's Pricing Rule engine checks `territory` applicability on the rule level.
+What `apply_pricing_rules_to_cart` does with territory:
+1. Resolves `customer.territory` from the Customer document.
+2. Passes `territory` in the `args` dict to ERPNext's `get_pricing_rules`.
+3. ERPNext's Pricing Rule engine uses this to check territory-level applicability conditions defined on the Pricing Rule itself (the `applicable_for = "Territory"` field on the Pricing Rule DocType).
 
-> **Unverified:** The Coale-specific Territory Price Lists (`territory_price_lists` DocType) override the POS Store's default price list per territory. The lookup chain between this table and the price list resolution in `apply_pricing_rules_to_cart` was not traced in full. The `territory_price_lists` child table is defined but its population during `apply_pricing_rules_to_cart` was not confirmed in code.
+This is distinct from the Coale-specific `territory_price_lists` feature. That custom child table — and any traversal of the territory tree to override the price list — is not wired into `apply_pricing_rules_to_cart` or any other server-side pricing function. A customer's territory does not currently change which price list their cart prices are pulled from; only `Customer.default_price_list`, `Customer Group.default_price_list`, or the POS Profile's `selling_price_list` do.
 
 ## PricingPanel (Desk)
 

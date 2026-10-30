@@ -85,7 +85,17 @@ Backend: `coale_pos.api.print.send_receipt_sms(invoice_name, recipient_phone, me
 - The default message body includes: company, invoice, date, total, paid amount.
 - SMS delivery requires the Frappe SMS Settings (`SMS Settings` DocType) to be configured with a provider.
 
-> **Known issue:** WhatsApp is shown as a planned channel in the product documentation but is not implemented in the current frontend (`ReceiptSendDialog.vue`). The dialog only has Email and SMS buttons.
+---
+
+## WhatsApp receipts
+
+1. Click **WA** in the dialog. A phone number input appears pre-filled from the customer's `mobile_no`.
+2. Edit the number if needed (supported formats: `07xx…`, `+254…`, `254…`).
+3. Click **Open WhatsApp**. A new browser tab opens to `https://wa.me/<number>?text=<receipt summary>` with the message pre-filled (company name and invoice number). The cashier presses **Send** inside WhatsApp.
+
+WhatsApp receipts open in a new tab using the WhatsApp click-to-chat protocol. No backend credentials are required. The message is pre-filled but the cashier sends it manually. Auto-send without user interaction is not supported by this channel.
+
+Kenyan numbers are normalised automatically: `07xx` → `2547xx`, `+254` → `254`, `254xxx` is kept as-is.
 
 ---
 

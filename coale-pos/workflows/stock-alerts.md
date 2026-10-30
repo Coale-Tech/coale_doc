@@ -7,19 +7,19 @@ Stock alerts are notifications created when an IoT device (RFID reader, shelf se
 
 ## How alerts are created
 
-Alerts originate from two paths:
-
 ### Path 1 — IoT device stock update
 
-An IoT device sends a heartbeat or stock-update payload to `coale_pos.api.iot_devices.heartbeat`. When the reported quantity differs from the bin quantity in ERPNext, the API creates a **Stock Variance** or **IoT Stock Update** alert.
-
-> **Unverified:** The exact trigger that creates a `Stock Alert` from a device heartbeat is not implemented in `iot_devices.py` or `heartbeat.py` as of the current codebase. `heartbeat.py` only updates `last_seen` on the `IoT Device` record. Alert creation from IoT devices is documented in the DocType JSON but the triggering code was not found in the source.
+An IoT device sends a heartbeat payload to `coale_pos.api.iot_devices.heartbeat`. The heartbeat endpoint currently updates `last_seen` on the `IoT Device` record only; it does not create a `Stock Alert`. IoT-sourced stock variance alerts (`IoT Stock Update`, `Stock Variance` types) are reserved for a future integration that compares the device's reported quantity against the ERPNext bin quantity and calls the same creation logic below.
 
 ### Path 2 — Low-stock threshold (scheduled job)
 
-`tasks.py` runs scheduled jobs including a stock-check task that queries items whose warehouse stock falls below a configured threshold and creates **Low Stock** or **Out of Stock** alerts.
+`coale_pos.tasks.check_low_stock_alerts` runs every hour (registered in `hooks.py` under `scheduler_events.hourly`). It queries `tabItem INNER JOIN tabBin` for items whose `actual_qty ≤ safety_stock` and `safety_stock > 0`, then for each item/warehouse pair:
 
-> **Unverified:** The specific task name and schedule for this check were not found in `tasks.py` in the current codebase. See [Scheduled Jobs](../administration/scheduled-jobs.md) for the confirmed task list.
+1. Skips the pair if a `Stock Alert` with status **New**, **Needs Review**, or **Acknowledged** already exists (no duplicate).
+2. Creates a new `Stock Alert` record with:
+   - `alert_type`: `"Out of Stock"` when `actual_qty ≤ 0`, otherwise `"Low Stock"`.
+   - `item_code`, `warehouse`, `system_qty` (actual), `reported_qty` (safety stock), `variance` (actual − safety), `timestamp`.
+3. Also creates a `Notification Log` (Desk bell) for every user who has a `User Permission` for the warehouse.
 
 ## Alert types
 

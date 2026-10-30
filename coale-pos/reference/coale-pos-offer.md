@@ -72,7 +72,8 @@ Only the fields that correspond to the selected **Offer Type** are visible in th
 |---|---|---|---|---|
 | **Auto Apply** | `auto_apply` | Check | 1 | When ticked, the POS frontend applies this offer without cashier action. When un-ticked, the cashier must choose it from the `OfferSelector`. Used in the sort key: `applicable.sort(key=lambda o: (-o["priority"], not o["auto_apply"], o["title"]))`. |
 | **Priority** | `priority` | Int | 0 | Higher numbers rank first. Used to break ties among multiple applicable offers. |
-| **Usage Limit** | `usage_limit` | Int | | Maximum total uses (across all sessions and customers). Read from the field but **not enforced in code** as of this version — `_evaluate_offer` does not check `usage_limit`. Only documentary. Mark remaining behaviour with care. |
+| **Usage Limit** | `usage_limit` | Int | | Maximum total uses across all sessions and customers. When set to a non-zero value, `_evaluate_offer` returns "Offer usage limit reached" once `times_used ≥ usage_limit`. Leave at 0 (default) for unlimited use. |
+| **Times Used** | `times_used` | Int | 0 | Read-only counter, incremented automatically when a Sales Invoice containing this offer is submitted via `create_pos_invoice`. Never edited manually. |
 
 ## Naming, submittability, and permissions
 
@@ -96,7 +97,6 @@ Server-side evaluation happens entirely in `coale_pos/api/offers.py`:
 2. `apply_offer_to_cart(offer_name, items, ...)` — applies a single named offer; re-evaluates rather than caching.
 3. `_compute_reward` — dispatches to a different code path per offer type (see the Rewards table above).
 
-> **Known issue:** The `usage_limit` field exists in the DocType JSON but `_evaluate_offer` never reads it. The offer fires regardless of how many times it has been used.
 
 ![Coale POS Offer list view showing all active offers](../images/coale-pos-offer-03-list.png)
 

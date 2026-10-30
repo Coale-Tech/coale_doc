@@ -82,17 +82,20 @@ Cache keys used by Coale POS follow the prefix `pos_items:`, `pos_pricing:`, `po
 
 ### 6. Service-worker cache bust
 
-> **Known issue:** The service worker registration is currently **disabled** in `frontend/src/main.js` (line 23: `if (false && ...)`) — the `if (false)` guard prevents the SW from ever registering. This means the browser does not cache the app offline and no cache-bust is needed between upgrades. However, if the SW is re-enabled in a future version, you must append a new cache version to `sw.js` or change the Workbox precache manifest version so that browsers discard the old cache.
+Coale POS registers a Workbox-powered service worker at `/coale-pos-sw.js`. The
+precache manifest embedded in the SW is versioned by content hash — when you
+rebuild the frontend (`yarn build`) the manifest changes, and browsers detect the
+difference on the next page load. `cleanupOutdatedCaches()` evicts old-version
+entries automatically.
 
-If the service worker is ever re-enabled, instruct cashiers after upgrade:
+No manual cache-busting is required for routine upgrades. If you need to force an
+immediate reset on a device (e.g. during rollback), instruct the cashier to:
 
 1. Open Chrome on the POS device.
 2. Navigate to `chrome://serviceworker-internals/`.
-3. Find the entry for `/assets/coale_pos/frontend/sw.js`.
+3. Find the entry for `/coale-pos-sw.js`.
 4. Click **Unregister**.
 5. Reload the POS URL.
-
-Alternatively, bump the `version` in the Workbox precache manifest to force automatic cache invalidation.
 
 ### 7. Restart services
 

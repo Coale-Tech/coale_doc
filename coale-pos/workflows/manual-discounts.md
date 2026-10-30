@@ -10,9 +10,7 @@ A manual discount reduces the cart subtotal by a percentage or a flat amount. It
 ## Prerequisites
 
 - The cart must contain at least one item.
-- The user must have the `can_apply_manual_discount` permission in their [POS Role Permission](../reference/pos-role-permission.md) record (or be a System Manager).
-
-> **Unverified:** The exact permission key for manual discounts is not declared in `ManualDiscountInput.vue` itself — the component calls `posStore.applyManualDiscount` which validates on the store level. Check `coale_pos.api.permission` and the `pos.js` store if you need to restrict this.
+- The user must have the `can_apply_discount` permission in their [POS Role Permission](../reference/pos-role-permission.md) record (or be a System Manager). This field is a boolean (`can_apply_discount = 1`) on the **POS Role Permission** DocType. The `max_discount_percent` field on the same record limits how large a discount they can apply (0 = no limit configured; 100 = any percentage allowed).
 
 ---
 
@@ -72,9 +70,14 @@ Total = (Subtotal − item-level discounts − manual discount) + Tax
 
 ## Limits and approval gates
 
-By default, `ManualDiscountInput` enforces only its own validation rules (≤ 100% / ≤ subtotal). If your organisation requires manager approval for discounts above a threshold, configure the `max_discount_percent` field in [Coale POS Settings](../reference/coale-pos-settings.md) and set up an [Approval](approvals.md) rule for the `manual_discount` action.
-
-> **Unverified:** The exact POS Settings field name and the approval-trigger code path for discount thresholds were not verified in the sandbox. Check `coale_pos.api.approvals.py` for the `can_apply_manual_discount` guard if you plan to enforce this.
+The server-side gate in `coale_pos.api.pos` checks the `can_apply_discount` flag
+and the `max_discount_percent` threshold from the user's **POS Role Permission** record
+before accepting a checkout with a discount. `ManualDiscountInput.vue` enforces the
+same numeric bounds client-side (≤ 100% / ≤ subtotal), but the authoritative check
+is the server-side permission gate that rejects any invoice where the discount
+exceeds `max_discount_percent` for the cashier's role. Both the boolean and the
+threshold are merged across all of the user's active POS Role Permission rows
+(most-permissive wins: OR for booleans, MAX for `max_discount_percent`).
 
 ---
 

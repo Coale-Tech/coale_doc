@@ -49,13 +49,13 @@ Repeat for parent territories if you want to set a fallback price list at a high
 
 ## How the cashier UI uses it
 
-When a cashier selects a customer, `coale_pos.api.pricing.get_territory_price_list` (called from the pos.js store) queries the `custom_price_list` child table for the customer's territory and its ancestors (walking up the territory tree). The first price list found is applied to the invoice.
+When a cashier selects a customer, `apply_pricing_rules_to_cart` in `pricing_rules.py` resolves `customer.territory` and passes it to ERPNext's `get_pricing_rules` in the args dict. ERPNext uses this to filter Pricing Rules that have `applicable_for = "Territory"`. **This is not the same as the `territory_price_lists` child table feature.**
 
-> **Unverified:** The exact traversal algorithm (depth-first vs. most-specific-first) was not traced at the time of writing. If territory-based pricing behaves unexpectedly for nested territories, inspect `coale_pos.api.pricing` for the traversal logic.
+The `custom_price_list` child table (the rows added to each Territory) is **not currently read** by any server-side pricing function. No `get_territory_price_list` function exists in `coale_pos.api.pricing`. A customer's territory does not override the active price list — price list resolution follows: `Customer.default_price_list` → `Customer Group.default_price_list` → POS Profile `selling_price_list`.
 
 ## Relationship to POS Profile price list
 
-The territory price list overrides the POS Profile's **Selling Price List** for customers whose territory has a price list configured. If no territory price list is found, the profile's price list is used.
+The `territory_price_lists` child table is defined in the DocType and is editable in Desk, but it is not yet integrated into the price list resolution logic. The POS Profile's `selling_price_list` remains the effective default; territory rows in this child table have no effect on checkout pricing in the current version.
 
 ## Permissions
 

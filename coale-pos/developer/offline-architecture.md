@@ -9,23 +9,35 @@ Coale POS is designed to continue accepting sales when the network to the Frappe
 
 Source: `frontend/src/sw.js`.
 
-The service worker is built with [Workbox](https://developer.chrome.com/docs/workbox) and registered from `frontend/src/main.js`.
+`frontend/src/sw.js`, compiled by `vite-plugin-pwa` with the `injectManifest`
+strategy. The compiled SW is deployed at `coale_pos/www/coale-pos-sw.js` (served
+at `/coale-pos-sw.js`). It is served from outside `/coale-pos/` because the
+`/coale-pos/<path>` route rule renders the SPA page for every path under it. The
+registration in `main.js` passes `{ scope: '/coale-pos/' }`; a scope narrower than
+the script directory needs no `Service-Worker-Allowed` header. Precache URLs are
+prefixed with `/assets/coale_pos/frontend/` at build time (`modifyURLPrefix` in
+`vite.config.js`). Frappe caches served `www` files, so run
+`bench clear-website-cache` after deploying a new build.
 
-> **Known issue:** The service worker registration is currently **disabled** in production builds. In `frontend/src/main.js` line 23, the registration code is guarded by `if (false && ...)`. The `vite-plugin-pwa` plugin is also commented out in `vite.config.js` (line 4). As a result, the browser does not install the SW and **offline caching of the app shell is not active**. The device must have network access to load the Vue SPA. Only the IndexedDB-based data cache is operational for offline sales.
-
-When (and if) the service worker is re-enabled, the caching strategies are:
+Caching strategies:
 
 | Route / resource type | Workbox strategy | Cache name | TTL |
 |---|---|---|---|
-| SPA navigation (HTML) | `NetworkFirst` | `coale-pos-html` | 7 days |
-| Coale POS API calls (`/api/method/coale_pos.api*`) | `NetworkFirst` | `coale-pos-api` | 5 minutes |
-| Images | `CacheFirst` | `coale-pos-images` | 30 days |
-| Fonts | `CacheFirst` | `coale-pos-fonts` | 365 days |
-| CSS and JS | `StaleWhileRevalidate` | `coale-pos-assets` | — |
+| SPA navigation (HTML) | `NetworkFirst` (3 s timeout) | `navigations` | — |
+| Coale POS API calls (`/api/method/coale_pos.api*`) | `NetworkFirst` (5 s timeout) | `api-cache` | 24 h, 100 entries |
+| Images | `CacheFirst` | `images` | 30 days, 100 entries |
+| Fonts | `CacheFirst` | `fonts` | 365 days, 20 entries |
+| CSS and JS | `StaleWhileRevalidate` | `static-resources` | — |
 
-Precached assets (all JS/CSS output of the Vite build) are registered via `precacheAndRoute(self.__WB_MANIFEST)`. The `cleanupOutdatedCaches()` call removes entries from previous build versions.
+Precached assets (all JS/CSS output of the Vite build) are registered via
+`precacheAndRoute(self.__WB_MANIFEST)`. The `cleanupOutdatedCaches()` call removes
+cache entries from previous build versions, so stale assets are evicted
+automatically after an upgrade.
 
-The SW listens for a `SKIP_WAITING` message (sent by the main thread on update) to activate a new SW immediately without waiting for the old one to release clients.
+The SW listens for a `SKIP_WAITING` message (sent by the main thread on update) to
+activate a new SW immediately without waiting for the old one to release all clients.
+API calls (`/api/`) are never matched by navigation or static-asset routes, so the
+IndexedDB offline layer remains the authority for all POS data.
 
 ## IndexedDB schema (Dexie.js)
 

@@ -3,7 +3,7 @@ title: Notifications
 order: 20
 ---
 
-Coale POS emits two classes of notification: **emails** sent by scheduler tasks and **Frappe Notification Logs** (the bell-icon alerts visible on the Desk header). The app does not register any `Notification` DocType fixtures that fire on document save; all alerts are generated programmatically.
+Coale POS emits three classes of notification: **emails** sent by scheduler tasks, **Frappe Notification Logs** (the bell-icon alerts visible on the Desk header) created programmatically, and **Frappe Notification** DocType records (document-event triggers shipped as fixtures) that fire on document save/submit.
 
 ## Emails
 
@@ -57,15 +57,17 @@ These appear as `Notification Log` documents (type: `Alert`) and show in the Des
 
 ### Low Stock Alert
 
-**When:** Triggered by `coale_pos.tasks.check_low_stock_alerts` (hourly scheduler), for every `Stock Alert` record whose item's bin quantity falls below `reorder_level`.
+**When:** Triggered by `coale_pos.tasks.check_low_stock_alerts` (hourly scheduler), for every item/warehouse pair whose `actual_qty ≤ safety_stock`.
 
-**Recipient:** The `notify_user` field on the `Stock Alert` document.
+**What it creates:**
+1. A `Stock Alert` record (type: `Low Stock` or `Out of Stock`) in the Desk list.
+2. A `Notification Log` (Desk bell, type: `Alert`) for every user holding a `User Permission` for that warehouse.
 
-**Document link:** `Stock Alert / <name>`.
+**Recipient (Notification Log):** Users with a `User Permission` for the warehouse.
 
-**Source:** `coale_pos/tasks.py` lines 267–329.
+**Subject:** `Low Stock Alert - <warehouse>`
 
-> **Note:** The exact notification log fields for the low stock alert depend on the `Stock Alert` DocType configuration. See [stock-alert.md](../reference/stock-alert.md) for the full field list.
+**Source:** `coale_pos/tasks.py`, `check_low_stock_alerts`.
 
 ## Realtime events (Socket.IO)
 
@@ -81,6 +83,13 @@ Socket.IO connection details (site name used as namespace, port for dev benches)
 
 ## Frappe Notification fixtures
 
-The app exports a `Notification` fixture filter (`{"dt": "Notification", "filters": [["module", "=", "Coale POS"]]}`) in `hooks.py`. As of the current version, **no Notification documents are shipped** in this filter — the notification fixtures list is intentionally empty. All alerts are code-generated (see above).
+The app ships four `Notification` records exported in `coale_pos/fixtures/notification.json` and loaded via the fixture filter `{"dt": "Notification", "filters": [["module", "=", "Coale POS"]]}` in `hooks.py`. These are document-event–driven notifications (not code-generated):
 
-> **Unverified:** The exact content of weekly report emails and whether any Notification DocType records exist on a live site were not confirmed by running the app in a test environment. The code paths above are derived from `coale_pos/tasks.py`.
+| Name | Document Type | Event | Channel | Condition |
+|---|---|---|---|---|
+| **POS High Cash Variance Alert** | POS Closing Entry | Submit | System (Desk bell) | `\|custom_total_cash_variance\| > 1000` |
+| **POS Daily Summary Email** | POS Closing Entry | Submit | Email | (none — fires on every session close) |
+| **POS Return Submitted for Approval** | Sales Invoice | Submit | System (Desk bell) | `is_pos and is_return` |
+| **POS Large Transaction Alert** | Sales Invoice | Submit | System (Desk bell) | `is_pos and not is_return and grand_total > 50000` |
+
+All four are enabled by default. After `bench migrate`, confirm they appear in **Desk → Notification** filtered by module **Coale POS**.

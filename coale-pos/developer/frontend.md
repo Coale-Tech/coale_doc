@@ -183,11 +183,12 @@ yarn build
 ```
 
 Output:
-- JS/CSS → `coale_pos/public/frontend/`
-- Index HTML → `coale_pos/www/coale-pos.html`
+- JS/CSS/assets → `coale_pos/public/frontend/`
+- Index HTML → `coale_pos/www/coale-pos.html` (Jinja template served by Frappe at `/coale-pos`)
+- Service worker → `coale_pos/public/frontend/sw.js` (compiled bundle) and `coale_pos/www/coale-pos-sw.js` (served at `/coale-pos-sw.js`)
 - Source maps included (`sourcemap: true`)
 
-After building, run `bench build --app coale_pos` to copy assets to the site's public directory and clear old files.
+After building, run `bench build --app coale_pos` to copy assets to the site's public directory.
 
 ### Build configuration
 
@@ -202,6 +203,7 @@ Key `vite.config.js` options:
 | `sourcemap: true` | Build config | Source maps for production debugging |
 | `target: "es2015"` | Build config | Broad browser compatibility |
 | `chunkSizeWarningLimit: 1500` | Build config | Silences large chunk warnings for the full POS store |
+| `VitePWA(strategies: 'injectManifest')` | vite-plugin-pwa | Compiles `src/sw.js` with Workbox and injects precache manifest |
 
 ## Adding a new page
 

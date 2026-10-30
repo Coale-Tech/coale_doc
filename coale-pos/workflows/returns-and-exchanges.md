@@ -41,11 +41,7 @@ The orange panel in the cart shows:
 
 ### Return reason
 
-The return reason field is required. The **Checkout** / **Process Return** button stays disabled until the field is non-empty. Internally `posStore.returnReason` is checked: `!posStore.returnReason?.trim()` blocks checkout.
-
 Default reasons (loaded from `coale_pos.api.past_orders.get_return_reasons`): Defective/Damaged, Wrong Item, Changed Mind, Other. If the API call fails the frontend defaults to these four.
-
-> **Known issue:** The `ReturnReasonDialog.vue` component file still exists in the codebase but is no longer mounted in `Retail.vue` (a comment says "ReturnReasonDialog removed — return reason is now inline in CartPanel"). The inline text field in the cart replaced the modal.
 
 ---
 

@@ -58,7 +58,7 @@ ORDER BY total_amount DESC
 
 `percentage` is computed in Python after the query as `(total_amount / grand_total) * 100`.
 
-The cash vs. digital split in the summary uses the same string-matching as the Daily Sales Summary: payment methods containing "cash" are Cash; everything else is Digital. Methods containing neither keyword land in Digital.
+The cash vs. digital split in the summary uses the `type` field of the **Mode of Payment** DocType: modes with `type == "Cash"` count as Cash; all other types (Bank, Phone, General) count as Digital. This is consistent with the classification used by the **POS Daily Sales Summary** report.
 
 ## Chart
 

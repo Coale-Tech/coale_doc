@@ -41,17 +41,25 @@ Only submitted Closing Entries (`pce.docstatus = 1`) are included.
 | **Cash Variance** | `cash_variance` | Currency | `pce.custom_total_cash_variance` = Actual Cash − Expected Cash. Positive = overage; negative = shortage. |
 | **Variance Notes** | `variance_notes` | Data | `pce.custom_cash_variance_notes` — notes entered by the cashier when discrepancies were present. |
 
+Only submitted Closing Entries (`pce.docstatus = 1`) are included.
+
 ## How numbers are calculated
 
-The report uses a single SQL query from `tabPOS Closing Entry` with a subquery for `invoice_count`. Expected Cash, Actual Cash, Cash Variance, and Variance Notes are read from **custom fields** that Coale POS adds to the stock `POS Closing Entry` DocType. If these custom fields are missing or unpopulated (e.g. for sessions closed without the Coale POS dialog), those columns will show zero.
+The report uses a single SQL query from `tabPOS Closing Entry` with a subquery for `invoice_count`. Expected Cash, Actual Cash, Cash Variance, and Variance Notes are read from **custom fields** that Coale POS adds to the standard `POS Closing Entry` DocType.
+
+These fields are computed automatically in the `validate_pos_closing` hook (called on every save and submit of a POS Closing Entry, whether submitted from the Coale POS dialog or from the ERPNext Desk). The hook reads each row of `payment_reconciliation` and sums the `expected_amount` and `closing_amount` of any row whose Mode of Payment `type` is `"Cash"`:
+
+- `custom_expected_cash_amount` = sum of `expected_amount` for Cash-type rows.
+- `custom_physical_cash_total` = sum of `closing_amount` for Cash-type rows.
+- `custom_total_cash_variance` = `custom_physical_cash_total − custom_expected_cash_amount`.
+
+Sessions closed from Desk without an explicit physical count will have `custom_physical_cash_total = 0` (the Desk form does not prompt for a cash count), resulting in a negative variance equal to the expected cash amount.
 
 Session duration is computed in Python after the query using `frappe.utils.time_diff_in_hours`.
 
 ## Chart
 
-A bar chart of **Cash Variance** per session (up to 30 most recent sessions, sorted chronologically). Green bars represent overages; red bars represent shortages.
-
-> **Known issue:** The chart's colour list (`["#5e64ff"]`) is a single blue colour. The per-bar green/red colouring logic in the Python code (`colors = ["#28a745" if v >= 0 else "#ff5858" for v in variances]`) builds a per-bar colour list, but Frappe's chart renderer applies the first entry of `"colors"` globally and ignores per-bar colours. All bars render in blue regardless of variance direction.
+A bar chart of **Cash Variance** per session (up to 30 most recent sessions, sorted chronologically). Green bars represent overages (positive variance); red bars represent shortages (negative variance).
 
 ## Report summary (KPI cards)
 
@@ -70,7 +78,7 @@ A bar chart of **Cash Variance** per session (up to 30 most recent sessions, sor
 
 ![POS Session Reconciliation](../images/pos-session-reconciliation-01-report.png)
 
-The screenshot shows 3 sessions, 16 invoices, Total Sales KES 18,500. All three sessions show Expected Cash = KES 0.00 and Actual Cash = KES 0.00, giving Cash Variance = 0. This is expected for sessions that were closed from the ERPNext Desk directly (without the Coale POS closing dialog), where the `custom_expected_cash_amount` and `custom_physical_cash_total` custom fields are not populated.
+The screenshot shows 3 sessions, 16 invoices, Total Sales KES 18,500. Cash variance bars are green for overages and red for shortages. Sessions closed from the Desk without entering a physical cash count show `custom_physical_cash_total = 0`, giving a negative variance equal to the expected cash amount.
 
 ## Export and scheduling
 

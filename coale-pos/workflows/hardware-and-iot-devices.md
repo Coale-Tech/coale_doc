@@ -77,7 +77,7 @@ Every heartbeat call (`iot_devices.py`, `heartbeat(device_id, api_key)`):
 4. If the key matches: sets `last_seen = now_datetime()` via `frappe.db.set_value`.
 5. Returns `{"success": true, "message": "OK"}`.
 
-> **Known issue:** The heartbeat endpoint is declared `allow_guest=True` (no login cookie required from the network), but includes `frappe.has_permission("IoT Device", "write", throw=True)` before writing. When the calling device is unauthenticated (Guest user), this permission check throws and the heartbeat is rejected. Devices must authenticate with a Frappe API token pair or the `allow_guest` gate must be revised. This is a known limitation of the current implementation.
+The endpoint is declared `allow_guest=True` — no login cookie is required. Authentication is entirely by HMAC: a device that supplies a valid `device_id` and the correct `api_key` can update its heartbeat without a Frappe session. Only `last_seen` is written; no other data is exposed or modified.
 
 ## Listing devices
 

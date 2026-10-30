@@ -75,17 +75,29 @@ Sales completed while the POS device is offline are stored locally and synced to
 
 The eTIMS signing for offline-synced sales therefore happens after the cashier reconnects, not at the time of sale. The QR reprint mechanism handles this: the pending reprint is written to `localStorage` during sync and cleared after signing.
 
-> **Unverified:** The exact timing of eTIMS signing for offline-synced invoices (whether the `etims_invoice_signed` realtime event can arrive while the device is still offline and queued for sync, and what happens in that case) was not observed during documentation. The `reconcilePendingReprints` backstop should handle it on reconnect.
+The `reconcilePendingReprints` backstop handles any reprint whose realtime event arrived before the device reconnected: it fires on session load and retries any localStorage entries that did not receive a signed confirmation.
 
 ---
 
-## POS SPA CSRF token bug
+## POS SPA CSRF token
 
-> **Known issue**: The Coale POS SPA (`/coale-pos`) does not reliably set `window.csrf_token` because Frappe's standard website boot context (`context.boot`) is populated before `coale-pos.py:get_context` runs, and Frappe's website renderer overwrites it with the standard boot variables. As a result, `frappe-ui`'s `call()` function cannot find the CSRF token and all POST requests from a fresh SPA load fail with `CSRFTokenError: Invalid Request`.
+The Coale POS SPA reads `window.csrf_token` for every API request. The token is
+injected by the server-rendered `coale-pos.html` template's boot loop (Jinja:
+`{% for key in boot %} window["{{ key }}"] = ... {% endfor %}`). This requires
+Frappe to find and load the Python controller `coale_pos/www/coale_pos.py` (note
+the underscore form — Frappe converts hyphens in template names to underscores
+when searching for the companion Python module). A secondary safety net in
+`frappeShim.js` reads `window.frappe.csrf_token` (from the boot's `frappe`
+object) and propagates it to `window.csrf_token` if the top-level key was not
+set.
 
-**Workaround**: Navigate to `/desk` first (which sets the CSRF token cookie properly), then navigate to `/coale-pos/pos`. The browser session is shared and the SPA's fetch calls will succeed.
+The boot values are produced by `get_context` in `coale_pos/www/coale_pos.py`,
+which converts every value to a plain `str` (a werkzeug `LocalProxy` such as
+`frappe.lang` makes the template's `tojson` fail with a 500).
 
-This bug is tracked in the Coale POS codebase. The fix is to either: (a) inject the CSRF token from the Frappe session cookie in `frappeShim.js`, or (b) fix the `get_context` override to not shadow Frappe's own boot.
+If you see `CSRFTokenError` errors after a fresh login, clear browser cookies,
+reload the page, and ensure the server is running the latest app code (run
+`bench migrate`).
 
 ---
 ## Checking eTIMS status from the Past Orders panel

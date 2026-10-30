@@ -32,10 +32,10 @@ The report raises `frappe.throw` if `from_date > to_date`.
 | **Gross Sales** | `gross_sales` | Currency | Sum of `grand_total` for non-return invoices only (`is_return = 0`). |
 | **Returns** | `returns` | Currency | Sum of `ABS(grand_total)` for return invoices (`is_return = 1`). |
 | **Net Sales** | `net_sales` | Currency | Gross Sales − Returns (computed as `SUM(CASE WHEN is_return=0 THEN grand_total ELSE -ABS(grand_total) END)`). |
-| **Cash** | `cash_amount` | Currency | Total paid via payment methods whose name contains "cash" (case-insensitive). Non-return invoices only. |
-| **Card** | `card_amount` | Currency | Total paid via methods whose name contains "card", "visa", or "master". Non-return invoices only. |
-| **M-Pesa** | `mpesa_amount` | Currency | Total paid via methods whose name contains "mpesa" or "m-pesa". Non-return invoices only. |
-| **Other** | `other_amount` | Currency | All other payment methods not captured in Cash, Card, or M-Pesa. |
+| **Cash** | `cash_amount` | Currency | Total paid via Modes of Payment whose ERPNext **type** is `Cash`. Non-return invoices only. |
+| **Card / Bank** | `card_amount` | Currency | Total paid via modes whose type is `Bank`. Non-return invoices only. |
+| **M-Pesa** | `mpesa_amount` | Currency | Total paid via modes whose type is `Phone`. Non-return invoices only. |
+| **Other** | `other_amount` | Currency | Modes whose type is `General` (or unknown). |
 | **Avg Transaction** | `avg_transaction` | Currency | `net_sales / invoice_count`. |
 
 ## How numbers are calculated
@@ -44,18 +44,18 @@ The report uses two SQL queries:
 
 **Query 1** — daily totals from `tabSales Invoice` grouped by `posting_date`.
 
-**Query 2** — payment breakdown from `tabSales Invoice Payment` joined to `tabSales Invoice`, grouped by `posting_date` and `mode_of_payment`.
+**Query 2** — payment breakdown from `tabSales Invoice Payment` LEFT-JOINed to `tabMode of Payment`, grouped by `posting_date` and `mode_of_payment`.
 
-The two result sets are merged in Python. Payment method classification is done by string-matching the `mode_of_payment` name:
+The two result sets are merged in Python. Payment method classification uses the `type` field of the **Mode of Payment** DocType:
 
-```python
-if "cash" in mode:        → cash_amount
-elif "card" or "visa" or "master" in mode:  → card_amount
-elif "mpesa" or "m-pesa" in mode:  → mpesa_amount
-else:                      → other_amount
+```
+type == "Cash"   → cash_amount
+type == "Bank"   → card_amount
+type == "Phone"  → mpesa_amount
+type == "General" (or missing) → other_amount
 ```
 
-> **Known issue:** Payment methods that contain none of the above keywords (e.g. "Bank Transfer", "Cheque", "Store Credit") land in `other_amount`. There is no way to change this mapping without modifying the report script.
+This matches the classification used by the **POS Payment Analysis** report's Cash vs. Digital summary.
 
 ## Chart
 
