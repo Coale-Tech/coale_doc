@@ -11,16 +11,16 @@ Document what the application actually does, verified against its source and a r
 ```
 <app-slug>/
   README.md                 overview (landing page of the app group)
-  01-getting-started/       install, first-run wizard, settings (every field), roles
-  02-workflows/             one page per business process, step by step
-  03-reference/             one page per DocType (or small family), then custom fields added to stock DocTypes
-  04-reports/               one page per report
-  05-administration/        scheduled jobs, queues, APIs, logs, error codes, troubleshooting
-  06-developer/             architecture, hooks, data flow, API, extending
+  getting-started/          install, first-run wizard, settings (every field), roles
+  workflows/                   one page per business process, step by step
+  reference/                   one page per DocType (or small family), then custom fields added to stock DocTypes
+  reports/                       one page per report
+  administration/         scheduled jobs, queues, APIs, logs, error codes, troubleshooting
+  developer/                  architecture, hooks, data flow, API, extending
   images/                   all screenshots for the app, flat
 ```
 
-Each folder has a `README.md` that introduces the section and links its pages. Page order comes from `order:` front matter.
+Each folder has a `README.md` (with `title:` and `order:` front matter) that introduces the section and links its pages. Section `order` values: getting-started 20, workflows 30, reference 40, reports 50, administration 60, developer 70; the app `README.md` is 10. Page `order` inside a section increments by 10. No numeric prefixes in file or folder names: they leak into URLs.
 
 ## Page front matter
 
@@ -71,4 +71,4 @@ Plain and exact. Second person for procedures. Present tense. Tables for fields 
 
 ## Links
 
-Relative links between pages with the `.md` extension, for example `[Etims Settings](../03-reference/etims-settings.md)`. Link every DocType, report and role mention the first time it appears on a page.
+Relative links between pages with the `.md` extension, for example `[Etims Settings](../reference/etims-settings.md)`. Link every DocType, report and role mention the first time it appears on a page.
