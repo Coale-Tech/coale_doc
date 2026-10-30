@@ -1,6 +1,6 @@
 ---
 title: Item Registration
-order: 10
+order: 120
 ---
 
 ## Goal

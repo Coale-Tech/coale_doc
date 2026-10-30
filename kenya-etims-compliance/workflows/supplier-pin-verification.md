@@ -1,6 +1,6 @@
 ---
 title: Supplier PIN Verification
-order: 30
+order: 70
 ---
 
 This page covers how the app checks a supplier's KRA PIN. There are three mechanisms: a format check every time you save a Supplier, an on-demand lookup against the KRA **PIN Checker by PIN** API, and a weekly batch job. The result is stored in **KRA PIN Verified** and **PIN Verified Date** on the Supplier ([Supplier custom fields](../reference/supplier-custom-fields.md)). A Purchase Invoice shows a warning headline while the supplier is not verified.

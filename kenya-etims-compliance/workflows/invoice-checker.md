@@ -1,6 +1,6 @@
 ---
 title: Invoice Checker
-order: 50
+order: 90
 ---
 
 The Invoice Checker confirms that a supplier's invoice exists in KRA's records before you pay it. It works from the Purchase Invoice form:

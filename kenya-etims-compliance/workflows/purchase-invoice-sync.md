@@ -1,6 +1,6 @@
 ---
 title: Purchase Invoice Sync
-order: 10
+order: 50
 ---
 
 This page explains how an ERPNext Purchase Invoice is reported to KRA eTIMS when you submit it. The app adds fields to the Purchase Invoice (see [Purchase Invoice custom fields](../reference/purchase-invoice-custom-fields.md)) and attaches four document events to it. On submit, it sends the purchase to KRA (`insertTrnsPurchase`), followed by a stock-in movement (`insertStockIO`).

@@ -1,6 +1,6 @@
 ---
 title: KRA purchase pull and reconciliation
-order: 20
+order: 60
 ---
 
 ## Goal

@@ -1,6 +1,6 @@
 ---
 title: Purchase orders
-order: 70
+order: 110
 ---
 
 ## Goal

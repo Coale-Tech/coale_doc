@@ -1,6 +1,6 @@
 ---
 title: BOM Sync
-order: 50
+order: 160
 ---
 
 ## Goal
