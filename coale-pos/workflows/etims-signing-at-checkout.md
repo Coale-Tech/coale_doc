@@ -168,7 +168,7 @@ The following invoices were created while writing this documentation, on a sandb
 | `ACC-SINV-2026-00035` | Wanjiku General Store | Milk ×3, Flour ×1, Juice ×2 | KES 688.50 | Failed (KRA error 999) |
 | `ACC-SINV-2026-00036` | Otieno Hardware | Detergent ×2 | KES 612 | Failed (KRA error 999) |
 
-All three invoices are submitted in ERPNext (`docstatus = 1`), have a KRA invoice number assigned, and carry `custom_etims_queue_status = "Failed"` due to KRA sandbox error 999 (intermittent sandbox behaviour).
+All three invoices are submitted in ERPNext (`docstatus = 1`), have a KRA invoice number assigned, and carry `custom_etims_queue_status = "Failed"` after KRA sandbox error 999.
 
 ---
 
