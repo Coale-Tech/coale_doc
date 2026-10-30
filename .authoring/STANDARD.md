@@ -74,3 +74,16 @@ Plain and exact. Second person for procedures. Present tense. Tables for fields 
 ## Links
 
 Relative links between pages with the `.md` extension, for example `[Etims Settings](../reference/etims-settings.md)`. Link every DocType, report and role mention the first time it appears on a page.
+
+## Re-sync the local Wiki
+
+Local only (production uses the Wiki Space's GitHub App connection, which sync/webhooks drive). From the bench root, pass a GitHub token so the sync bypasses the app connection:
+
+```
+cd /Users/mac/ERPNext/coaletecherp && echo 'import frappe,subprocess
+from wiki.wiki.git_sync import sync_space
+n=frappe.db.get_value("Wiki Space",{"route":"docs"})
+sync_space(n,token=subprocess.check_output(["gh","auth","token"]).decode().strip())
+frappe.db.commit()
+print(frappe.db.get_value("Wiki Space",n,["last_sync_status","last_sync_error"]))' | bench --site coaletech console
+```
