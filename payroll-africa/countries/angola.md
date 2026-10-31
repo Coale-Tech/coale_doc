@@ -1,6 +1,6 @@
 ---
 title: Angola
-order: 150
+order: 20
 ---
 
 The Angola module covers INSS (Instituto Nacional de Segurança Social) contributions for employees and employers. IRT (Imposto sobre o Rendimento do Trabalho — labour income tax) is computed by the HRMS income-tax-slab engine using the **Angola PAYE 2025** slab. Currency is **AOA** (Angolan Kwanza). Statutory authority: Administração Geral Tributária (AGT) for IRT, INSS for social security.

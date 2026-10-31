@@ -1,6 +1,6 @@
 ---
 title: Burundi
-order: 50
+order: 60
 ---
 
 Burundi pays in BIF (Burundian Franc). The Burundi calculator works out INSS social insurance, work-injury insurance, health insurance and the training fund. PAYE comes from HRMS, which applies the Income Tax Slab **"Burundi PAYE 2025"**. Burundi is fully implemented, but read [PAYE uses monthly bands as annual bands](#paye-uses-monthly-bands-as-annual-bands) before you trust any PAYE figure.

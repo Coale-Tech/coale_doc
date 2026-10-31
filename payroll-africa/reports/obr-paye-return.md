@@ -1,6 +1,6 @@
 ---
 title: OBR PAYE Return
-order: 300
+order: 850
 ---
 
 The **OBR PAYE Return** report produces the monthly PAYE return for the Office Burundais des Recettes (OBR), Burundi's tax authority. It lists each employee's gross pay, INSS employee deduction, taxable income, and PAYE withheld.

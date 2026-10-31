@@ -1,6 +1,6 @@
 ---
 title: INSS Angola Remittance
-order: 120
+order: 490
 ---
 
 The **INSS Angola Remittance** report lists each employee's Instituto Nacional de Segurança Social (INSS) contributions for Angola for the selected payroll period. It shows the employee share (3%), employer share (8%), and their combined total (11%). Payroll administrators use it to prepare the monthly Modelo 4 or the online INSS submission.

@@ -1,6 +1,6 @@
 ---
 title: Multi-Country Payroll Summary
-order: 350
+order: 720
 ---
 
 The **Multi-Country Payroll Summary** aggregates submitted salary slips by country for the selected date range, showing headcount, total gross pay, total employee deductions, total employer contributions, total net pay, and cost to company for each country in one consolidated view. HR directors and CFOs use this report to compare payroll costs across jurisdictions and for cross-border cost reporting.

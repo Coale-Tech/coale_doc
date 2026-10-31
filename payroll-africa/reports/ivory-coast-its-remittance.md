@@ -1,6 +1,6 @@
 ---
 title: Ivory Coast ITS Remittance
-order: 160
+order: 530
 ---
 
 The **Ivory Coast ITS Remittance** report lists each employee's gross pay, computed standard deduction (20% of gross), and ITS (Impôt sur les Traitements et Salaires) income tax for the selected period in Côte d'Ivoire. Used to prepare the monthly ITS payment to the Direction Générale des Impôts.

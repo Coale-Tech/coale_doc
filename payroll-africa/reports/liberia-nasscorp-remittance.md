@@ -1,6 +1,6 @@
 ---
 title: Liberia NASSCorp Remittance
-order: 180
+order: 550
 ---
 
 The **Liberia NASSCorp Remittance** report lists employee and employer National Social Security and Welfare Corporation (NASSCorp) contributions for the selected period. Used to prepare the monthly NASSCorp schedule submitted to the social security office.

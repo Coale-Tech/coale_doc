@@ -1,6 +1,6 @@
 ---
 title: Algeria
-order: 40
+order: 10
 ---
 
 Algeria uses the Algerian Dinar (DZD). The calculator covers CNAS (Caisse Nationale des Assurances Sociales) social-security contributions and IRG/PIT (Impôt sur le Revenu Global) progressive income tax. The tax year runs 1 January to 31 December. A `training_tax_rate` field is present in the DocType but **not applied by the calculator** — see edge cases.

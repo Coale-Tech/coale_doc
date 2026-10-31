@@ -1,6 +1,6 @@
 ---
 title: Cabo Verde IRPC Return
-order: 140
+order: 120
 ---
 
 The **Cabo Verde IRPC Return** report lists the personal income tax (IRPC — Imposto sobre o Rendimento das Pessoas Colectivas; for employment, the withholding is commonly called IRPS/IRPC category A) withheld per employee for remittance to Cabo Verde's Direcção Nacional de Receitas do Estado.

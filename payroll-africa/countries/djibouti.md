@@ -1,6 +1,6 @@
 ---
 title: Djibouti
-order: 70
+order: 130
 ---
 
 Djibouti pays in DJF (Djiboutian Franc). The Djibouti calculator works out CNSS (Caisse Nationale de Sécurité Sociale) contributions, capped at a monthly ceiling, and Personal Income Tax (PIT). PIT is computed on annualised income from brackets **hardcoded** in the calculator. Djibouti is implemented, with lower confidence than the larger markets. The sample data has no Djibouti salary slips.

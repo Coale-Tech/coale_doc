@@ -1,6 +1,6 @@
 ---
 title: Liberia PAYE Return
-order: 190
+order: 560
 ---
 
 The **Liberia PAYE Return** report lists each employee's gross pay, PAYE income tax, and NASSCorp employee contribution for the selected period. Used to prepare the monthly PAYE return for the Liberia Revenue Authority (LRA).

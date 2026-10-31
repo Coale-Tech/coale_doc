@@ -1,6 +1,6 @@
 ---
 title: Central African Republic
-order: 50
+order: 90
 ---
 
 The Central African Republic (CAR) is supported by `CentralAfricanRepublicCalculator` (`calculators/central_african_republic.py`) and paid in Central African CFA francs (XAF). The calculator works out CNSS employee and employer contributions on pay capped at eight times the monthly minimum wage. It then applies progressive PIT to annualised pay after the employee CNSS. Setup seeds **Central African Republic Payroll Settings** only. The site has no CAR company or employees, so the examples come from the calculator API.

@@ -1,6 +1,6 @@
 ---
 title: Mauritania PIT Return
-order: 280
+order: 650
 ---
 
 The **Mauritania PIT Return** report lists each employee's gross pay, personal income tax (PIT), and CNSS employee contribution for the selected period. Used to prepare the monthly income tax declaration for the Direction Générale des Impôts.

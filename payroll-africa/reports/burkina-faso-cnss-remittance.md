@@ -1,6 +1,6 @@
 ---
 title: Burkina Faso CNSS Remittance
-order: 110
+order: 90
 ---
 
 The **Burkina Faso CNSS Remittance** report lists monthly social security contributions due to the Caisse Nationale de Sécurité Sociale (CNSS) of Burkina Faso for each employee. It covers both the employee pension share and the employer contribution.

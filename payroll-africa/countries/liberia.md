@@ -1,6 +1,6 @@
 ---
 title: Liberia
-order: 120
+order: 280
 ---
 
 Liberia uses the Liberian dollar (LRD). `LiberiaCalculator` (`calculators/liberia.py`) computes NASSCorp social security (employee and employer) and PAYE income tax. NASSCorp is charged on uncapped gross on this site, because the seeded `nasscorp_ceiling` is 0. PAYE is worked out on annualised taxable pay using three hardcoded brackets (5 / 15 / 25%) above an LRD 70,000 threshold. The rates differ between the docstring, the DocType defaults and the code; see the edge cases below. No employees on this site have `payroll_country` = Liberia, so the examples come from `payroll_africa.api.calculate_deductions`.

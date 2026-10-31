@@ -1,6 +1,6 @@
 ---
 title: NHF Remittance
-order: 210
+order: 760
 ---
 
 The **NHF Remittance** report lists the National Housing Fund (NHF) deductions for each employee in the selected Nigeria company and period. It supports the monthly NHF remittance to the Federal Mortgage Bank of Nigeria (FMBN).

@@ -1,6 +1,6 @@
 ---
 title: Egypt Income Tax Return
-order: 280
+order: 270
 ---
 
 The **Egypt Income Tax Return** report lists the `Income Tax` (salary component) withheld per employee per payroll period for remittance to the Egyptian Tax Authority (ETA). Unlike the standard country report pattern (one row per employee), this report produces **one row per income tax deduction entry**, which means a single employee who was paid in multiple periods within the filter range appears on multiple rows — one per `end_date` month.

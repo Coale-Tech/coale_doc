@@ -1,6 +1,6 @@
 ---
 title: Morocco CNSS Remittance
-order: 310
+order: 680
 ---
 
 The **Morocco CNSS Remittance** report shows CNSS (Caisse Nationale de Sécurité Sociale) contribution amounts per employee per component per month in a transactional format. Unlike other country reports, each row represents one salary component line (employee or employer share) rather than aggregating both on one row. This format simplifies import into the CNSS online portal (Damancom).

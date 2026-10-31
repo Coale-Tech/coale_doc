@@ -1,6 +1,6 @@
 ---
 title: Senegal IR Return
-order: 390
+order: 940
 ---
 
 The **Senegal IR Return** report shows each employee's income tax (Impôt sur le Revenu, IR) and IPRES employee deduction for the selected Senegal company and period. Use it to prepare the monthly IR remittance to the Direction Générale des Impôts (DGI) Sénégal.

@@ -1,6 +1,6 @@
 ---
 title: Cost to Company
-order: 10
+order: 230
 ---
 
 The **Cost to Company** report shows the full employer cost of each employee for a payroll period: gross pay, all employee deductions, net pay, every employer-only statutory contribution as a separate dynamic column, and the computed cost-to-company total. It runs across all countries and all companies in a single view, making it useful for board-level payroll cost reporting.

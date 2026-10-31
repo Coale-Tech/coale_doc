@@ -1,6 +1,6 @@
 ---
 title: Botswana BPF Remittance
-order: 90
+order: 70
 ---
 
 > **Not registered:** This report's source files exist in `payroll_africa/payroll_africa/report/botswana_bpf_remittance/` (the outer app directory) but the file is **not present** in the Frappe module at `payroll_africa/payroll_africa/payroll_africa/report/`. As a result the report is **not loaded** on the site, does not appear in the Desk, and cannot be run. See the [Reports index](README.md) for context.

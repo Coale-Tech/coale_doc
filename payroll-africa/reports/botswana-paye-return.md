@@ -1,6 +1,6 @@
 ---
 title: Botswana PAYE Return
-order: 100
+order: 80
 ---
 
 The **Botswana PAYE Return** report lists Pay As You Earn (PAYE) income tax withheld per employee for monthly remittance to the Botswana Unified Revenue Service (BURS). Botswana has no mandatory national social security scheme; PAYE is the sole statutory payroll deduction.

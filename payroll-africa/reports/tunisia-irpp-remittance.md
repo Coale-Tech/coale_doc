@@ -1,6 +1,6 @@
 ---
 title: Tunisia IRPP Remittance
-order: 530
+order: 1080
 ---
 
 The **Tunisia IRPP Remittance** report shows each employee's professional deduction and Impôt sur le Revenu des Personnes Physiques (IRPP) for the selected Tunisia company and period. Use it to prepare the monthly IRPP remittance to the Direction Générale des Impôts (DGI) Tunisia.

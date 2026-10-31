@@ -1,6 +1,6 @@
 ---
 title: Congo
-order: 40
+order: 120
 ---
 
 Congo here means the **Republic of the Congo (Congo-Brazzaville)**. It is supported by `CongoCalculator` (`calculators/congo.py`) and paid in Central African CFA francs (XAF). The calculator computes:

@@ -1,6 +1,6 @@
 ---
 title: NHIS Schedule
-order: 230
+order: 780
 ---
 
 The **NHIS Schedule** report lists the National Health Insurance Scheme (NHIS) contributions for each employee in the selected Nigeria company and period, showing both the employee (5 %) and employer (10 %) portions. It supports the monthly NHIS remittance schedule.

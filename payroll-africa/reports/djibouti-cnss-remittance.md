@@ -1,6 +1,6 @@
 ---
 title: Djibouti CNSS Remittance
-order: 250
+order: 240
 ---
 
 The **Djibouti CNSS Remittance** report lists monthly social security contributions due to the Caisse Nationale de Sécurité Sociale (CNSS) of Djibouti for each employee, capped at the CNSS ceiling.

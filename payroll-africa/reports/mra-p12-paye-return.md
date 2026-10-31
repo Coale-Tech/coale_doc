@@ -1,6 +1,6 @@
 ---
 title: MRA P12 PAYE Return
-order: 330
+order: 700
 ---
 
 The **MRA P12 PAYE Return** report generates the monthly PAYE schedule (P12 form) required by the Malawi Revenue Authority (MRA). It shows each employee's gross pay, pension deduction, computed taxable pay, and PAYE tax for the selected month. This report is submitted together with the PAYE remittance.

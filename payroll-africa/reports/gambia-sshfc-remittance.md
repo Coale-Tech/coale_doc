@@ -1,6 +1,6 @@
 ---
 title: Gambia SSHFC Remittance
-order: 40
+order: 410
 ---
 
 The **Gambia SSHFC Remittance** report lists submitted salary slips showing employee and employer Social Security and Housing Finance Corporation (SSHFC) contributions. Used to prepare the monthly SSHFC payment and reconciliation form.

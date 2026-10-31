@@ -1,6 +1,6 @@
 ---
 title: Zimbabwe NSSA Remittance
-order: 550
+order: 1100
 ---
 
 The **Zimbabwe NSSA Remittance** report lists employee and employer National Social Security Authority (NSSA) pension contributions for the selected Zimbabwe company and pay period. Use it to prepare the monthly NSSA remittance.

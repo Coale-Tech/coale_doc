@@ -1,6 +1,6 @@
 ---
 title: MRA P9 Deduction Certificate
-order: 340
+order: 710
 ---
 
 The **MRA P9 Deduction Certificate** generates a full-year monthly breakdown of PAYE deductions for one employee in Malawi. Each row represents one calendar month of the selected fiscal year, showing gross pay, pension deduction, taxable pay, and PAYE for that month. The P9 certificate is given to employees at year-end and is used when filing personal income tax returns with the Malawi Revenue Authority.

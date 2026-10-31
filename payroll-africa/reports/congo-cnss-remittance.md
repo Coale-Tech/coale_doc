@@ -1,6 +1,6 @@
 ---
 title: Congo CNSS Remittance
-order: 230
+order: 210
 ---
 
 The **Congo CNSS Remittance** report lists monthly social security contributions due to the Caisse Nationale de Sécurité Sociale (CNSS) and the CAMU (Caisse d'Assurance Maladie Universelle) of the Republic of Congo (Congo-Brazzaville) for each employee. It shows the employer CNSS share, the employee CNSS share, and the employer CAMU health contribution.

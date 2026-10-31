@@ -1,6 +1,6 @@
 ---
 title: Madagascar CNaPS Remittance
-order: 230
+order: 600
 ---
 
 The **Madagascar CNaPS Remittance** report lists social contribution components payable to the Caisse Nationale de Prévoyance Sociale (CNaPS) for the selected period in Madagascar. It covers retirement (employee 1% and employer 13%), health insurance (employee 1% and employer 5%), and the FMFP training fund (1%). Used to prepare the monthly CNaPS bulletin de cotisation.

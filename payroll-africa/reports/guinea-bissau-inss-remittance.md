@@ -1,6 +1,6 @@
 ---
 title: Guinea-Bissau INSS Remittance
-order: 70
+order: 460
 ---
 
 The **Guinea-Bissau INSS Remittance** report lists submitted salary slips showing employee and employer Instituto Nacional de Seguridade Social (INSS) contributions. Payroll administrators use it to prepare the monthly INSS payment schedule for the Ministry of Finance.

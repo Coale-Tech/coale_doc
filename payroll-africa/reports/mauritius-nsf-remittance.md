@@ -1,6 +1,6 @@
 ---
 title: Mauritius NSF Remittance
-order: 290
+order: 660
 ---
 
 The **Mauritius NSF Remittance** report lists employee and employer National Savings Fund (NSF) contributions and the Human Resource Development Council (HRDC) training levy for the selected period in Mauritius. Used to prepare the monthly NSF and HRDC remittance to the Mauritius Revenue Authority (MRA).

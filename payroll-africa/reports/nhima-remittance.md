@@ -1,6 +1,6 @@
 ---
 title: NHIMA Remittance
-order: 220
+order: 770
 ---
 
 The **NHIMA Remittance** report lists each employee's National Health Insurance Management Authority (NHIMA) contributions for the selected Zambia company and period. It supports the monthly remittance schedule submitted to NHIMA.

@@ -1,6 +1,6 @@
 ---
 title: Zimbabwe
-order: 200
+order: 540
 ---
 
 The Zimbabwe module computes NSSA (National Social Security Authority) contributions, PAYE income tax, and the AIDS Levy — all directly inside the Zimbabwe calculator. The calculator operates in **USD** for PAYE and NSSA rate calculations, despite some settings fields being labelled in ZiG. Currency shown on the Settings DocType is **ZiG** but payroll computation is in USD. The statutory authority is ZIMRA (Zimbabwe Revenue Authority) for PAYE and the AIDS Levy; NSSA for social security.

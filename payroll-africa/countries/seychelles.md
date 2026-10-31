@@ -1,6 +1,6 @@
 ---
 title: Seychelles
-order: 70
+order: 430
 ---
 
 Seychelles uses the Seychellois Rupee (SCR). The calculator covers two statutory items: a Social Security employer levy (SSCR — Seychelles Social Security Commission) and PAYE progressive income tax. There is no employee social-security contribution in the current implementation. Rates follow the Seychelles Revenue Commission (SRC) 2026 schedule.

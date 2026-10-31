@@ -1,6 +1,6 @@
 ---
 title: Lesotho
-order: 210
+order: 270
 ---
 
 The Lesotho module computes PAYE income tax directly inside the Lesotho calculator using progressive annual bands and an annual tax credit stored in **Lesotho Payroll Settings**. Currency is **LSL** (Lesotho Loti). The statutory authority is the Lesotho Revenue Authority (LRA).

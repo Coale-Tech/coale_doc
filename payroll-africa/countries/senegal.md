@@ -1,6 +1,6 @@
 ---
 title: Senegal
-order: 40
+order: 420
 ---
 
 Senegal is supported by the `SenegalCalculator` using the CFA Franc (XOF). The calculator computes IPRES pension contributions, CSS health insurance, optional AMO health insurance, and progressive income tax (IR). All are defined by IPRES, CSS, and DGI regulations as of 2025–2026. The site has no Senegal employees; worked examples use `calculate_deductions`.

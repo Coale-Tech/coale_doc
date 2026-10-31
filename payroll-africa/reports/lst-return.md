@@ -1,6 +1,6 @@
 ---
 title: LST Return
-order: 220
+order: 590
 ---
 
 The **LST Return** report lists each employee's monthly take-home pay and Local Service Tax (LST) deducted for the selected period in Uganda. Employers are required to deduct LST monthly and remit it to the local authority where employees' places of work are located. The report supports that remittance.

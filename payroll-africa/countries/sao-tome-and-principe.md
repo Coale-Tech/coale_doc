@@ -1,6 +1,6 @@
 ---
 title: Sao Tome and Principe
-order: 75
+order: 410
 ---
 
 Sao Tome and Principe is supported by `SaoTomePrincipeCalculator` (`calculators/sao_tome_principe.py`) and paid in dobras (STN). The calculator computes INSS employee and employer contributions on pay capped at the INSS ceiling. It then applies progressive PIT to annualised pay after the employee INSS. Setup seeds **Sao Tome and Principe Payroll Settings** only. The site has no Sao Tome and Principe company or employees, so the examples come from the calculator API.

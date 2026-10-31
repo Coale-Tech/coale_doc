@@ -1,6 +1,6 @@
 ---
 title: Niger
-order: 60
+order: 380
 ---
 
 Niger is supported by the `NigerCalculator` using the CFA Franc (XOF). The calculator computes CNSS (Caisse Nationale de Sécurité Sociale) pension contributions, AMO (Assurance Maladie Obligatoire) health contributions, and the ITS progressive income tax using monthly bands as per Ordonnance N°2025-44. The site has no Niger employees; worked examples use `calculate_deductions`.

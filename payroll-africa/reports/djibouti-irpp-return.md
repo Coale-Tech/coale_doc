@@ -1,6 +1,6 @@
 ---
 title: Djibouti IRPP Return
-order: 260
+order: 250
 ---
 
 The **Djibouti IRPP Return** report lists the personal income tax (IRPP — Impôt sur le Revenu des Personnes Physiques) withheld per employee in Djibouti for monthly remittance to the Direction des Impôts.

@@ -1,6 +1,6 @@
 ---
 title: Togo PIT Return
-order: 500
+order: 1050
 ---
 
 The **Togo PIT Return** report shows each employee's Personal Income Tax (Impôt sur le Revenu des Personnes Physiques, IRPP, shown as `PIT`) and CNSS employee deduction for the selected Togo company and period.

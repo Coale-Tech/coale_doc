@@ -1,6 +1,6 @@
 ---
 title: Rate Change Audit Trail
-order: 340
+order: 890
 ---
 
 The **Rate Change Audit Trail** report shows all field-level changes made to the payroll settings DocTypes for every country managed by the app. It reads Frappe's built-in `tabVersion` records, so any change saved via the normal Desk UI is automatically captured.

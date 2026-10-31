@@ -1,6 +1,6 @@
 ---
 title: CAR PIT Return
-order: 180
+order: 160
 ---
 
 The **CAR PIT Return** report lists the personal income tax withheld per employee in the Central African Republic for monthly remittance to the tax authority.

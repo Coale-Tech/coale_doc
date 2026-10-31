@@ -1,6 +1,6 @@
 ---
 title: Niger CNSS Remittance
-order: 240
+order: 790
 ---
 
 The **Niger CNSS Remittance** report lists each employee's CNSS (Caisse Nationale de Sécurité Sociale) pension contributions — employee and employer — for the selected Niger company and pay period. Use it to prepare the monthly CNSS remittance to CNSS Niger.

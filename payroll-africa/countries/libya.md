@@ -1,6 +1,6 @@
 ---
 title: Libya
-order: 50
+order: 290
 ---
 
 Libya uses the Libyan Dinar (LYD). The calculator covers five statutory deductions: Social Security Fund (SSF) employee and employer contributions, the Solidarity Fund levy, PIT progressive income tax, and the Jehad Tax. Rates are sourced from PwC Worldwide Tax Summaries (2026 edition). The tax year runs 1 January to 31 December.

@@ -1,6 +1,6 @@
 ---
 title: Employer Contributions
-order: 20
+order: 290
 ---
 
 The **Employer Contributions** report lists every statutory employer-side contribution per employee per payroll period across all countries. Unlike [Cost to Company](cost-to-company.md), this report omits employee deductions and net pay; it is designed for the accounting team reconciling employer payroll obligations — pension fund remittances, provident fund contributions, social insurance, risk insurance — to the general ledger.

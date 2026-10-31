@@ -1,6 +1,6 @@
 ---
 title: URA PAYE Return
-order: 540
+order: 1090
 ---
 
 The **URA PAYE Return** report produces the monthly PAYE return for submission to the Uganda Revenue Authority (URA). It lists gross employment income, the NSSF deduction, taxable income, and PAYE withheld for each employee.

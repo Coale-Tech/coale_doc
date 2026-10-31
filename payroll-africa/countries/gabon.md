@@ -1,6 +1,6 @@
 ---
 title: Gabon
-order: 30
+order: 200
 ---
 
 Gabon is supported by `GabonCalculator` (`calculators/gabon.py`) and paid in Central African CFA francs (XAF). The calculator is written to compute CNSS employee and employer contributions on pay capped at 1,500,000 per month, with a switch for the 2026 CNSS reform rates, and progressive IRGP/PIT on annualised pay after the employee's CNSS.

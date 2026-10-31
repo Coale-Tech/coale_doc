@@ -1,6 +1,6 @@
 ---
 title: Somalia
-order: 90
+order: 450
 ---
 
 Somalia pays in SOS (Somali Shilling). Somalia is registered in the app but **calculates nothing**: `SomaliaCalculator.compute()` always returns an empty result (`calculators/somalia.py:13-15`). The calculator's docstring gives the reason: "Somalia has no mandatory national social security system. Some private schemes exist but are not statutory." It continues: "Users should configure custom deductions if private schemes apply." The sample data has no Somalia employees or slips.

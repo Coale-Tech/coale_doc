@@ -1,6 +1,6 @@
 ---
 title: INSS Mozambique Remittance
-order: 140
+order: 510
 ---
 
 The **INSS Mozambique Remittance** report lists each employee's Instituto Nacional de Seguridade Social (INSS) contributions for the selected period in Mozambique. It shows employee share (3%), employer share (4%), and combined total (7%). Used to prepare the monthly INSS bulletin de cotisation.

@@ -1,6 +1,6 @@
 ---
 title: RRA Unified Declaration
-order: 350
+order: 900
 ---
 
 The **RRA Unified Declaration** report is the Rwanda Revenue Authority (RRA) combined monthly return. It lists all RSSB (Rwanda Social Security Board) contributions and PAYE on a single line per employee, matching the format of the RRA e-Declaration system.

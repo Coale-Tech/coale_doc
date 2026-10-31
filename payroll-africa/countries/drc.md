@@ -1,6 +1,6 @@
 ---
 title: DR Congo
-order: 10
+order: 140
 ---
 
 The Democratic Republic of the Congo (DRC) is supported by `DRCCalculator` (`calculators/drc.py`) and paid in Congolese francs (CDF). The calculator computes the employee and employer INSS pension contributions and four employer-only charges: INSS occupational risks, INSS family benefits, INPP and ONEM. It does **not** compute income tax. PAYE/IPR comes from the standard HRMS Income Tax Slab **DRC PAYE 2025**, which setup creates. The sample company for DR Congo (`CoaleTech DRC`) has employees and submitted March 2026 slips, so the worked example below includes a real salary slip.

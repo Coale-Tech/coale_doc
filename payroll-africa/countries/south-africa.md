@@ -1,6 +1,6 @@
 ---
 title: South Africa
-order: 170
+order: 460
 ---
 
 The South Africa module computes UIF (Unemployment Insurance Fund), SDL (Skills Development Levy), and PAYE income tax directly from progressive annual bands and rate fields in **South Africa Payroll Settings**. Currency is **ZAR** (South African Rand). The statutory authority is the South African Revenue Service (SARS), with UIF administered by the Department of Employment and Labour and SDL by the Department of Higher Education and Training.

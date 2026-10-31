@@ -1,6 +1,6 @@
 ---
 title: Eritrea
-order: 80
+order: 170
 ---
 
 Eritrea pays in ERN (Eritrean Nakfa). The Eritrea calculator works out National Insurance Corporation of Eritrea (NICE) contributions and a monthly Personal Income Tax (PIT) from brackets **hardcoded** in the calculator. The code says outright that its rates are best-available estimates (`calculators/eritrea.py:1-8`). The sample data has no Eritrea salary slips.

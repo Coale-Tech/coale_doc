@@ -1,6 +1,6 @@
 ---
 title: Mauritius PAYE Return
-order: 300
+order: 670
 ---
 
 The **Mauritius PAYE Return** report lists each employee's gross pay, PAYE tax, CSG (Contribution Sociale Généralisée), and NSF employee contribution for the selected period. Used to complete the monthly PAYE return (form MRA/IT3A) for the Mauritius Revenue Authority.

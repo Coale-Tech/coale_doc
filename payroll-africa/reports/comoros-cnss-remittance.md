@@ -1,6 +1,6 @@
 ---
 title: Comoros CNSS Remittance
-order: 210
+order: 190
 ---
 
 The **Comoros CNSS Remittance** report lists monthly social security contributions due to the Caisse Nationale de Sécurité Sociale (CNSS) of the Comoros for each employee, capped at eight times the minimum wage.

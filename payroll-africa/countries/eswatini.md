@@ -1,6 +1,6 @@
 ---
 title: Eswatini
-order: 220
+order: 180
 ---
 
 The Eswatini module computes ENPF (Eswatini National Provident Fund) contributions, the Skills Development Levy (SDL), and PAYE income tax — all directly inside the Eswatini calculator. Currency is **SZL** (Swazi Lilangeni). The statutory authority is the Eswatini Revenue Authority (SRA) for PAYE; the ENPF Board for provident fund contributions.

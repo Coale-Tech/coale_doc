@@ -1,6 +1,6 @@
 ---
 title: Zimbabwe PAYE Return
-order: 560
+order: 1110
 ---
 
 The **Zimbabwe PAYE Return** report shows each employee's PAYE deduction and AIDS Levy for the selected Zimbabwe company and period. Use it to prepare the monthly PAYE return for the Zimbabwe Revenue Authority (ZIMRA).

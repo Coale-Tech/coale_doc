@@ -1,6 +1,6 @@
 ---
 title: NSSF Tanzania Remittance
-order: 280
+order: 830
 ---
 
 The **NSSF Tanzania Remittance** report lists employee and employer National Social Security Fund (NSSF) contributions for the selected Tanzania company and pay period. Use it to prepare the monthly NSSF remittance schedule for the National Social Security Fund of Tanzania.

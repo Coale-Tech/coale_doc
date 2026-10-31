@@ -1,6 +1,6 @@
 ---
 title: Sao Tome PIT Return
-order: 370
+order: 920
 ---
 
 The **Sao Tome PIT Return** report shows each employee's Personal Income Tax (PIT) and INSS employee deduction for the selected Sao Tome and Príncipe company and period. Use it to prepare the monthly PIT remittance.

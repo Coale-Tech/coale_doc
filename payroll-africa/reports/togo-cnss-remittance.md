@@ -1,6 +1,6 @@
 ---
 title: Togo CNSS Remittance
-order: 490
+order: 1040
 ---
 
 The **Togo CNSS Remittance** report lists employee and employer CNSS (Caisse Nationale de Sécurité Sociale) contributions for the selected Togo company and pay period. Use it to prepare the monthly CNSS remittance.

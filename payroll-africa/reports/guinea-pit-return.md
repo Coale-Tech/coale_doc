@@ -1,6 +1,6 @@
 ---
 title: Guinea PIT Return
-order: 100
+order: 450
 ---
 
 The **Guinea PIT Return** report lists submitted salary slips showing gross pay, personal income tax (PIT), and each employee's INSS pension contribution. Used to complete the monthly income tax declaration for the Direction Nationale des Impôts.

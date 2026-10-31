@@ -1,6 +1,6 @@
 ---
 title: Cameroon CNPS Remittance
-order: 150
+order: 130
 ---
 
 The **Cameroon CNPS Remittance** report lists monthly contributions due to the Caisse Nationale de Prévoyance Sociale (CNPS) of Cameroon for each employee. It covers the pension contributions for both employee and employer, plus the employer-only family allowances.

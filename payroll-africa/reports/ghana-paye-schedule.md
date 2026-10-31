@@ -1,6 +1,6 @@
 ---
 title: Ghana PAYE Schedule
-order: 50
+order: 420
 ---
 
 The **Ghana PAYE Schedule** report provides the monthly PAYE schedule for each employee, showing gross pay, SSNIT employee contribution (5.5%), chargeable income, and PAYE tax due. Used to complete Form 9 submitted to the Ghana Revenue Authority (GRA).

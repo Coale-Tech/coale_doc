@@ -1,6 +1,6 @@
 ---
 title: Guinea INSS Remittance
-order: 90
+order: 440
 ---
 
 The **Guinea INSS Remittance** report lists submitted salary slips showing employee pension contributions, employer pension contributions, and employer-paid family allowances for Guinea (Conakry). Used to prepare the monthly INSS return for the Caisse Nationale de Sécurité Sociale.

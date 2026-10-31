@@ -1,6 +1,6 @@
 ---
 title: Botswana
-order: 160
+order: 40
 ---
 
 The Botswana module computes PAYE income tax directly from progressive annual bands stored in **Botswana Payroll Settings**. Currency is **BWP** (Botswana Pula). The statutory authority is the Botswana Unified Revenue Service (BURS).

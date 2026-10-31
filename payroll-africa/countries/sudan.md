@@ -1,6 +1,6 @@
 ---
 title: Sudan
-order: 110
+order: 480
 ---
 
 Sudan pays in SDG (Sudanese Pound). The Sudan calculator works out National Social Insurance Fund (NSIF) contributions, capped at a monthly ceiling, and a Personal Income Tax (PIT). PIT is computed on annualised income from brackets **hardcoded** in the calculator. Both the code and setup describe the rates as estimates: "Data reliability is low due to conflict situation" (`calculators/sudan.py:1-9`) and "estimates — CONFIRM-NEEDED, conflict-affected" (`setup.py:3199`). The sample data has no Sudan salary slips.

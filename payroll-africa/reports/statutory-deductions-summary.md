@@ -1,6 +1,6 @@
 ---
 title: Statutory Deductions Summary
-order: 460
+order: 1010
 ---
 
 The **Statutory Deductions Summary** report shows all statutory deductions from submitted salary slips for the selected company and period. Unlike country-specific reports, it dynamically generates one column for every distinct non-statistical deduction component found in the data — making it useful for any country and for quick multi-deduction reconciliation.

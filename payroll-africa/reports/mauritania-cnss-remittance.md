@@ -1,6 +1,6 @@
 ---
 title: Mauritania CNSS Remittance
-order: 270
+order: 640
 ---
 
 The **Mauritania CNSS Remittance** report lists employee and employer Caisse Nationale de Sécurité Sociale (CNSS) contributions and employee CNAM health insurance for the selected period. Used to prepare the monthly CNSS remittance.

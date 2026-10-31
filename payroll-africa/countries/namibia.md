@@ -1,6 +1,6 @@
 ---
 title: Namibia
-order: 180
+order: 370
 ---
 
 The Namibia module computes Social Security Commission (SSC) contributions, the Vocational Education and Training (VET) Levy, Employees' Compensation Fund (ECF) contributions, and PAYE income tax — all directly inside the Namibia calculator from bands and rates stored in **Namibia Payroll Settings**. Currency is **NAD** (Namibian Dollar). The statutory authority is the Namibia Revenue Agency (NamRA) for PAYE; Social Security Commission for SSC; Ministry of Higher Education for VET Levy; Social Security Commission for ECF.

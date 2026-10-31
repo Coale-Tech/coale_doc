@@ -1,6 +1,6 @@
 ---
 title: Ivory Coast
-order: 30
+order: 250
 ---
 
 Ivory Coast (Côte d'Ivoire) is supported by the `IvoryCoastCalculator` using the CFA Franc (XOF). The calculator implements the ITS (Impôt sur les Traitements et Salaires) income tax, CNPS retirement contributions, family allowances, work-injury insurance, vocational training tax, and housing construction fund — all as defined by the DGI ordinance 2023-718 effective 1 January 2024. ITS applies a 20% standard deduction and XOF 5,500 family tax credits per half-share from the second bracket onward. The site has no Ivory Coast employees; worked examples use `calculate_deductions`.

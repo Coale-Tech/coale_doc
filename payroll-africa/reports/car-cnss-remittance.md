@@ -1,6 +1,6 @@
 ---
 title: CAR CNSS Remittance
-order: 170
+order: 150
 ---
 
 The **CAR CNSS Remittance** report lists monthly social security contributions due to the Caisse Nationale de Sécurité Sociale (CNSS) of the Central African Republic (CAR) for each employee. It shows both the employee and employer CNSS shares, capped at eight times the minimum wage.

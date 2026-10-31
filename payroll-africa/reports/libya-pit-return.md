@@ -1,6 +1,6 @@
 ---
 title: Libya PIT Return
-order: 200
+order: 570
 ---
 
 The **Libya PIT Return** report lists each employee's gross pay, personal income tax (PIT), and Social Security Fund (SSF) employee contribution for the selected period. Used to prepare the monthly PIT declaration for the Libyan Tax Authority.

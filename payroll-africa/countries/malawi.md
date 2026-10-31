@@ -1,6 +1,6 @@
 ---
 title: Malawi
-order: 120
+order: 310
 ---
 
 The Malawi module covers National Pension Scheme (NPS) contributions for employees and employers plus PAYE income tax, which is computed by the HRMS income-tax-slab engine using the **Malawi PAYE 2025** slab. Currency is **MWK** (Malawian Kwacha). The statutory authority is the Malawi Revenue Authority (MRA).

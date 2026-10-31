@@ -1,6 +1,6 @@
 ---
 title: Guinea-Bissau IRPS Return
-order: 80
+order: 470
 ---
 
 The **Guinea-Bissau IRPS Return** report lists submitted salary slips showing gross pay, personal income tax (IRPS — Imposto sobre o Rendimento das Pessoas Singulares), and each employee's INSS contribution. Used to prepare the monthly IRPS remittance to the Autoridade Tributária.

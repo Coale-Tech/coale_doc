@@ -1,6 +1,6 @@
 ---
 title: Ghana SSNIT Remittance
-order: 60
+order: 430
 ---
 
 The **Ghana SSNIT Remittance** report consolidates employee SSNIT (5.5%), employer SSNIT (13%), Tier 2 employer pension (5%), and their total for each employee. Used to prepare the monthly SSNIT contribution schedule for the Social Security and National Insurance Trust.

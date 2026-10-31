@@ -1,6 +1,6 @@
 ---
 title: Algeria PIT Return
-order: 60
+order: 30
 ---
 
 The **Algeria PIT Return** report lists the personal income tax (IRG — Impôt sur le Revenu Global) withheld per employee for monthly remittance to Algeria's Direction Générale des Impôts (DGI). It shows gross pay, the IRG withheld, and the CNAS employee deduction that was used as a pre-tax offset.

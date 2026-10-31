@@ -1,6 +1,6 @@
 ---
 title: Mauritius
-order: 60
+order: 340
 ---
 
 Mauritius uses the Mauritian Rupee (MUR). The calculator covers six statutory regimes: NSF (National Savings Fund), CSG (Contribution Sociale Généralisée) for employee and employer, HRDC Levy (Human Resource Development Council), PRGF (Portable Retirement Gratuity Fund), PAYE income tax, and the Fair Share Contribution (FSC, July 2025–June 2028). The simplified 3-band PAYE system replaced the prior 11-band structure with effect from Budget 2025-2026 (July 2025). The tax year runs 1 July to 30 June.

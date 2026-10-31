@@ -1,6 +1,6 @@
 ---
 title: Guinea
-order: 100
+order: 230
 ---
 
 Guinea (Conakry) uses the Guinean franc (GNF). `GuineaCalculator` (`calculators/guinea.py`) computes seven components:

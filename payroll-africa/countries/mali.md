@@ -1,6 +1,6 @@
 ---
 title: Mali
-order: 50
+order: 320
 ---
 
 Mali is supported by the `MaliCalculator` using the CFA Franc (XOF). The calculator computes INSS (Institut National de Sécurité Sociale) pension contributions, AMO (Assurance Maladie Obligatoire) health contributions, and the ITS (Impôt sur les Traitements et Salaires) progressive income tax using monthly bands. The site has no Mali employees; worked examples use `calculate_deductions`.

@@ -1,6 +1,6 @@
 ---
 title: Congo PIT Return
-order: 240
+order: 220
 ---
 
 The **Congo PIT Return** report lists personal income tax withheld per employee in the Republic of Congo (Congo-Brazzaville) for monthly remittance to the Direction Générale des Impôts et des Domaines.

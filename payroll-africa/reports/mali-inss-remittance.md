@@ -1,6 +1,6 @@
 ---
 title: Mali INSS Remittance
-order: 250
+order: 620
 ---
 
 The **Mali INSS Remittance** report lists employee and employer pension contributions to the Institut National de Prévoyance Sociale (INPS, also referred to as INSS) for the selected period in Mali. Used to prepare the monthly INPS declaration.

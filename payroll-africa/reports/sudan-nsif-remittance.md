@@ -1,6 +1,6 @@
 ---
 title: Sudan NSIF Remittance
-order: 470
+order: 1020
 ---
 
 The **Sudan NSIF Remittance** report lists employee and employer National Social Insurance Fund (NSIF) contributions for the selected Sudan company and pay period.

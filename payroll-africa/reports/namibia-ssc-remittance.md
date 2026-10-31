@@ -1,6 +1,6 @@
 ---
 title: Namibia SSC Remittance
-order: 370
+order: 740
 ---
 
 The **Namibia SSC Remittance** report lists each employee's Social Security Commission (SSC) contributions, Vocational Education and Training (VET) levy, and Employees Compensation Fund (ECF) amounts for the selected period. Used to prepare the monthly SSC remittance schedule.

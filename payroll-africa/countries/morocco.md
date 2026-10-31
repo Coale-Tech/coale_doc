@@ -1,6 +1,6 @@
 ---
 title: Morocco
-order: 20
+order: 350
 ---
 
 Morocco uses the Moroccan Dirham (MAD). The calculator implements the two main statutory regimes: CNSS social-security contributions and IR (Impôt sur le Revenu) progressive income tax, including the 2026 Finance Law (LF 50-25) family-allowance update. Rates are sourced from the DGI (Direction Générale des Impôts) and CNSS.

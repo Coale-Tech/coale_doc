@@ -1,6 +1,6 @@
 ---
 title: Gambia PIT Return
-order: 30
+order: 400
 ---
 
 The **Gambia PIT Return** report lists submitted salary slips for a period, showing gross pay, personal income tax (PIT), and each employee's SSHFC employee contribution. Payroll administrators use it to complete the monthly PIT remittance to the Gambia Revenue Authority (GRA).

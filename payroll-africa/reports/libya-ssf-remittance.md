@@ -1,6 +1,6 @@
 ---
 title: Libya SSF Remittance
-order: 210
+order: 580
 ---
 
 The **Libya SSF Remittance** report lists employee and employer Social Security Fund (SSF) contributions and Jehad Tax for the selected period in Libya. Used to prepare the monthly SSF payment schedule.

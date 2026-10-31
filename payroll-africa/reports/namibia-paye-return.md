@@ -1,6 +1,6 @@
 ---
 title: Namibia PAYE Return
-order: 360
+order: 730
 ---
 
 The **Namibia PAYE Return** report lists each employee's gross pay and PAYE income tax deducted for the selected period in Namibia. Used to prepare the monthly PAYE remittance to the Namibia Revenue Agency (NamRA).

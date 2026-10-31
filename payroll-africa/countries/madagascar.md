@@ -1,6 +1,6 @@
 ---
 title: Madagascar
-order: 190
+order: 300
 ---
 
 The Madagascar module computes CNaPS (Caisse Nationale de Prévoyance Sociale) contributions, health insurance contributions, the FMFP (Fonds de Formation Professionnelle) training levy, and IRSA (Impôt sur les Revenus Salariaux et Assimilés) income tax — all directly inside the Madagascar calculator. Currency is **MGA** (Malagasy Ariary). The statutory authority is the Direction Générale des Impôts (DGI) for IRSA; CNaPS for social contributions.

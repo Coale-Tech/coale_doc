@@ -1,6 +1,6 @@
 ---
 title: Cabo Verde
-order: 150
+order: 70
 ---
 
 Cabo Verde uses the Cape Verdean escudo (CVE). `CaboVerdeCalculator` (`calculators/cabo_verde.py`) is meant to compute:

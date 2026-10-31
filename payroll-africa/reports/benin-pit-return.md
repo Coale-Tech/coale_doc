@@ -1,6 +1,6 @@
 ---
 title: Benin PIT Return
-order: 80
+order: 60
 ---
 
 The **Benin PIT Return** report lists the income tax (ITS — Impôt sur les Traitements et Salaires) withheld per employee for monthly remittance to Benin's Direction Générale des Impôts (DGI). It shows gross pay, the ITS withheld, and the CNSS employee deduction used as the pre-tax offset.

@@ -1,6 +1,6 @@
 ---
 title: Nigeria
-order: 10
+order: 390
 ---
 
 Nigeria is supported by the `NigeriaCalculator` using the Nigerian Naira (NGN). The calculator computes Contributory Pension, NHF, NHIS, NSITF, and ITF contributions. Personal Income Tax (PAYE) is not computed by the regional calculator — HRMS handles it through an Income Tax Slab named **Nigeria PAYE 2025** that is seeded at setup. The site holds five submitted March 2026 salary slips for the sample Nigeria company.

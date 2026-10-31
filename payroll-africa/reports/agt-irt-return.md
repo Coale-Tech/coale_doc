@@ -1,6 +1,6 @@
 ---
 title: AGT IRT Return
-order: 30
+order: 10
 ---
 
 The **AGT IRT Return** report produces the per-employee income tax (IRT — Imposto sobre o Rendimento do Trabalho) withholding schedule required by Angola's Administração Geral Tributária (AGT). It shows gross pay, the INSS employee deduction (3 %), the resulting taxable income, and the IRT withheld. Submit this data to AGT via the monthly withholding declaration.

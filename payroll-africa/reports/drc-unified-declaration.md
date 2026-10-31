@@ -1,6 +1,6 @@
 ---
 title: DRC Unified Declaration
-order: 270
+order: 260
 ---
 
 The **DRC Unified Declaration** report consolidates all statutory employer obligations in the Democratic Republic of Congo (DRC) into one row per employee. It covers the full INSS social security suite (pension employee/employer, occupational risks, family benefits), the INPP professional training levy, the ONEM employment fund, and the IPR personal income tax. Employers use this output to complete the monthly DIJE (Déclaration Individuelle des Jours et Éléments de Rémunération) submitted to the Institut National de Sécurité Sociale (INSS).

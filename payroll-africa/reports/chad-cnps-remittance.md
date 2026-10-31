@@ -1,6 +1,6 @@
 ---
 title: Chad CNPS Remittance
-order: 190
+order: 170
 ---
 
 The **Chad CNPS Remittance** report lists monthly contributions due to the Caisse Nationale de Prévoyance Sociale (CNPS) of Chad for each employee. It covers pension contributions for both employee and employer, and the employer-only family allowances.

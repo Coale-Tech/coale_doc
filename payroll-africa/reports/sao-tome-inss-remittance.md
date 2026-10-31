@@ -1,6 +1,6 @@
 ---
 title: Sao Tome INSS Remittance
-order: 360
+order: 910
 ---
 
 The **Sao Tome INSS Remittance** report lists employee and employer Instituto Nacional de Segurança Social (INSS) contributions for the selected Sao Tome and Príncipe company and pay period. Use it to prepare the monthly INSS remittance schedule.

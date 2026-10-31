@@ -1,6 +1,6 @@
 ---
 title: Equatorial Guinea
-order: 70
+order: 160
 ---
 
 Equatorial Guinea is supported by `EquatorialGuineaCalculator` (`calculators/equatorial_guinea.py`) and paid in Central African CFA francs (XAF). The calculator is written to compute:

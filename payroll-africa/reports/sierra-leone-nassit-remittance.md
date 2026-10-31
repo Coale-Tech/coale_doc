@@ -1,6 +1,6 @@
 ---
 title: Sierra Leone NASSIT Remittance
-order: 420
+order: 970
 ---
 
 The **Sierra Leone NASSIT Remittance** report lists employee and employer National Social Security and Insurance Trust (NASSIT) contributions for the selected Sierra Leone company and pay period. Use it to prepare the monthly NASSIT remittance.

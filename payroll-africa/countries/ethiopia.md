@@ -1,6 +1,6 @@
 ---
 title: Ethiopia
-order: 60
+order: 190
 ---
 
 Ethiopia pays in ETB (Ethiopian Birr). The Ethiopia calculator works out pension and Personal Income Tax (PIT) itself. Its PIT figure always replaces whatever HRMS computed from the Income Tax Slab "Ethiopia PIT 2025". Ethiopia is fully implemented. The sample data has no Ethiopia salary slips, so the examples below come from the calculator API.

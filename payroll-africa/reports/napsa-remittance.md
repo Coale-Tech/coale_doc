@@ -1,6 +1,6 @@
 ---
 title: NAPSA Remittance
-order: 200
+order: 750
 ---
 
 The **NAPSA Remittance** report lists every submitted employee salary slip for the selected Zambia company and period, together with the employee and employer National Pension Scheme Authority (NAPSA) contribution amounts. Use it to prepare the monthly remittance schedule that is submitted to NAPSA together with the payment.

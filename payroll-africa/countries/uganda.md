@@ -1,6 +1,6 @@
 ---
 title: Uganda
-order: 20
+order: 520
 ---
 
 Uganda pays in UGX (Ugandan Shilling). The Uganda calculator works out NSSF, Local Service Tax (LST) **and** PAYE itself. Its PAYE figure replaces the value HRMS works out from the Income Tax Slab. Uganda is fully implemented.

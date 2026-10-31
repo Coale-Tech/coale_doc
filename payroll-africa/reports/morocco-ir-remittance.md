@@ -1,6 +1,6 @@
 ---
 title: Morocco IR Remittance
-order: 320
+order: 690
 ---
 
 The **Morocco IR Remittance** report shows Impôt sur le Revenu (IR) income tax amounts per employee per month in a transactional format. Each row represents one month's IR deduction for one employee, with the month derived from the slip's end date. Used to prepare the monthly IR return for the Direction Générale des Impôts.

@@ -1,6 +1,6 @@
 ---
 title: Mozambique
-order: 140
+order: 360
 ---
 
 The Mozambique module covers INSS (Instituto Nacional de Segurança Social) contributions for employees and employers. IRPS (Imposto sobre o Rendimento das Pessoas Singulares — personal income tax) is computed by the HRMS income-tax-slab engine using the **Mozambique PAYE 2025** slab. Currency is **MZN** (Mozambican Metical). Statutory authority: Autoridade Tributária de Moçambique (AT) for IRPS, INSS for social security.

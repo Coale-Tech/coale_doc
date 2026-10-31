@@ -1,6 +1,6 @@
 ---
 title: NSSF Uganda Remittance
-order: 290
+order: 840
 ---
 
 The **NSSF Uganda Remittance** report lists employee and employer National Social Security Fund (NSSF) contributions for the selected Uganda company and pay period. It supports the monthly NSSF remittance schedule.

@@ -1,6 +1,6 @@
 ---
 title: Mauritania
-order: 160
+order: 330
 ---
 
 Mauritania uses the ouguiya (MRU). `MauritaniaCalculator` (`calculators/mauritania.py`) computes:

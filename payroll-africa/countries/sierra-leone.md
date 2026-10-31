@@ -1,6 +1,6 @@
 ---
 title: Sierra Leone
-order: 110
+order: 440
 ---
 
 Sierra Leone uses the leone (SLE). `SierraLeoneCalculator` (`calculators/sierra_leone.py`) computes NASSIT social security (employee and employer) and PAYE income tax. On this site NASSIT is charged on uncapped gross, because the seeded `nassit_ceiling` is 0. PAYE is worked out on annualised taxable pay using hardcoded brackets from 0% to 30%. The PAYE threshold in the code (SLE 6,000 a year) does not match the module docstring (SLE 36,000,000); see the edge cases below. No employees on this site have `payroll_country` = Sierra Leone, so the examples come from `payroll_africa.api.calculate_deductions`.

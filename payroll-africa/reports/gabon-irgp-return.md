@@ -1,6 +1,6 @@
 ---
 title: Gabon IRGP Return
-order: 20
+order: 390
 ---
 
 The **Gabon IRGP Return** report lists submitted salary slips for a period, showing each employee's gross pay, personal income tax (IRGP — Impôt sur le Revenu des Personnes Physiques), and their employee CNSS contribution. Payroll administrators use it to complete the monthly IRGP remittance to the Direction Générale des Impôts.

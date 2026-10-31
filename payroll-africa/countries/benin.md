@@ -1,6 +1,6 @@
 ---
 title: Benin
-order: 80
+order: 30
 ---
 
 Benin is supported by the `BeninCalculator` using the CFA Franc (XOF). The calculator computes CNSS (Caisse Nationale de Sécurité Sociale) pension contributions and the ITS (Impôt sur les Traitements et Salaires) progressive income tax using monthly bands per the Code Général des Impôts (CGI) 2026. AMO health contributions are present in the settings but default to 0% and are effectively disabled. The site has no Benin employees; worked examples use `calculate_deductions`.

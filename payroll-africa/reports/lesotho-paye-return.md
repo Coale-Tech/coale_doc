@@ -1,6 +1,6 @@
 ---
 title: Lesotho PAYE Return
-order: 170
+order: 540
 ---
 
 The **Lesotho PAYE Return** report lists each employee's gross pay and PAYE tax deducted for the selected period. Used to prepare the monthly PAYE remittance to the Lesotho Revenue Authority (LRA).

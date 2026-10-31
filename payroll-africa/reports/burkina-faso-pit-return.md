@@ -1,6 +1,6 @@
 ---
 title: Burkina Faso PIT Return
-order: 120
+order: 100
 ---
 
 The **Burkina Faso PIT Return** report lists the Income Tax on Wages and Salaries (IUTS — Impôt Unique sur les Traitements et Salaires) withheld per employee for remittance to Burkina Faso's DGI.

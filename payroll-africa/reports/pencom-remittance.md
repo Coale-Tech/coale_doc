@@ -1,6 +1,6 @@
 ---
 title: PenCom Remittance
-order: 330
+order: 880
 ---
 
 The **PenCom Remittance** report lists employee and employer pension contributions for the Contributory Pension Scheme (CPS) administered by the National Pension Commission (PenCom) in Nigeria. It supports the monthly remittance to each employee's Pension Fund Administrator (PFA).

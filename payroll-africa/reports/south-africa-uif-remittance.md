@@ -1,6 +1,6 @@
 ---
 title: South Africa UIF Remittance
-order: 450
+order: 1000
 ---
 
 The **South Africa UIF Remittance** report shows the monthly Unemployment Insurance Fund (UIF) employee, UIF employer, and Skills Development Levy (SDL) amounts per employee for the selected South Africa company and period. It supports the monthly EMP201 return.

@@ -1,6 +1,6 @@
 ---
 title: SHIF Remittance
-order: 410
+order: 960
 ---
 
 The **SHIF Remittance** report lists each Kenya employee's Social Health Insurance Fund (SHIF) deduction for the selected period. It supports the monthly SHIF remittance to the Social Health Authority (SHA).

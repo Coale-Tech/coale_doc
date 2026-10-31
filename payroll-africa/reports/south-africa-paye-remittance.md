@@ -1,6 +1,6 @@
 ---
 title: South Africa PAYE Remittance
-order: 440
+order: 990
 ---
 
 The **South Africa PAYE Remittance** report shows the monthly PAYE deducted per employee for the selected South Africa company and period. It is designed for the monthly EMP201 / IRP5 reconciliation and remittance to the South African Revenue Service (SARS).

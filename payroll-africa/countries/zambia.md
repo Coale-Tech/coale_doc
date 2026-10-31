@@ -1,6 +1,6 @@
 ---
 title: Zambia
-order: 130
+order: 530
 ---
 
 The Zambia module covers NAPSA (National Pension Scheme Authority) and NHIMA (National Health Insurance Management Authority) contributions. PAYE income tax is computed separately by the HRMS income-tax-slab engine using the **Zambia PAYE 2025** slab. Currency is **ZMW** (Zambian Kwacha). Statutory authorities: Zambia Revenue Authority (ZRA), NAPSA, NHIMA.

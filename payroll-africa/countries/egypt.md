@@ -1,6 +1,6 @@
 ---
 title: Egypt
-order: 10
+order: 150
 ---
 
 Egypt uses the Egyptian Pound (EGP). The calculator covers the four mandatory statutory regimes: social insurance (NOSI), health insurance, the Martyrs Fund levy, and progressive personal income tax (PIT). Rates reflect Law 7/2024 and the 2025/2026 Egyptian Tax Authority (ETA) schedule.

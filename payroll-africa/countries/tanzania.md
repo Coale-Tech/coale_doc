@@ -1,6 +1,6 @@
 ---
 title: Tanzania
-order: 30
+order: 490
 ---
 
 Tanzania pays in TZS (Tanzanian Shilling). The Tanzania calculator works out NSSF, the Skills Development Levy (SDL) and the Workers Compensation Fund (WCF). PAYE comes from HRMS, which applies the Income Tax Slab **"Tanzania PAYE 2025"**. Tanzania is fully implemented, but read [PAYE uses monthly bands as annual bands](#paye-uses-monthly-bands-as-annual-bands) before you trust any PAYE figure.

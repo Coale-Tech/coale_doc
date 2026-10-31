@@ -1,6 +1,6 @@
 ---
 title: Housing Levy Return
-order: 110
+order: 480
 ---
 
 The **Housing Levy Return** report lists each employee's National Housing Development Fund (NHDFC) levy deductions for the chosen payroll period in Kenya. It shows the employee levy (1.5% of gross), employer levy (1.5% of gross), and their combined total. Payroll administrators submit this data to the Kenya Revenue Authority (KRA) alongside the housing levy remittance.

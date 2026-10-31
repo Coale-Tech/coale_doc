@@ -1,6 +1,6 @@
 ---
 title: Cameroon
-order: 20
+order: 80
 ---
 
 Cameroon is supported by `CameroonCalculator` (`calculators/cameroon.py`) and paid in Central African CFA francs (XAF). The calculator implements the full statutory set:

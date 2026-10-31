@@ -1,6 +1,6 @@
 ---
 title: Ivory Coast CNPS Remittance
-order: 150
+order: 520
 ---
 
 The **Ivory Coast CNPS Remittance** report lists all social contribution components due to the Caisse Nationale de Prévoyance Sociale (CNPS) of Côte d'Ivoire for the chosen payroll period. It covers retirement (employee and employer), family allowances, work-injury insurance, vocational training tax, and housing construction fund contributions. Used to complete the CNPS monthly Declaration of Contributions.

@@ -1,6 +1,6 @@
 ---
 title: Mali PIT Return
-order: 260
+order: 630
 ---
 
 The **Mali PIT Return** report lists each employee's gross pay, personal income tax (PIT), and INSS employee pension contribution for the selected period in Mali. Used to prepare the monthly PIT declaration for the Direction Nationale des Impôts.

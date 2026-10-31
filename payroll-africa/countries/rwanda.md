@@ -1,6 +1,6 @@
 ---
 title: Rwanda
-order: 40
+order: 400
 ---
 
 Rwanda pays in RWF (Rwandan Franc). The Rwanda calculator works out RSSB pension, maternity leave contributions, CBHI and occupational hazards. PAYE comes from HRMS, which applies the Income Tax Slab **"Rwanda PAYE 2025"**. Rwanda is fully implemented, but read [PAYE uses monthly bands as annual bands](#paye-uses-monthly-bands-as-annual-bands) before you trust any PAYE figure.

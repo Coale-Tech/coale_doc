@@ -1,6 +1,6 @@
 ---
 title: Sudan PIT Return
-order: 480
+order: 1030
 ---
 
 The **Sudan PIT Return** report shows each employee's Personal Income Tax (PIT) and NSIF employee deduction for the selected Sudan company and period.

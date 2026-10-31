@@ -1,6 +1,6 @@
 ---
 title: Algeria CNAS Remittance
-order: 50
+order: 20
 ---
 
 The **Algeria CNAS Remittance** report lists the monthly social security contributions due to the Caisse Nationale des Assurances Sociales des travailleurs salariés (CNAS) for each employee. It shows both the employee share (9 % of gross) and the employer share (~26 % of gross) for reconciliation with the D10 declaration submitted to CNAS.

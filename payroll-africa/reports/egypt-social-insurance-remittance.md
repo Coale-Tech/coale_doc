@@ -1,6 +1,6 @@
 ---
 title: Egypt Social Insurance Remittance
-order: 290
+order: 280
 ---
 
 The **Egypt Social Insurance Remittance** report lists all five social insurance and health insurance deduction components per employee for remittance to the National Organisation for Social Insurance (NOSI). Like the [Egypt Income Tax Return](egypt-income-tax-return.md), it produces one row per component per payroll period (not one row per employee), so a single employee appears on up to five rows per period.

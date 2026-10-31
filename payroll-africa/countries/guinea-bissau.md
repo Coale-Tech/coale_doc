@@ -1,6 +1,6 @@
 ---
 title: Guinea-Bissau
-order: 140
+order: 240
 ---
 
 Guinea-Bissau uses the West African CFA franc (XOF). `GuineaBissauCalculator` (`calculators/guinea_bissau.py`) computes INSS social security (employee and employer) and the IRPS income tax, which is stored on the `PIT` component. The INSS base is gross pay capped at 8 × `minimum_wage`: XOF 360,000 with the live minimum wage of 45,000. The **INSS Ceiling** field is not used. IRPS is worked out on annualised taxable pay using nine hardcoded brackets from 1% to 20%. It starts at the first franc, because there is no zero band. No employees on this site have `payroll_country` = Guinea-Bissau, so the examples come from `payroll_africa.api.calculate_deductions`.

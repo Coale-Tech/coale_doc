@@ -1,6 +1,6 @@
 ---
 title: Tunisia CNSS Remittance
-order: 520
+order: 1070
 ---
 
 The **Tunisia CNSS Remittance** report lists employee CNSS, employer CNSS, and Social Solidarity Contribution (SSC) for each employee in the selected Tunisia company and pay period. Use it to prepare the monthly CNSS remittance to the Caisse Nationale de Sécurité Sociale (CNSS Tunisia).

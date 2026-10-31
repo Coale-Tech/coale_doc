@@ -1,6 +1,6 @@
 ---
 title: NSSF Remittance
-order: 270
+order: 820
 ---
 
 The **NSSF Remittance** report lists each Kenya employee's National Social Security Fund (NSSF) contributions — employee and employer portions — together with the NSSF membership number and National ID. It supports the monthly NSSF remittance.

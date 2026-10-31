@@ -1,6 +1,6 @@
 ---
 title: Senegal IPRES Remittance
-order: 380
+order: 930
 ---
 
 The **Senegal IPRES Remittance** report lists employee and employer IPRES (Institution de Prévoyance Retraite du Sénégal) pension contributions for the selected Senegal company and pay period. Use it to prepare the monthly remittance to IPRES.

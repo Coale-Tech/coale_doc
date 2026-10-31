@@ -1,6 +1,6 @@
 ---
 title: INSS Burundi Remittance
-order: 130
+order: 500
 ---
 
 The **INSS Burundi Remittance** report lists each employee's Institut National de Sécurité Sociale (INSS) contributions for the selected period in Burundi. It breaks down employee pension (4%), employer pension (6%), and employer work-injury insurance (3%), plus a computed total. Used to prepare the monthly INSS bulletin de cotisation.

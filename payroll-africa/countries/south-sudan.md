@@ -1,6 +1,6 @@
 ---
 title: South Sudan
-order: 100
+order: 470
 ---
 
 South Sudan pays in SSP (South Sudanese Pound). South Sudan is registered in the app but **calculates nothing**: `SouthSudanCalculator.compute()` always returns an empty result (`calculators/south_sudan.py:12-14`). The calculator's docstring describes a "Very limited formal payroll framework" and says "No mandatory national social security system exists". It also notes that the tax system "is evolving and varies by sector". The sample data has no South Sudan employees or slips.

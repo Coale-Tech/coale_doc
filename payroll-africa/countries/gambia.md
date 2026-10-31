@@ -1,6 +1,6 @@
 ---
 title: Gambia
-order: 130
+order: 210
 ---
 
 The Gambia uses the dalasi (GMD). `GambiaCalculator` (`calculators/gambia.py`) computes SSHFC (Social Security and Housing Finance Corporation) contributions for employee and employer, plus personal income tax (`PIT`). SSHFC is charged on gross pay capped at `sshfc_ceiling`, which is GMD 25,000 on this site. PIT is worked out on annualised taxable pay using hardcoded brackets from 10% to 35% above a GMD 7,500 threshold. No employees on this site have `payroll_country` = Gambia, so the examples come from `payroll_africa.api.calculate_deductions`.

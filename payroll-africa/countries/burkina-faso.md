@@ -1,6 +1,6 @@
 ---
 title: Burkina Faso
-order: 70
+order: 50
 ---
 
 Burkina Faso is supported by the `BurkinaFasoCalculator` using the CFA Franc (XOF). The calculator computes CNSS pension contributions, AMO (Assurance Maladie Obligatoire) health insurance, and the IUTS (Impôt Unique sur les Traitements et Salaires) progressive income tax using monthly bands. The site has no Burkina Faso employees; worked examples use `calculate_deductions`.

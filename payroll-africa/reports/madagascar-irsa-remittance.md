@@ -1,6 +1,6 @@
 ---
 title: Madagascar IRSA Remittance
-order: 240
+order: 610
 ---
 
 The **Madagascar IRSA Remittance** report lists each employee's gross pay, CNaPS employee contribution, and IRSA (Impôt sur les Revenus Salariaux et Assimilés) income tax for the selected period. Used to prepare the monthly IRSA remittance to the Direction Générale des Impôts.

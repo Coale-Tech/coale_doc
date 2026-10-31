@@ -1,6 +1,6 @@
 ---
 title: Niger PIT Return
-order: 260
+order: 800
 ---
 
 The **Niger PIT Return** report shows each employee's Personal Income Tax (impôt sur le revenu, PIT) and CNSS employee deduction for the selected Niger company and period. Use it to prepare the monthly PIT remittance to the Direction Générale des Impôts (DGI) Niger.

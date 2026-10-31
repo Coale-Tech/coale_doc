@@ -1,6 +1,6 @@
 ---
 title: Nigeria PAYE Schedule
-order: 250
+order: 810
 ---
 
 The **Nigeria PAYE Schedule** report produces the monthly Pay-As-You-Earn schedule for submission to the relevant State Internal Revenue Service (SIRS). It shows gross pay, pension and NHF deductions, computed taxable income, and PAYE withheld for each employee.

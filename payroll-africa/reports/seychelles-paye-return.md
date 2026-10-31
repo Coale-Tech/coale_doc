@@ -1,6 +1,6 @@
 ---
 title: Seychelles PAYE Return
-order: 400
+order: 950
 ---
 
 The **Seychelles PAYE Return** report lists each employee's PAYE deduction and the employer Social Security Contribution (SSCR) for the selected Seychelles company and pay period. Use it to prepare the monthly PAYE return for the Seychelles Revenue Commission (SRC).

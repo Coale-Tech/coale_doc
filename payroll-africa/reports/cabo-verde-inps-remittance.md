@@ -1,6 +1,6 @@
 ---
 title: Cabo Verde INPS Remittance
-order: 130
+order: 110
 ---
 
 The **Cabo Verde INPS Remittance** report lists monthly social security contributions due to the Instituto Nacional de Previdência Social (INPS) of Cabo Verde for each employee. It shows both the employee share (default 8.5 %) and the employer share (default 16 %) of the capped contribution base.

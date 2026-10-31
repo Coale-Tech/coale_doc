@@ -1,6 +1,6 @@
 ---
 title: P9A Tax Deduction Card
-order: 320
+order: 870
 ---
 
 The **P9A Tax Deduction Card** report produces the KRA P9A annual tax deduction card for a single Kenya employee for the selected fiscal year. The P9A is the official KRA document showing month-by-month earnings and tax deducted, required when an employee files their annual returns or changes employer.

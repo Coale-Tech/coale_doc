@@ -1,6 +1,6 @@
 ---
 title: Sierra Leone PAYE Return
-order: 430
+order: 980
 ---
 
 The **Sierra Leone PAYE Return** report shows each employee's PAYE deduction and NASSIT employee contribution for the selected Sierra Leone company and period. Use it to prepare the monthly PAYE return for the National Revenue Authority (NRA) Sierra Leone.

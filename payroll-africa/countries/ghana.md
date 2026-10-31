@@ -1,6 +1,6 @@
 ---
 title: Ghana
-order: 20
+order: 220
 ---
 
 Ghana is supported by the `GhanaCalculator` using the Ghana Cedi (GHS). The calculator computes SSNIT (Social Security and National Insurance Trust) employee and employer pension contributions, Tier 2 occupational pension, and PAYE income tax directly using a 7-band progressive scale. PAYE is computed inside the calculator (not delegated to an HRMS Income Tax Slab), so it appears on salary slips regardless of slab configuration. The site has no Ghana employees; worked examples use `calculate_deductions`.

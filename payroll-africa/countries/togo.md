@@ -1,6 +1,6 @@
 ---
 title: Togo
-order: 90
+order: 500
 ---
 
 Togo uses the West African CFA franc (XOF). `TogoCalculator` (`calculators/togo.py`) computes CNSS social security (employee and employer), INAM health insurance (employee and employer) and the IRPP income tax (stored on the `PIT` component). CNSS and INAM share one contribution base, which is gross pay capped at `cnss_ceiling` (XOF 500,000 on this site). IRPP is worked out on annualised taxable pay using eight hardcoded brackets from 0% to 35%. The site has no employees with `payroll_country` = Togo, so there are no Togo salary slips. The worked examples below come from `payroll_africa.api.calculate_deductions`.

@@ -1,6 +1,6 @@
 ---
 title: P10 Monthly Tax Return
-order: 310
+order: 860
 ---
 
 The **P10 Monthly Tax Return** report produces the KRA P10A payroll return — the official monthly PAYE submission form required by the Kenya Revenue Authority. It pivots salary-component data into the P10A column layout using the `p10a_tax_deduction_card_type` tag on each Salary Component.

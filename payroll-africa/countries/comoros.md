@@ -1,6 +1,6 @@
 ---
 title: Comoros
-order: 80
+order: 110
 ---
 
 Comoros uses the Comorian Franc (KMF). The calculator covers CNSS (Caisse Nationale de Sécurité Sociale) employee and employer contributions and PIT (progressive income tax). The formal employment sector is small and published statutory data is limited; the rates in this implementation are estimates that require confirmation against official CNSS and DGI Comoros sources. The setup.py comment explicitly marks rates as `CONFIRM-NEEDED`.

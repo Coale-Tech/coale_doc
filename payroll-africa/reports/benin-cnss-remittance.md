@@ -1,6 +1,6 @@
 ---
 title: Benin CNSS Remittance
-order: 70
+order: 50
 ---
 
 The **Benin CNSS Remittance** report lists monthly pension contributions due to the Caisse Nationale de Sécurité Sociale (CNSS) of Benin for each employee. It covers the pension contribution component only (employee and employer pension shares); the AMO health insurance components are tracked separately in the PIT Return context.

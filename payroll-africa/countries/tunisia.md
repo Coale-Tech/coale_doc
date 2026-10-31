@@ -1,6 +1,6 @@
 ---
 title: Tunisia
-order: 30
+order: 510
 ---
 
 Tunisia uses the Tunisian Dinar (TND). The calculator implements four statutory deductions: CNSS employee and employer contributions, the Social Solidarity Contribution (SSC), and IRPP (Impôt sur le Revenu des Personnes Physiques) progressive income tax. Rates follow the 2025 Finance Law (LF2025, Law 48/2024) effective 1 January 2025.

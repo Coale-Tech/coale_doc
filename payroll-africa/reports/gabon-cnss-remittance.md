@@ -1,6 +1,6 @@
 ---
 title: Gabon CNSS Remittance
-order: 10
+order: 380
 ---
 
 The **Gabon CNSS Remittance** report lists every submitted salary slip for a payroll period and shows the employee and employer shares of the Caisse Nationale de Sécurité Sociale (CNSS) contribution. Payroll administrators use it to prepare the monthly CNSS declaration form submitted to the CNSS office in Libreville.

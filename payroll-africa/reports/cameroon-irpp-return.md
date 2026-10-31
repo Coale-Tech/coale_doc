@@ -1,6 +1,6 @@
 ---
 title: Cameroon IRPP Return
-order: 160
+order: 140
 ---
 
 The **Cameroon IRPP Return** report lists the personal income tax (IRPP — Impôt sur le Revenu des Personnes Physiques) withheld per employee for monthly remittance to Cameroon's Direction Générale des Impôts (DGI). It shows gross pay, the IRPP withheld, and the CNPS employee deduction used to compute the taxable base.

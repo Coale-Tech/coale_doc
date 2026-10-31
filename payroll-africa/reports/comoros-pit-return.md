@@ -1,6 +1,6 @@
 ---
 title: Comoros PIT Return
-order: 220
+order: 200
 ---
 
 The **Comoros PIT Return** report lists the personal income tax withheld per employee in the Comoros for monthly remittance to the Direction Générale des Finances.

@@ -1,6 +1,6 @@
 ---
 title: Kenya
-order: 10
+order: 260
 ---
 
 Kenya pays in KES (Kenyan Shilling). The Kenya calculator works out the two-tier NSSF pension contribution, SHIF (Social Health Insurance Fund), the Affordable Housing Levy and NITA. It does **not** work out PAYE. PAYE comes from HRMS, which applies the Income Tax Slab **"Kenya PAYE 2025"** linked on the employee's Salary Structure Assignment. Kenya is fully implemented, but read [PAYE uses monthly bands as annual bands](#paye-uses-monthly-bands-as-annual-bands) before you trust any PAYE figure.

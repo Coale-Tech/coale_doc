@@ -1,6 +1,6 @@
 ---
 title: Chad PIT Return
-order: 200
+order: 180
 ---
 
 The **Chad PIT Return** report lists the personal income tax withheld per employee in Chad for monthly remittance to the Direction Générale des Impôts.

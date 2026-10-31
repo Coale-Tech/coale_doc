@@ -1,6 +1,6 @@
 ---
 title: TRA Employment Taxes
-order: 510
+order: 1060
 ---
 
 The **TRA Employment Taxes** report is the primary monthly return for the Tanzania Revenue Authority (TRA). It consolidates all employer employment-tax obligations in a single view: NSSF deduction, taxable income, PAYE, Skills Development Levy (SDL), and Workers' Compensation Fund (WCF).

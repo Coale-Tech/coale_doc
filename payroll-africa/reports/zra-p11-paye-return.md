@@ -1,6 +1,6 @@
 ---
 title: ZRA P11 PAYE Return
-order: 570
+order: 1120
 ---
 
 The **ZRA P11 PAYE Return** report produces the P11 monthly PAYE return for the Zambia Revenue Authority (ZRA). It lists each employee's gross pay, NAPSA deduction, taxable income, and PAYE withheld — the fields required for the ZRA P11 submission.

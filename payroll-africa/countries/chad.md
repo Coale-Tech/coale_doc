@@ -1,6 +1,6 @@
 ---
 title: Chad
-order: 60
+order: 100
 ---
 
 Chad is supported by `ChadCalculator` (`calculators/chad.py`) and paid in Central African CFA francs (XAF). The calculator is meant to compute:
