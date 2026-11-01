@@ -11,14 +11,12 @@ Mauritius uses the Mauritian Rupee (MUR). The calculator covers six statutory re
 |---|---|---|---|---|
 | NSF Employee | Employee | Gross pay capped at MUR 28,570/month | 1 % | `nsf_employee_rate`, `nsf_ceiling` |
 | NSF Employer | Employer | Gross pay capped at MUR 28,570/month | 2.5 % | `nsf_employer_rate`, `nsf_ceiling` |
-| CSG | Employee | Gross pay (tiered) | 1.5 % up to MUR 50,000/month; 3 % above | `csg_rate`, `csg_high_threshold`*, `csg_employee_high_rate`* |
-| CSG Employer | Employer | Gross pay (tiered) | 3 % up to MUR 50,000/month; 6 % above | `csg_employer_rate`*, `csg_high_threshold`*, `csg_employer_high_rate`* |
+| CSG | Employee | Gross pay (tiered) | 1.5 % up to MUR 50,000/month; 3 % above | `csg_rate`, `csg_high_threshold`, `csg_employee_high_rate` |
+| CSG Employer | Employer | Gross pay (tiered) | 3 % up to MUR 50,000/month; 6 % above | `csg_employer_rate`, `csg_high_threshold`, `csg_employer_high_rate` |
 | HRDC Levy | Employer | Gross pay | 1.5 % (no cap) | `hrdc_rate` |
-| PRGF | Employer | Gross pay (if applicable) | 4.5 % (setup.py value; see edge case) | `prgf_rate`, `prgf_applicable` |
+| PRGF | Employer | Gross pay (if applicable) | 4.5 % (see edge case) | `prgf_rate`, `prgf_applicable` |
 | PAYE | Employee | Annual gross (simplified bands, from July 2025) | 0 % up to MUR 500,000/year; 10 % MUR 500k–1M; 20 % above MUR 1M | `paye_bands`, `exempt_threshold_monthly` |
 | Fair Share Contribution | Employee | Annual gross above MUR 12M (if flag on) | 15 % on excess above MUR 12M/year | `fair_share_applicable`, `fair_share_threshold`, `fair_share_rate` |
-
-\* These fields are set by `setup.py` and stored on the singleton but have **no UI input field** in the DocType form; they can only be changed programmatically.
 
 ## Settings
 
@@ -30,11 +28,15 @@ Mauritius uses the Mauritian Rupee (MUR). The calculator covers six statutory re
 | Enabled | `enabled` | Check | 1 | Whether Mauritius deductions are active |
 | NSF Employee Rate | `nsf_employee_rate` | Percent | 1 | Employee NSF rate |
 | NSF Employer Rate | `nsf_employer_rate` | Percent | 2.5 | Employer NSF rate |
-| NSF Ceiling (MUR) | `nsf_ceiling` | Currency | 25,475 | Monthly gross cap for NSF — **see edge case** |
-| CSG Rate | `csg_rate` | Percent | 1.5 | Employee CSG rate for salaries ≤ MUR 50,000 |
+| NSF Ceiling (MUR) | `nsf_ceiling` | Currency | 28,570 | Monthly gross cap for NSF (MUR) |
+| CSG Rate | `csg_rate` | Percent | 1.5 | Employee CSG rate for salaries ≤ MUR 50,000/month |
+| CSG High Threshold (MUR) | `csg_high_threshold` | Currency | 50,000 | Monthly gross above which the higher CSG rates apply |
+| CSG Employee High Rate | `csg_employee_high_rate` | Percent | 3 | Employee CSG rate for salaries > MUR 50,000/month |
+| CSG Employer Rate | `csg_employer_rate` | Percent | 3 | Employer CSG rate for salaries ≤ MUR 50,000/month |
+| CSG Employer High Rate | `csg_employer_high_rate` | Percent | 6 | Employer CSG rate for salaries > MUR 50,000/month |
 | HRDC Levy Rate | `hrdc_rate` | Percent | 1.5 | Employer HRDC levy rate |
-| PRGF Applicable | `prgf_applicable` | Check | 0 | Enable PRGF employer levy |
-| PRGF Rate | `prgf_rate` | Percent | 2.5 | Employer PRGF rate — **see edge case** |
+| PRGF Applicable | `prgf_applicable` | Check | 0 | Enable PRGF employer levy — see edge case |
+| PRGF Rate | `prgf_rate` | Percent | 4.5 | Employer PRGF rate |
 | PRGF Exemption Threshold (MUR) | `prgf_exemption_threshold` | Currency | 200,000 | Basic salary above which PRGF is exempt |
 | Fair Share Contribution Applicable | `fair_share_applicable` | Check | 0 | Enable Fair Share Contribution (July 2025–June 2028) |
 | Fair Share Annual Threshold (MUR) | `fair_share_threshold` | Currency | 12,000,000 | Annual income above which FSC applies |
@@ -61,7 +63,7 @@ Mauritius uses the Mauritian Rupee (MUR). The calculator covers six statutory re
 
 Note: NSF is **not deducted** before computing PAYE (confirmed comment at `mauritius.py:74`).
 
-**CSG tiered logic** reads `csg_high_threshold` (default 50,000 set by `setup.py`, no UI field): ≤ MUR 50,000 → 1.5 % employee / 3 % employer; > MUR 50,000 → 3 % employee / 6 % employer.
+**CSG tiered logic** reads `csg_high_threshold` (default 50,000): ≤ MUR 50,000 → 1.5 % employee / 3 % employer; > MUR 50,000 → 3 % employee / 6 % employer.
 
 The Income Tax Slab **Mauritius PAYE 2026** (MUR) is created by `setup.py`.
 
@@ -79,7 +81,7 @@ Settings as seeded by `setup.py`: `nsf_ceiling = 28,570`, `prgf_applicable = 1`,
 | CSG Employer | 40,000 × 3 % | 1,200.00 |
 | HRDC Levy | 40,000 × 1.5 % | 600.00 |
 | PRGF | 40,000 × 4.5 % | 1,800.00 |
-| PAYE | 40,000 ≤ 38,462? No. annual=480,000 ≤ 500,000 → 0 | **0.00** |
+| PAYE | annual=480,000 ≤ 500,000 → 0 | **0.00** |
 
 ### Example 2 — MUR 80,000 gross
 
@@ -131,15 +133,9 @@ Settings as seeded by `setup.py`: `nsf_ceiling = 28,570`, `prgf_applicable = 1`,
 
 ## Edge cases and known limitations
 
-1. **NSF ceiling: DocType default 25,475 vs. seeded 28,570** — `mauritius_payroll_settings.json:67` sets the DocType default to **MUR 25,475**, but `setup.py:3710` seeds the live record at **MUR 28,570** and the calculator fallback (`calculators/mauritius.py:94`) also uses 28,570. A DocType-default-only install will cap NSF at MUR 25,475 instead of 28,570.
+1. **`prgf_applicable` DocType default is 0** — `mauritius_payroll_settings.json` sets `default: "0"` (PRGF off by default), but `setup.py` seeds the live record at `prgf_applicable = 1`. On a site where setup is run, PRGF will be active at 4.5 %. A DocType-default-only install (without running `setup_mauritius()`) will have PRGF disabled.
 
-2. **PRGF rate: DocType default 2.5 % vs. seeded 4.5 %** — `mauritius_payroll_settings.json:95` defaults `prgf_rate` to 2.5 %, but `setup.py:3718` seeds at **4.5 %**. The calculator fallback at `mauritius.py:128` uses `settings.prgf_rate or 2.5`. A DocType-default-only install uses 2.5 %; the seeded record uses 4.5 %.
-
-3. **CSG tiered settings have no UI fields** — `csg_high_threshold` (50,000), `csg_employee_high_rate` (3), `csg_employer_rate` (3), and `csg_employer_high_rate` (6) are written by `setup.py` but are absent from `mauritius_payroll_settings.json`'s `field_order`. They cannot be changed through the Desk form — only programmatically.
-
-4. **`prgf_applicable` DocType default is 0** — `mauritius_payroll_settings.json:89` sets `default: "0"` (PRGF off by default), but `setup.py:3717` sets `prgf_applicable = 1` on the seeded record. On a site where setup is run, PRGF will be active at 4.5 %.
-
-5. **No Mauritius employees on site** — No salary slips exist. All figures are from manual calculation.
+2. **No Mauritius employees on site** — No salary slips exist. All figures are from manual calculation.
 
 ## Related pages
 

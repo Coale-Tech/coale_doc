@@ -3,7 +3,7 @@ title: Zimbabwe
 order: 540
 ---
 
-The Zimbabwe module computes NSSA (National Social Security Authority) contributions, PAYE income tax, and the AIDS Levy — all directly inside the Zimbabwe calculator. The calculator operates in **USD** for PAYE and NSSA rate calculations, despite some settings fields being labelled in ZiG. Currency shown on the Settings DocType is **ZiG** but payroll computation is in USD. The statutory authority is ZIMRA (Zimbabwe Revenue Authority) for PAYE and the AIDS Levy; NSSA for social security.
+The Zimbabwe module computes NSSA (National Social Security Authority) contributions, PAYE income tax, and the AIDS Levy — all directly inside the Zimbabwe calculator. The calculator operates in **USD** for PAYE and NSSA computations; set `currency_mode = "USD"` and ensure the salary structure currency is USD. The statutory authority is ZIMRA (Zimbabwe Revenue Authority) for PAYE and the AIDS Levy; NSSA for social security.
 
 ![Zimbabwe Payroll Settings form](../images/zimbabwe-settings-01-form.png)
 
@@ -15,11 +15,12 @@ Navigate to **Zimbabwe Payroll Settings** (`/app/zimbabwe-payroll-settings`).
 |---|---|---|---|
 | **Effective From** | `effective_from` | Date | Rate-set effective date. Default `2025-01-01`. |
 | **Enabled** | `enabled` | Check | Present on the form; has no effect in the current codebase. The active switch is **Payroll Africa Settings → Enable Zimbabwe**. |
+| **Currency Mode** | `currency_mode` | Data | Payroll currency mode. Set to `USD` for USD-denominated payroll (the standard for Zimbabwe). |
 | **NSSA Rate** | `nssa_rate` | Percent | NSSA contribution rate per side (%). Default **4.5 %**. |
-| **NSSA Annual Ceiling** | `nssa_annual_ceiling` | Currency | Maximum annual gross subject to NSSA. **Current DB value: ZiG 1,914,360.** See Known Issues. |
+| **NSSA Annual Ceiling** | `nssa_annual_ceiling` | Currency | Maximum annual gross subject to NSSA **in the currency selected in Currency Mode**. Default **8,400** (USD 700/month, NSSA 2025). Enter the ZiG equivalent when `currency_mode = "ZiG"`. The `fix_zimbabwe_nssa_ceiling` migration patch rewrites the legacy ZiG value of 1,914,360 to 8,400 on existing installations. When the field is 0 or empty the calculator falls back to 8,400. |
 | **AIDS Levy Rate** | `aids_levy_rate` | Percent | AIDS Levy as % of PAYE. Default **3 %**. |
-| **Tax Free Threshold** | `tax_free_threshold` | Currency | Annual tax-free income threshold. Default **0** (thresholds are hardcoded in the calculator). |
-| **PAYE Bands** | `paye_bands` | Table → Zimbabwe PAYE Band | Progressive monthly PAYE bands (`from_amount`, `to_amount`, `rate`). **These bands are not populated** — the calculator uses hardcoded USD bands instead. See Known Issues. |
+| **Tax Free Threshold** | `tax_free_threshold` | Currency | Monthly income below which PAYE is zero (USD). Default **100** (USD 100/month). |
+| **PAYE Bands** | `paye_bands` | Table → Zimbabwe PAYE Band | Monthly PAYE bands (`from_amount`, `to_amount`, `rate`, `deduction`). Populated by the `fix_zimbabwe_nssa_ceiling` migration patch with ZIMRA 2025 formula-method bands. See PAYE section. |
 
 **Permissions:** System Manager — full. HR Manager — read and write.
 
@@ -29,24 +30,24 @@ Navigate to **Zimbabwe Payroll Settings** (`/app/zimbabwe-payroll-settings`).
 
 NSSA applies to gross pay up to the monthly ceiling (`nssa_annual_ceiling / 12`). Both employee and employer contribute at `nssa_rate`.
 
-- **Employee** (`NSSA Employee`): `min(gross, monthly_ceiling) × nssa_rate / 100`
-- **Employer** (`NSSA Employer`): `min(gross, monthly_ceiling) × nssa_rate / 100`
+- **Employee** (`NSSA Pension Employee`): `min(gross, monthly_ceiling) × nssa_rate / 100`
+- **Employer** (`NSSA Pension Employer`): `min(gross, monthly_ceiling) × nssa_rate / 100`
 
-At the current DB ceiling of ZiG 1,914,360/year = ZiG 159,530/month, the ceiling is effectively unreachable for any USD-denominated payroll (at any reasonable ZiG/USD rate). In practice, NSSA contributions are computed at 4.5 % of the full USD gross for all employees in this installation.
+At a ceiling of USD 8,400/year (USD 700/month), the maximum NSSA deduction per side is **USD 31.50/month** (700 × 4.5 %). If you change `currency_mode`, update `nssa_annual_ceiling` to the corresponding annual amount in that currency.
 
 ### PAYE
+PAYE is computed via the ZIMRA monthly formula method. The `paye_bands` child table is populated with six USD bands; the band-based code path is active:
 
-PAYE is computed via hardcoded USD monthly bands inside the `_paye_hardcoded()` function (the `paye_bands` settings child table is empty and the hardcoded path is always taken):
-
-| Monthly Taxable (USD) | Formula | Effective Rate |
+| Monthly Taxable (USD) | Formula | Deduction |
 |---|---|---|
-| 0–100 | 0 | 0 % |
-| 101–300 | taxable × 20 % − 20 | ~7–20 % |
-| 301–1,000 | taxable × 25 % − 35 | ~22–24 % |
-| 1,001–2,000 | taxable × 30 % − 85 | ~26–30 % |
-| 2,001+ | taxable × 35 % − 185 | ~26–35 % |
+| 0–100 | 0 | 0 |
+| 101–300 | taxable × 20 % − 20 | 20 |
+| 301–1,000 | taxable × 25 % − 35 | 35 |
+| 1,001–2,000 | taxable × 30 % − 85 | 85 |
+| 2,001–3,000 | taxable × 35 % − 185 | 185 |
+| 3,001+ | taxable × 40 % − 335 | 335 |
 
-Taxable income = gross − NSSA employee contribution.
+Taxable income = gross − NSSA employee contribution. The `Zimbabwe PAYE Band` DocType carries a `deduction` (Currency) field used by this formula.
 
 ### AIDS Levy
 
@@ -56,29 +57,29 @@ AIDS Levy is computed on PAYE: `paye × aids_levy_rate / 100`.
 
 ## Example Calculations
 
-Verified via `payroll_africa.api.calculate_deductions("Zimbabwe", gross, basic)` against live settings (NSSA 4.5 %, AIDS Levy 3 %). Gross is in USD.
+Computed directly from `calculators/zimbabwe.py` logic against live settings (NSSA 4.5 %, AIDS Levy 3 %, ceiling USD 8,400/year = USD 700/month). Gross is in USD. NSSA caps at USD 700/month (USD 31.50/side) for all rows above 700.
 
 | Gross (USD/month) | NSSA Employee | NSSA Employer | PAYE | AIDS Levy | Total employee deductions |
 |---|---|---|---|---|---|
 | 150 | 6.75 | 6.75 | 8.65 | 0.26 | 15.66 |
 | 500 | 22.50 | 22.50 | 84.38 | 2.53 | 109.41 |
-| 2,000 | 90.00 | 90.00 | 488.00 | 14.64 | 592.64 |
+| 700 | 31.50 | 31.50 | 132.12 | 3.96 | 167.58 |
+| 2,000 | 31.50 | 31.50 | 505.55 | 15.17 | 552.22 |
 
-*PAYE derivation for USD 500: taxable = 500 − 22.5 = 477.5; band 301–1,000: 477.5 × 25 % − 35 = 84.375 ≈ 84.38.*
+*PAYE derivation for USD 500: taxable = 500 − 22.5 = 477.5; band 301–1,000: 477.5 × 25 % − 35 = 84.38.*
+*NSSA for gross ≥ USD 700 caps at USD 31.50/side (700 × 4.5 %). PAYE for USD 2,000: taxable = 2,000 − 31.50 = 1,968.50; band 1,001–2,000: 1,968.50 × 30 % − 85 = 505.55.*
 
 ## Salary Structure
 
-`setup_zimbabwe()` creates **Zimbabwe Payroll Settings** but does **not** create any salary components or salary structure. You must manually create salary components and a salary structure for Zimbabwe employees. Refer to [Salary Components and Structures](../reference/salary-components-and-structures.md) for the component naming conventions used by the calculator (`NSSA Employee`, `NSSA Employer`, `PAYE`, `AIDS Levy`).
+`setup_zimbabwe()` creates **Zimbabwe Payroll Settings** but does **not** create any salary components or salary structure. You must manually create salary components and a salary structure for Zimbabwe employees. Refer to [Salary Components and Structures](../reference/salary-components-and-structures.md) for the component naming conventions used by the calculator (`NSSA Pension Employee`, `NSSA Pension Employer`, `PAYE`, `AIDS Levy`).
 
 ## Reports
 
 - [Zimbabwe PAYE Return](../reports/zimbabwe-paye-return.md)
 - [Zimbabwe NSSA Remittance](../reports/zimbabwe-nssa-remittance.md)
 
-## Known Issues
+## Known Limitations
 
-**Setup guard prevents ceiling update:** `setup_zimbabwe()` in `setup.py` uses the guard `if doc.nssa_rate: return`. Because the DocType JSON sets `nssa_rate = 4.5` as a default, the guard is truthy on the very first call and setup exits immediately without writing any values — including the intended `nssa_annual_ceiling` of USD 8,400. The DB therefore holds the JSON default of ZiG 1,914,360, making the NSSA ceiling effectively unlimited for USD payrolls.
+**Currency mode:** The calculator assumes USD payroll. If employees are paid in ZiG, verify the salary structure currency and adjust `nssa_annual_ceiling` and PAYE thresholds accordingly.
 
-**PAYE bands never populated:** Because the setup guard above fires on first use, `paye_bands` is never written. The calculator detects the empty table and falls back to `_paye_hardcoded()`, which uses built-in USD thresholds. The `Zimbabwe PAYE Band` DocType itself also lacks a `deduction` field that the band-based code path (`_compute_paye`) references as `band.deduction`; that field evaluates to zero, making the formula method incorrect if bands were ever populated.
-
-**Currency ambiguity:** The `nssa_annual_ceiling` field label says ZiG but `setup_zimbabwe()` intended to write a USD value (8,400). The hardcoded PAYE bands assume USD income. If employees are paid in ZiG, the salary structure currency must be verified and the NSSA ceiling and PAYE thresholds must be converted manually.
+**NSSA ceiling currency:** `nssa_annual_ceiling` must be expressed in the same currency as `currency_mode`. When switching between USD and ZiG payroll, update this field to the corresponding annual ceiling in the new currency. Leaving the field at 8,400 while running ZiG-denominated payroll will result in a near-zero effective ceiling, causing NSSA to always compute at the uncapped rate.

@@ -14,7 +14,7 @@ The **South Africa PAYE Remittance** report shows the monthly PAYE deducted per 
 
 | Filter | Type | Required | Description |
 |---|---|---|---|
-| **Company** | Link → Company | ✓ | South Africa company only. |
+| **Company** | Link → Company | ✓ | South Africa company only (`get_query` restricts to `country = "South Africa"`). The report auto-selects the first South Africa company on load. |
 | **From Date** | Date | ✓ | Start of pay period (`ss.start_date >=`). |
 | **To Date** | Date | ✓ | End of pay period (`ss.end_date <=`). |
 
@@ -48,9 +48,11 @@ PAYE is computed annually on taxable income (gross minus employee UIF) then conv
 
 ## Screenshot
 
-![South Africa PAYE Remittance showing "Nothing to show" — no South Africa company is configured on this site](../images/south-africa-paye-remittance-01-report.png)
+![South Africa PAYE Remittance — the report runs with no data because no South Africa company is configured on this site](../images/south-africa-paye-remittance-01-report.png)
 
-No South Africa company is configured on this site. The report shows "Nothing to show" because no salary slips exist for a South Africa company. When a South Africa company is added and payroll is run, each employee's PAYE component will appear here as one row per employee per period.
+The company filter is restricted to South Africa companies. No South Africa company is configured
+on this sandbox site, so the report returns "Nothing to show". When a South Africa company is added
+and payroll is run, each employee's monthly PAYE deduction will appear here.
 
 ## Export and scheduling
 

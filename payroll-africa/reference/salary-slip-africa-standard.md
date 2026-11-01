@@ -64,8 +64,12 @@ Side-by-side two-column table:
 - Subtotal row: **Gross Pay**
 
 **Deductions (right):**
-- One row per deduction component with `amount > 0` — this includes both employee deductions and statistical employer-only components (they all reside in `doc.deductions` in the current HRMS version)
-- Subtotal row: **Total Deductions** (`doc.total_deduction`)
+- One row per deduction component with `amount > 0` **and** `do_not_include_in_total = 0` (i.e. employee-only deductions)
+- Subtotal row: **Total Deductions** (`doc.total_deduction`) — matches the listed rows exactly
+
+**Employer Contributions (below deductions, conditional):**
+- Rendered only when one or more `deductions` rows have `do_not_include_in_total = 1`
+- A second table with heading **Employer Contributions**, listing each statutory employer-only row (e.g. NSSF Employer, Employer Housing Levy, NITA). No subtotal row — these amounts are not deducted from employee net pay.
 
 All monetary amounts are formatted with `frappe.utils.fmt_money(amount, currency=currency)`, where `currency` is resolved as `doc.currency or company.default_currency or "KES"`.
 
@@ -91,8 +95,6 @@ Centered footer note: *"This is a computer-generated payslip and does not requir
 
 ## Employer contributions on the printout
 
-Because employer-only components (`NSSF Employer`, `Employer Housing Levy`, `NITA`) are stored in the `deductions` child table as statistical rows (this HRMS version has no `employer_contributions` table on Salary Slip), they appear in the **Deductions** column of the printout. The loop (`salary_slip_africa_standard.html` lines 293-300) prints every row with `amount > 0` and does not check `statistical_component`.
+Employer-only statutory rows (`NSSF Employer`, `Employer Housing Levy`, `NITA` and their equivalents for other countries) are stored in the `deductions` child table as statistical rows (`do_not_include_in_total = 1`, `statistical_component = 1`). This HRMS version has no `employer_contributions` child table on Salary Slip.
 
-The **Total Deductions** line, however, prints `doc.total_deduction` (line 303), which HRMS computes **without** the statistical rows. On the Kenya sample slip the Deductions column lists seven rows adding up to 59,364.70, while Total Deductions prints 54,904.70 (the difference is the 4,460.00 of employer rows). Net Pay (95,095.30) is correct.
-
-If you want the printout to add up, edit a copy of the format and add `and not row.statistical_component` to the `if` on line 294, or print the employer rows in a separate section.
+The print format (v0.0.4+) excludes these rows from the Deductions table by checking `not row.do_not_include_in_total`. They are instead shown in a separate **Employer Contributions** block below the deductions table. The **Total Deductions** subtotal (`doc.total_deduction`) now matches the printed deduction rows exactly.

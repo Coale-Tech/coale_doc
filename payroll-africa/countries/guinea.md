@@ -11,7 +11,7 @@ Guinea (Conakry) uses the Guinean franc (GNF). `GuineaCalculator` (`calculators/
 - AMO health insurance (employee and employer)
 - personal income tax (`PIT`)
 
-Pension, family and AMO use a contribution base capped at 8 × `minimum_wage`, which is GNF 4,400,000 on this site. Work injury is charged on uncapped gross. PIT is worked out on annualised taxable pay using hardcoded brackets from 0% to 40%. No employees on this site have `payroll_country` = Guinea, so the examples come from `payroll_africa.api.calculate_deductions`.
+All INSS and AMO components share a contribution base capped at 8 × `minimum_wage` (GNF 4,400,000 on this site), including work injury insurance. PIT is worked out on annualised taxable pay using hardcoded brackets from 0% to 40%. No employees on this site have `payroll_country` = Guinea, so the examples come from `payroll_africa.api.calculate_deductions`.
 
 ## Statutory deductions
 
@@ -20,10 +20,10 @@ Pension, family and AMO use a contribution base capped at 8 × `minimum_wage`, w
 | INSS Pension Employee | Employee | `min(gross, minimum_wage × 8)` | 2.5% | `inss_pension_employee_rate` (fallback 2.5) |
 | INSS Pension Employer | Employer | same base | 5% | `inss_pension_employer_rate` (fallback 5) |
 | INSS Family Allowances | Employer | same base | 3% | `inss_family_rate` (fallback 3) |
-| Work Injury Insurance | Employer | **uncapped** gross | class 1 = 1.5%, 2 = 2.5%, 3 = 4% (live class 1) | `work_injury_risk_class` (fallback 1) |
+| Work Injury Insurance | Employer | `min(gross, minimum_wage × 8)` (same base as pension) | class 1 = 1.5%, 2 = 2.5%, 3 = 4% (live class 1) | `work_injury_risk_class` (fallback 1) |
 | AMO Health Employee | Employee | capped base | 1.5% | `amo_employee_rate` (fallback 1.5) |
 | AMO Health Employer | Employer | capped base | 1.5% | `amo_employer_rate` (fallback 1.5) |
-| PIT | Employee | `gross − INSS Pension Employee − AMO Health Employee`, × 12 | 0% up to GNF 1,200,000/yr, then 5–40% | none: hardcoded in `_compute_pit` (`guinea.py:75-107`) |
+| PIT | Employee | `gross − INSS Pension Employee − AMO Health Employee`, × 12 | 0% up to GNF 1,200,000/yr, then 5–40% | `pit_bands` (read first; falls back to hardcoded when empty) |
 
 The ceiling is `(minimum_wage or 80000) × 8` (`guinea.py:70-73`). Any risk class other than 1, 2 or 3 falls back to 1.5%.
 
@@ -44,8 +44,8 @@ The ceiling is `(minimum_wage or 80000) × 8` (`guinea.py:70-73`). Any risk clas
 | INSS | Work Injury Risk Class | `work_injury_risk_class` | Int | 1 | 1 | Yes |
 | AMO Health Insurance | AMO Health Employee Rate | `amo_employee_rate` | Percent | 1.5 | 1.5 | Yes |
 | AMO Health Insurance | AMO Health Employer Rate | `amo_employer_rate` | Percent | 1.5 | 1.5 | Yes |
-| PIT | Tax-Free Threshold (GNF Annual) | `tax_free_threshold` | Currency | 1,200,000 | 1,200,000 | No |
-| Guinea Tax Bands | Guinea Tax Bands | `pit_bands` | Table (Guinea PIT Band) | — | 6 rows | No |
+| PIT | Tax-Free Threshold (GNF Annual) | `tax_free_threshold` | Currency | 1,200,000 | 1,200,000 | Yes |
+| Guinea Tax Bands | Guinea Tax Bands | `pit_bands` | Table (Guinea PIT Band) | — | 6 rows | Yes |
 
 Field descriptions in the DocType:
 
@@ -65,7 +65,7 @@ The band table's Currency columns have no currency option, so the grid shows the
 | 12,000,000 | 24,000,000 | 30 |
 | 24,000,000 | 0 | 40 |
 
-The table matches the code but is not read. Editing it, or `tax_free_threshold`, has no effect.
+The table matches the hardcoded brackets and is the primary source: the calculator reads it first and falls back to the hardcoded brackets when the table is empty. Editing `tax_free_threshold` adjusts the annual threshold used in the fallback path.
 
 ## How income tax is computed
 
@@ -82,11 +82,11 @@ These come from `calculate_deductions("Guinea", gross)` with the live settings (
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 500,000 | 12,500 | 25,000 | 15,000 | 7,500 | 7,500 | 7,500 | 35,100 | 444,900 | 555,000 |
 | 2,000,000 | 50,000 | 100,000 | 60,000 | 30,000 | 30,000 | 30,000 | 413,500 | 1,506,500 | 2,220,000 |
-| 5,000,000 | 110,000 | 220,000 | 132,000 | 75,000 | 66,000 | 66,000 | 1,567,100 | 3,256,900 | 5,493,000 |
+| 5,000,000 | 110,000 | 220,000 | 132,000 | 66,000 | 66,000 | 66,000 | 1,567,100 | 3,256,900 | 5,484,000 |
 
 - **500,000:** taxable 480,000, which is 5,760,000/yr. 1,800,000 × 5% + 2,760,000 × 12% = 421,200, and 421,200 ÷ 12 = 35,100.
 - **2,000,000:** taxable 1,920,000, which is 23,040,000/yr. 90,000 + 360,000 + 1,200,000 + 11,040,000 × 30% = 4,962,000, and 4,962,000 ÷ 12 = 413,500.
-- **5,000,000:** the base is capped at 4,400,000, but work injury uses the full 5,000,000. Taxable 4,824,000 is 57,888,000/yr. 90,000 + 360,000 + 1,200,000 + 3,600,000 + 33,888,000 × 40% = 18,805,200, and 18,805,200 ÷ 12 = 1,567,100.
+- **5,000,000:** the base is capped at 4,400,000. Work injury = 1.5% × 4,400,000 = 66,000. Taxable 4,824,000 is 57,888,000/yr. 90,000 + 360,000 + 1,200,000 + 3,600,000 + 33,888,000 × 40% = 18,805,200, and 18,805,200 ÷ 12 = 1,567,100.
 
 ## Salary structure and components created by setup
 
@@ -118,9 +118,8 @@ At slip time, `apply_regional_deductions` overwrites the matching deduction rows
 
 ## Edge cases and known limitations
 
-1. **The band table and threshold are ignored.** `pit_bands` and `tax_free_threshold` are never read; the brackets are hardcoded at `guinea.py:89-99`.
-2. **Work injury on uncapped gross.** `guinea.py:45` uses `gross`, while every other INSS line uses the capped `base`. Whether INSS caps work injury too is not confirmed in the code.
-   > **Unverified:** the statutory treatment of the work injury base.
+1. **Band table.** `pit_bands` is read and takes priority. The hardcoded brackets (`guinea.py:75-107`) are used only when the table is empty. `tax_free_threshold` sets the annual floor used in the fallback path.
+2. **Work injury base.** Work injury insurance is applied to the capped contribution base `min(gross, minimum_wage × 8)`, consistent with pension and AMO. A single, very high gross will not inflate the employer's work injury charge beyond the ceiling.
 3. **Three different minimum wages.** The DocType default is 440,000. `setup.py` seeds 550,000 and flags it "CONFIRM-NEEDED" (`setup.py:4267`). The code fallback is 80,000 (`guinea.py:71`), which gives a ceiling of 640,000 if the field is blank. The ceiling therefore depends on which value is stored.
 4. **Abbreviations.** The live abbreviations `INPSe_1`/`INPSr_1` do not match `setup.py`. Formulas that reference abbreviations must use the live ones.
 5. **Zero PIT.** When PIT is 0, no `PIT` key is returned, so the structure's `PIT` row keeps whatever HRMS computed.

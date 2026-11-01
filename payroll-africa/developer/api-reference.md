@@ -29,21 +29,22 @@ Compute statutory deductions for a country without creating a Salary Slip. Usefu
     "gross_pay": 50000.0,
     "basic_pay": 40000.0,
     "deductions": [
-        { "component": "NSSF Employee", "amount": 3000.0,  "is_employer_only": false },
-        { "component": "SHIF",          "amount": 1375.0,  "is_employer_only": false },
-        { "component": "Housing Levy",  "amount": 750.0,   "is_employer_only": false },
-        { "component": "NSSF Employer", "amount": 6480.0,  "is_employer_only": true  },
-        { "component": "Employer Housing Levy", "amount": 750.0, "is_employer_only": true },
-        { "component": "NITA",          "amount": 50.0,    "is_employer_only": true  }
+        { "component": "NSSF Employee",         "amount": 3000.0,  "is_employer_only": false },
+        { "component": "SHIF",                  "amount": 1375.0,  "is_employer_only": false },
+        { "component": "Housing Levy",           "amount": 750.0,   "is_employer_only": false },
+        { "component": "PAYE",                  "amount": 5845.85, "is_employer_only": false },
+        { "component": "NSSF Employer",         "amount": 3000.0,  "is_employer_only": true  },
+        { "component": "Employer Housing Levy", "amount": 750.0,   "is_employer_only": true  },
+        { "component": "NITA",                  "amount": 50.0,    "is_employer_only": true  }
     ],
-    "employee_total": 5125.0,
-    "employer_total": 7280.0,
-    "net_pay": 44875.0,
-    "cost_to_company": 57280.0
+    "employee_total": 10970.85,
+    "employer_total": 3800.0,
+    "net_pay": 39029.15,
+    "cost_to_company": 53800.0
 }
 ```
 
-Note: `net_pay = gross_pay - employee_total` (PAYE not included; it is computed separately by HRMS via the Income Tax Slab).
+Note: For countries whose calculator computes PAYE (Kenya, Uganda, DRC and most others), PAYE appears in the `deductions` list and is included in `employee_total`. For countries that delegate PAYE to HRMS (Zambia, Malawi, Tanzania, Rwanda, Burundi, Nigeria, Mozambique, Angola), PAYE is not in this response — it is computed from the Income Tax Slab when a full Salary Slip is saved.
 
 ### Error responses
 
@@ -63,17 +64,20 @@ result = calculate_deductions(country="Kenya", gross_pay=50000, basic_pay=40000)
 print(json.dumps(result, indent=2))
 ```
 
-**Verified output** (2025 rates; NSSF Year 4; SHIF 2.75%; AHL 1.5%; NITA KES 50):
+**Verified output** (2025/2026 rates; NSSF Year 4; SHIF 2.75%; AHL 1.5%; KRA monthly bands; personal relief KES 2,400/month; NITA KES 50):
 
 For Kenya KES 50,000 gross:
 - NSSF Employee: KES 3,000.00 (Tier I KES 540 + Tier II KES 2,460)
 - SHIF: KES 1,375.00 (2.75% of 50,000)
 - Housing Levy (employee): KES 750.00 (1.5% of 50,000)
-- NSSF Employer: KES 6,480.00 (both tiers at cap)
-- Employer Housing Levy: KES 750.00 (1.5% of 50,000)
+- PAYE: KES 5,845.85 (taxable = 44,875; KRA monthly progressive bands less KES 2,400 personal relief)
+- NSSF Employer: KES 3,000.00
+- Employer Housing Levy: KES 750.00
 - NITA: KES 50.00 (flat)
-- Employee total: KES 5,125.00
-- Employer total: KES 7,280.00
+- Employee total: KES 10,970.85
+- Net pay: KES 39,029.15
+- Employer total: KES 3,800.00
+- Cost to company: KES 53,800.00
 
 ---
 

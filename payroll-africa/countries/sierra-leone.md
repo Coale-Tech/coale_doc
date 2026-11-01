@@ -3,7 +3,7 @@ title: Sierra Leone
 order: 440
 ---
 
-Sierra Leone uses the leone (SLE). `SierraLeoneCalculator` (`calculators/sierra_leone.py`) computes NASSIT social security (employee and employer) and PAYE income tax. On this site NASSIT is charged on uncapped gross, because the seeded `nassit_ceiling` is 0. PAYE is worked out on annualised taxable pay using hardcoded brackets from 0% to 30%. The PAYE threshold in the code (SLE 6,000 a year) does not match the module docstring (SLE 36,000,000); see the edge cases below. No employees on this site have `payroll_country` = Sierra Leone, so the examples come from `payroll_africa.api.calculate_deductions`.
+Sierra Leone uses the leone (SLE). `SierraLeoneCalculator` (`calculators/sierra_leone.py`) computes NASSIT social security (employee and employer) and PAYE income tax. On this site NASSIT is charged on uncapped gross, because the seeded `nassit_ceiling` is 0. PAYE is worked out on annualised taxable pay using `paye_bands` (bands from 15% to 30%) above an SLE 6,000 annual threshold. No employees on this site have `payroll_country` = Sierra Leone, so the examples come from `payroll_africa.api.calculate_deductions`.
 
 ## Statutory deductions
 
@@ -23,11 +23,11 @@ Sierra Leone uses the leone (SLE). `SierraLeoneCalculator` (`calculators/sierra_
 |---|---|---|---|---|---|---|
 | — | Effective From | `effective_from` | Date | 2025-01-01 | 2026-01-01 | No |
 | — | Enabled | `enabled` | Check | 1 | 1 | No |
-| PAYE | Tax-Free Threshold (SLE) | `tax_free_threshold` | Currency | 0 | 6,000 | No |
+| PAYE | Tax-Free Threshold (SLE) | `tax_free_threshold` | Currency | 6,000 | 6,000 | Yes |
 | NASSIT | NASSIT Employee Rate | `nassit_employee_rate` | Percent | 5 | 5 | Yes |
 | NASSIT | NASSIT Employer Rate | `nassit_employer_rate` | Percent | 10 | 10 | Yes |
-| NASSIT | NASSIT Ceiling (SLE) | `nassit_ceiling` | Currency | 3,000,000 | 0 | Yes (0 = no cap) |
-| Sierra Leone Tax Bands | Sierra Leone Tax Bands | `paye_bands` | Table (Sierra Leone PAYE Band) | — | 5 rows | No |
+| NASSIT | NASSIT Ceiling (SLE) | `nassit_ceiling` | Currency | 0 | 0 | Yes (0 = no cap) |
+| Sierra Leone Tax Bands | Sierra Leone Tax Bands | `paye_bands` | Table (Sierra Leone PAYE Band) | — | 5 rows | Yes |
 
 No field has a description. The band table's Currency columns have no currency option, so the grid shows the site default currency symbol (`Sh` on this site) instead of SLE.
 
@@ -41,7 +41,7 @@ No field has a description. The band table's Currency columns have no currency o
 | 18,001 | 24,000 | 25 |
 | 24,001 | 0 | 30 |
 
-The table matches the code but is not read. Editing it, or `tax_free_threshold`, has no effect.
+The table matches the hardcoded brackets and is the primary source: the calculator reads it first and falls back to the hardcoded brackets when the table is empty. Editing `tax_free_threshold` adjusts the annual threshold used in the fallback path.
 
 ## How income tax is computed
 
@@ -54,7 +54,7 @@ Every annual income above SLE 24,000 (SLE 2,000 a month) is taxed at 30% at the 
 
 ## Worked examples
 
-These come from `calculate_deductions("Sierra Leone", gross)` with the live settings (5% / 10%, no ceiling).
+These come from `calculate_deductions("Sierra Leone", gross)` with the live settings (5% / 10%, no ceiling, threshold SLE 6,000).
 
 | Gross (SLE) | NASSIT Emp. | NASSIT Empr. | PAYE | Net pay | Cost to company |
 |---:|---:|---:|---:|---:|---:|
@@ -98,8 +98,9 @@ At slip time, `apply_regional_deductions` overwrites the matching deduction rows
 
    Expected: one consistent scale. Actual: almost every salary is taxed at the 30% top rate.
    > **Unverified:** which scale is statutory after the 2022 leone redenomination.
-2. **The NASSIT ceiling is removed by setup.** The DocType default for `nassit_ceiling` is 3,000,000, but `setup.py` seeds 0, which `_get_contribution_base` (`sierra_leone.py:41-45`) treats as "no cap". The module docstring says NASSIT is "capped".
-3. **The band table and threshold are ignored.** `paye_bands` and `tax_free_threshold` are never read.
+
+1. **NASSIT ceiling of 0 means uncapped.** When `nassit_ceiling` is 0, the code applies 5% to the full gross. This is the live configuration. If you need a ceiling, enter a positive value.
+2. **Band table.** `paye_bands` is read and takes priority. The hardcoded brackets are used only when the table is empty. `tax_free_threshold` sets the annual floor used in the fallback path.
 4. **Zero PAYE.** When PAYE is 0, no `PAYE` key is returned, so the structure's `PAYE` row keeps whatever HRMS computed.
    > **Unverified:** that HRMS value on a real slip.
 

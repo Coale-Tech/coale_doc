@@ -14,8 +14,8 @@ The **P9A Tax Deduction Card** report produces the KRA P9A annual tax deduction 
 
 | Filter | Type | Required | Description |
 |---|---|---|---|
-| **Company** | Link → Company | ✓ | Kenya company only (`get_query` restricts to `country = "Kenya"`). |
-| **Employee** | Link → Employee | ✓ | The employee for whom the card is generated (filtered by company). |
+| **Company** | Link → Company | ✓ | Kenya company only (`get_query` restricts to `country = "Kenya"`). Auto-populated from the user's default company if it is a Kenya entity, otherwise from the first alphabetical Kenya company. |
+| **Employee** | Link → Employee | | The employee for whom the card is generated (filtered by company). Without a selection the report returns an empty result. |
 | **Fiscal Year** | Link → Fiscal Year | ✓ | The fiscal year to cover. Defaults to the current fiscal year. |
 
 ## Columns
@@ -46,18 +46,20 @@ One row per calendar month within the fiscal year (months outside the fiscal yea
 
 The report loops through each month of the fiscal year, retrieves the submitted salary slip for that employee and month, and reads salary components by their `p10a_tax_deduction_card_type` tag or direct component name mapping. If no slip exists for a month, the month row is omitted.
 
-**Sample data (Fiscal Year 2026, sample company for Kenya — one employee):**
+**Sample data (Fiscal Year 2026, CoaleTech Kenya — employee HR-EMP-00001, pre-fix NSSF rate):**
 
-| Month | Gross (KES) | Chargeable Pay | Tax Charged | PAYE Tax | SHIF | Housing Levy |
-|---|---|---|---|---|---|---|
-| January | 150,000 | 145,640 | 48,769.70 | 46,369.70 | 4,125.00 | 2,250.00 |
-| February | 150,000 | 145,640 | 48,769.70 | 46,369.70 | 4,125.00 | 2,250.00 |
+| Month | Gross (KES) | E2 NSSF | Chargeable Pay | Tax Charged | PAYE Tax | SHIF | Housing Levy |
+|---|---|---|---|---|---|---|---|
+| January | 150,000 | 2,160 | 147,840 | 0 | 46,369.70 | 4,125.00 | 2,250.00 |
+| February | 150,000 | 2,160 | 147,840 | 0 | 46,369.70 | 4,125.00 | 2,250.00 |
+
+> **Note:** These slips were processed before the Kenya NSSF calculator fix. New slips generated after the fix show E2 NSSF = KES 6,480 per month, Chargeable Pay = 143,520, and PAYE Tax = 33,526.85.
 
 ## Screenshot
 
-![P9A Tax Deduction Card with company auto-filled but no employee selected](../images/p9a-tax-deduction-card-01-report.png)
+![P9A Tax Deduction Card — CoaleTech Kenya, employee HR-EMP-00001, fiscal year 2026, January and February with salary data](../images/p9a-tax-deduction-card-01-report.png)
 
-On page load the Kenya company filter is auto-populated. The report waits for both **Employee** and **Fiscal Year** to be selected before returning data — without an employee selected the result set is empty.
+The **Company** filter is auto-populated on page load from the user's default Kenya company (or the first alphabetical Kenya company if the user's default is not a Kenya entity). The **Employee** filter is optional; without a selection the report returns an empty result set.
 
 ## Export and scheduling
 

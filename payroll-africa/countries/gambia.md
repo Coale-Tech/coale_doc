@@ -27,9 +27,9 @@ The ceiling is `sshfc_ceiling or 25000` (`gambia.py:14`), so 0 also means 25,000
 | — | Enabled | `enabled` | Check | 1 | 1 | No |
 | SSHFC Provident Fund | SSHFC Employee Rate | `sshfc_employee_rate` | Percent | 5 | 5 | Yes |
 | SSHFC Provident Fund | SSHFC Employer Rate | `sshfc_employer_rate` | Percent | 10 | 10 | Yes |
-| SSHFC Provident Fund | SSHFC Ceiling (GMD) | `sshfc_ceiling` | Currency | 0 | 25,000 | Yes |
-| PIT | Tax-Free Threshold (GMD) | `tax_free_threshold` | Currency | 0 | 7,500 | No |
-| Gambia Tax Bands | Gambia Tax Bands | `pit_bands` | Table (Gambia PIT Band) | — | 6 rows | No |
+| SSHFC Provident Fund | SSHFC Ceiling (GMD) | `sshfc_ceiling` | Currency | 25,000 | 25,000 | Yes |
+| PIT | Tax-Free Threshold (GMD) | `tax_free_threshold` | Currency | 7,500 | 7,500 | Yes |
+| Gambia Tax Bands | Gambia Tax Bands | `pit_bands` | Table (Gambia PIT Band) | — | 6 rows | Yes |
 
 No field has a description. The band table's Currency columns have no currency option, so the grid shows the site default currency symbol (`Sh` on this site) instead of GMD.
 
@@ -44,7 +44,7 @@ No field has a description. The band table's Currency columns have no currency o
 | 37,501 | 47,500 | 25 |
 | 47,501 | 0 | 35 |
 
-The table matches the code but is not read. Editing it, or `tax_free_threshold`, has no effect.
+The table matches the hardcoded brackets and is the primary source: the calculator reads it first and falls back to the hardcoded brackets when the table is empty. Editing `tax_free_threshold` adjusts the annual threshold used in the fallback path.
 
 ## How income tax is computed
 
@@ -55,7 +55,7 @@ The table matches the code but is not read. Editing it, or `tax_free_threshold`,
 
 ## Worked examples
 
-These come from `calculate_deductions("Gambia", gross)` with the live settings (5% / 10%, ceiling 25,000).
+These come from `calculate_deductions("Gambia", gross)` with the live settings (5% / 10%, ceiling 25,000, threshold 7,500).
 
 | Gross (GMD) | SSHFC Emp. | SSHFC Empr. | PIT | Net pay | Cost to company |
 |---:|---:|---:|---:|---:|---:|
@@ -94,8 +94,6 @@ At slip time, `apply_regional_deductions` overwrites the matching deduction rows
 
 1. **Top rate.** The module docstring (`gambia.py:5`) says "PIT: Progressive 0-25%", but the code charges 35% above GMD 47,500 a year (`gambia.py:34`).
    > **Unverified:** the statutory top rate.
-2. **Ceiling default mismatch.** The DocType default for `sshfc_ceiling` is 0, but the code treats 0 as 25,000 (`gambia.py:14`), so SSHFC cannot be uncapped.
-3. **The band table and threshold are ignored.** `pit_bands` and `tax_free_threshold` are never read.
 4. **Zero PIT.** When PIT is 0, no `PIT` key is returned, so the structure's `PIT` row keeps whatever HRMS computed.
    > **Unverified:** that HRMS value on a real slip.
 

@@ -39,7 +39,7 @@ The following nine records ship as fixtures and are loaded during `bench migrate
 | `08` | Late Delivery | Both |
 | `09` | Other | Both |
 
-> **Note:** The Sales Invoice `custom_credit_note_reason_code` field currently lists codes `01–04` and `06` in its Select options. If you need codes `07`, `08`, or `09`, edit the custom field options on the Sales Invoice. The fixture data for all nine codes is correctly installed.
+> **Note:** The Sales Invoice `custom_credit_note_reason_code` Select lists all nine codes `01`–`09` (commit `613c2cc`). Earlier builds listed `04` twice and omitted `05`, `07`, `08` and `09`; after updating, run `bench migrate` to refresh the custom field.
 
 ## Submittable and child-table status
 

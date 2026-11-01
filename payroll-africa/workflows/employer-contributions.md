@@ -38,12 +38,12 @@ This is what you see on a Kenya slip:
 ![Kenya salary slip deductions showing statistical employer rows](../images/kenya-salary-slip-02-deductions.png)
 
 In the example above (gross KES 150,000):
-- **Employee deductions** (reduce net pay): PAYE 46,369.70, NSSF Employee 2,160.00, SHIF 4,125.00, Housing Levy 2,250.00
-- **Employer-only rows** (statistical, do not reduce net pay): NSSF Employer 2,160.00, Employer Housing Levy 2,250.00, NITA 50.00
+- **Employee deductions** (reduce net pay): PAYE 33,526.85, NSSF Employee 6,480.00, SHIF 4,125.00, Housing Levy 2,250.00
+- **Employer-only rows** (statistical, do not reduce net pay): NSSF Employer 6,480.00, Employer Housing Levy 2,250.00, NITA 50.00
 
-The **Total Deduction** shown on the slip is 54,904.70, which is exactly the four employee rows: 46,369.70 + 2,160.00 + 4,125.00 + 2,250.00 = 54,904.70. The three statistical employer rows (4,460.00 together) are not in it. Net Pay = 150,000.00 − 54,904.70 = 95,095.30, as shown on the slip.
+The **Total Deduction** shown on the slip is 46,381.85, which is exactly the four employee rows: 33,526.85 + 6,480.00 + 4,125.00 + 2,250.00 = 46,381.85. The three statistical employer rows (8,780.00 together) are not in it. Net Pay = 150,000.00 − 46,381.85 = 103,618.15.
 
-> **Note:** The [Salary Slip Africa Standard](../reference/salary-slip-africa-standard.md) print format lists every deduction row with an amount, including the statistical employer rows, but prints `doc.total_deduction` as the total. On paper the listed rows therefore add up to more than the printed Total Deductions.
+The [Salary Slip Africa Standard](../reference/salary-slip-africa-standard.md) print format (v0.0.4+) lists only employee deductions in the Deductions column and shows the employer-only rows in a separate **Employer Contributions** block below. Total Deductions and the listed rows match.
 
 ## Salary Component type: Employer Contribution
 

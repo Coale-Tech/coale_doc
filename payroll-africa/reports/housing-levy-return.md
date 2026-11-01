@@ -9,7 +9,7 @@ The **Housing Levy Return** report lists each employee's National Housing Develo
 
 Registered under the **Payroll Africa** module at `payroll_africa/payroll_africa/payroll_africa/report/housing_levy_return/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-The report's JavaScript file (`housing_levy_return.js`) defines three required filters and auto-populates the **Company** field from the first Kenyan company on page load.
+The report's JavaScript file (`housing_levy_return.js`) defines three required filters and auto-populates the **Company** field from the first alphabetical Kenyan company on page load. If that company is not your active payroll company, set the **Company** filter manually before running the report.
 
 ## Filters
 
@@ -25,7 +25,7 @@ The report's JavaScript file (`housing_levy_return.js`) defines three required f
 |--------|-----------|------|-------------|
 | Employee | `employee` | Link → Employee | Employee document ID. |
 | Employee Name | `employee_name` | Data | Name from the salary slip. |
-| National ID | `national_id` | Data | `e.national_id` from `tabEmployee`. |
+| National ID | `national_id` | Data | `national_id` from `tabEmployee`. Blank when the custom field has not been populated on the employee record. |
 | Gross Pay | `gross_pay` | Currency | `ss.gross_pay` from the salary slip header. |
 | Employee Levy | `employee_levy` | Currency | Employee Housing Levy deduction (`Housing Levy` component). |
 | Employer Levy | `employer_levy` | Currency | Employer Housing Levy contribution (`Employer Housing Levy` component). |
@@ -33,7 +33,7 @@ The report's JavaScript file (`housing_levy_return.js`) defines three required f
 
 ## How numbers are calculated
 
-The report joins `tabSalary Slip` with `tabEmployee` to fetch `national_id`, then calls `fetch_component_amounts()` for:
+The report joins `tabSalary Slip` with `tabEmployee` via a `LEFT JOIN` and calls `fetch_component_amounts()` to look up:
 
 ```
 Housing Levy          → employee_levy
@@ -42,23 +42,30 @@ Employer Housing Levy → employer_levy
 
 `total_levy = employee_levy + employer_levy` is computed in Python per row.
 
-## Known issue — runtime error on this site
+The `national_id` field is a custom field created by the app's setup routine. To avoid a crash on installations where the migration has not yet run, the report calls `frappe.db.has_column("Employee", "national_id")` before adding the column to the SQL `SELECT`. If the column is absent the query substitutes an empty string and the National ID column remains blank without raising an error.
 
-> **Bug:** When run on this site the report raises a server error:
+## Screenshot
 
-![Housing Levy Return error dialog — "Unknown column 'e.national_id' in 'SELECT'"](../images/housing-levy-return-01-report.png)
+![Housing Levy Return — CoaleTech Kenya, February 2026, five employee rows with levy amounts](../images/housing-levy-return-01-report.png)
 
-*Server error dialog shown when the report is run on this site. The `national_id` column is missing from `tabEmployee`.*
+## Sample data
 
-> ```
-> MySQLdb.OperationalError: (1054, "Unknown column 'e.national_id' in 'SELECT'")
-> Possible source of error: payroll_africa (app)
-> ```
-> **Location:** `housing_levy_return.py`, SQL query `SELECT ... e.national_id ...`. The `tabEmployee` table does not have a `national_id` column on this installation. The column is referenced in the report but is not added as a custom field via `custom_field.json` fixtures. To resolve, either add a custom field `national_id` (Data) to the Employee DocType, or remove the `e.national_id` reference from the SQL query and `get_columns()`.
+Captured for CoaleTech Kenya, pay period 01 Feb 2026 – 28 Feb 2026:
+
+| Employee Name | Gross Pay (KES) | Employee Levy | Employer Levy | Total Levy |
+|---|---|---|---|---|
+| James Mwangi | 150,000 | 2,250 | 2,250 | 4,500 |
+| Grace Ochieng | 120,000 | 1,800 | 1,800 | 3,600 |
+| Peter Kamau | 80,000 | 1,200 | 1,200 | 2,400 |
+| Mary Wanjiku | 60,000 | 900 | 900 | 1,800 |
+| David Oduor | 50,000 | 750 | 750 | 1,500 |
+| **Total** | **460,000** | **6,900** | **6,900** | **13,800** |
+
+Employee levy and employer levy are each 1.5 % of gross pay (KES 50 minimum per month under the NHDFC Act). The National ID column is blank in this sample because the `national_id` custom field has not been populated on these employee records.
 
 ## Export and scheduling
 
-Once the bug above is resolved, use **Actions → Export** for CSV or Excel. Schedule a monthly subscription timed to the KRA Housing Levy submission deadline.
+Use **Actions → Export** for CSV or Excel. Schedule a monthly subscription timed to the KRA Housing Levy submission deadline.
 
 ## Country page
 

@@ -20,8 +20,8 @@ Source: `setup.py: _create_kenya_salary_components()`
 | NITA | NITA | **Employer Contribution** | 0 | **1 / 1** | — | — |
 
 **Key behaviours:**
-- `PAYE` has `variable_based_on_taxable_salary = 1`, so HRMS computes it from the Income Tax Slab linked on the Salary Structure Assignment. The Kenya calculator does **not** compute PAYE.
-- `NSSF Employee`, `SHIF` and `Housing Levy` have `exempted_from_income_tax = 1`, so HRMS subtracts them from taxable income before applying the slab.
+- `PAYE` is computed by the **Kenya calculator** (not by an HRMS Income Tax Slab). The calculator applies the KRA annual progressive bands with a personal-relief credit and returns the monthly equivalent. `variable_based_on_taxable_salary = 0` for PAYE; the component amount is set directly by the engine.
+- `NSSF Employee`, `SHIF` and `Housing Levy` have `exempted_from_income_tax = 1` so the Kenya calculator subtracts them from gross pay before computing taxable income.
 - `NSSF Employer`, `Employer Housing Levy` and `NITA` are statistical: they appear on the slip but are left out of Total Deduction and net pay. See [Employer Contributions](../workflows/employer-contributions.md).
 
 The site has 142 Salary Components, 68 of them of type Employer Contribution.
@@ -29,19 +29,23 @@ The site has 142 Salary Components, 68 of them of type Employer Contribution.
 ## Kenya income tax slab
 
 Name: **Kenya PAYE 2025** (currency KES, effective from 2025-01-01)  
-Source: `setup.py: _create_kenya_income_tax_slab()` (lines 570-583) via `_create_income_tax_slab()` (lines 233-260)
+Source: `setup.py: _create_kenya_income_tax_slab()` via `_create_income_tax_slab()`
 
-| From | To | Percent |
-|------|----|---------|
+The slab is created at install/migrate time and remains in the database, but the **Kenya calculator** computes PAYE directly — the slab is not used in normal payroll processing. It may be linked on a Salary Structure Assignment for a manual override or as a fallback, but the engine never calls HRMS's slab-based tax computation for Kenya.
+
+Monthly KRA bands as at 2025 (used by the calculator — bands are stored monthly in `Kenya Payroll Settings → PAYE Bands`):
+
+| From (KES/month) | To (KES/month) | Rate |
+|------------------|----------------|------|
 | 0 | 24,000 | 10% |
 | 24,001 | 32,333 | 25% |
 | 32,334 | 500,000 | 30% |
 | 500,001 | 800,000 | 32.5% |
-| 800,001 | 0 (no upper limit) | 35% |
+| 800,001 | — | 35% |
 
-**Other Taxes and Charges** has one row, "Personal Relief", with percent 0 and no taxable-income limits.
+Personal relief: KES 2,400/month, applied as a tax credit (subtracted from computed tax, floored at 0).
 
-> **Warning:** these are the monthly KRA bands, but HRMS reads Income Tax Slab amounts as annual taxable income, and the Personal Relief row deducts nothing. PAYE on the sample slip is therefore 46,369.70 instead of about 34,822.85. See [Changing Statutory Rates](../workflows/changing-statutory-rates.md#updating-an-income-tax-slab-kenya-paye) for the details and the fix.
+**NSSF caps (Year 4+):** Tier I = 6% × min(gross, 9,000), cap KES 540; Tier II = 6% × (gross − 9,000), cap KES 5,940. Combined employee NSSF cap KES 6,480/month. Employer mirrors employee.
 
 ## Kenya payroll template
 
@@ -64,7 +68,7 @@ The **Salary Structure** picker on a Salary Structure Assignment only offers str
 
 ![Salary structure list showing country templates](../images/salary-structure-01-list.png)
 
-The sandbox has 55 Salary Structures: 44 `<Country> Payroll Template` drafts (one per country that has a `_create_salary_structure()` call) and 11 submitted `Demo Payroll - <Country>` structures used by the sample companies.
+The sandbox has 56 Salary Structures: 45 `<Country> Payroll Template` drafts (one per country that has a `_create_salary_structure()` call) and 11 submitted `Demo Payroll - <Country>` structures used by the sample companies.
 
 ## Salary component list
 
@@ -88,7 +92,7 @@ Because components are shared by name, a name such as `PAYE` or `SDL` is one rec
 
 ## Income tax slabs
 
-The sandbox has 44 Income Tax Slabs, all with effective from 2025-01-01. `hooks.py` exports 21 of them as fixtures (the `... 2025` slabs for Kenya, Uganda, Tanzania, Rwanda, Burundi, Malawi, Zambia, DRC, Nigeria, Mozambique, Angola, Ghana, Ethiopia, South Africa, Egypt, Botswana, Morocco, Ivory Coast, Tunisia, Namibia and Madagascar); all are created by `_create_income_tax_slab()` in `setup.py`.
+The sandbox has 45 Income Tax Slabs, all with effective date 2025-01-01 or 2026-01-01. `hooks.py` exports 21 of them as fixtures; all are created by `_create_income_tax_slab()` in `setup.py`. The Kenya PAYE 2025 slab exists but is not used at runtime; the Kenya calculator handles PAYE directly.
 
 | Slab | Currency | Slab | Currency |
 |------|----------|------|----------|

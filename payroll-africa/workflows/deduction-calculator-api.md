@@ -26,23 +26,29 @@ The function creates a minimal mock salary slip (`gross_pay` and `earnings` with
   "gross_pay": 150000.0,
   "basic_pay": 150000.0,
   "deductions": [
-    {"component": "NSSF Employee", "amount": 2160.0, "is_employer_only": false},
-    {"component": "SHIF",          "amount": 4125.0, "is_employer_only": false},
-    {"component": "Housing Levy",  "amount": 2250.0, "is_employer_only": false},
-    {"component": "NSSF Employer", "amount": 2160.0, "is_employer_only": true},
-    {"component": "Employer Housing Levy", "amount": 2250.0, "is_employer_only": true},
-    {"component": "NITA",          "amount": 50.0,   "is_employer_only": true}
+    {"component": "NSSF Employee",         "amount": 6480.0,    "is_employer_only": false},
+    {"component": "SHIF",                   "amount": 4125.0,    "is_employer_only": false},
+    {"component": "Housing Levy",           "amount": 2250.0,    "is_employer_only": false},
+    {"component": "PAYE",                   "amount": 33526.85,  "is_employer_only": false},
+    {"component": "NSSF Employer",          "amount": 6480.0,    "is_employer_only": true},
+    {"component": "Employer Housing Levy",  "amount": 2250.0,    "is_employer_only": true},
+    {"component": "NITA",                   "amount": 50.0,      "is_employer_only": true}
   ],
-  "employee_total": 8535.0,
-  "employer_total": 4460.0,
-  "net_pay": 141465.0,
-  "cost_to_company": 154460.0
+  "employee_total": 46381.85,
+  "employer_total": 8780.0,
+  "net_pay": 103618.15,
+  "cost_to_company": 158780.0
 }
 ```
 
-This is the actual response from the sandbox site for `calculate_deductions("Kenya", 150000)` with the Kenya Payroll Settings described in [Kenya](../countries/kenya.md). NSSF Employee 2,160 is Tier I 1,080 plus Tier II 1,080 (both at their caps); SHIF is 2.75% of 150,000; Housing Levy is 1.5% of 150,000.
+This is the actual response from the sandbox site for `calculate_deductions("Kenya", 150000)` with the Kenya Payroll Settings in effect. Key calculations:
 
-> **Note:** Kenya PAYE is not in the response. For Kenya, PAYE is computed by HRMS from the Income Tax Slab on a real Salary Slip, not by the calculator, so use a draft Salary Slip to see PAYE.
+- **NSSF Employee:** Tier I = 6% × min(9,000, 150,000) = **540**; Tier II = min(6% × (150,000 − 9,000), 5,940) = min(8,460, 5,940) = **5,940**; total **6,480**.
+- **SHIF:** 2.75% × 150,000 = **4,125** (minimum 300 not triggered).
+- **Housing Levy (AHL):** 1.5% × 150,000 = **2,250**.
+- **Taxable income:** 150,000 − 6,480 − 4,125 − 2,250 = **137,145** (monthly KES).
+- **PAYE on 137,145 using monthly bands:** first 24,000 @ 10% = 2,400; next 8,333 (24,001–32,333) @ 25% = 2,083.25; remaining 104,812 (32,334–137,145) @ 30% = 31,443.60; gross tax 35,926.85 − personal relief 2,400 = **33,526.85**.
+- **Net pay:** 150,000 − 6,480 − 4,125 − 2,250 − 33,526.85 = **103,618.15**.
 
 ### Calling from Python console
 

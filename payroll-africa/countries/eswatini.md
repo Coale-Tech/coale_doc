@@ -89,3 +89,7 @@ Verified via `payroll_africa.api.calculate_deductions("Eswatini", gross, basic)`
 
 - [Eswatini PAYE Return](../reports/eswatini-paye-return.md)
 - [Eswatini ENPF Remittance](../reports/eswatini-enpf-remittance.md)
+
+## Known Limitations
+
+**Secondary rebate not implemented:** The SRA provides an additional annual rebate for employees aged 60 and over. This rebate is not computed by the Eswatini calculator; there is no settings field to configure it. All employees are taxed using only the primary rebate (`tax_rebate_annual`), regardless of age.

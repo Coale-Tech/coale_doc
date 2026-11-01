@@ -69,15 +69,14 @@ The scheduler runs `tasks.fetch_import_items` daily, which calls `import_workflo
 - "Could not match import to a local item. Please link manually."
 - "Could not create Stock Entry — check warehouse configuration"
 
-## Known schema limit
+## Field precision (fixed in commit `613c2cc`)
 
-On the documentation site, **Package** and **Quantity** on eTIMS Import Item are `decimal(5,5)` columns (Float with `length 5`), so they cannot hold any value of 1 or more:
+**Package** and **Quantity** on eTIMS Import Item no longer carry `length 5`. Earlier builds created them as `decimal(5,5)` columns, which cannot hold any value of 1 or more: inserting quantity `5` failed with `Out of range value for column 'package'`. Update the app and run `bench migrate`.
 
-- Inserting a test line with quantity `5` failed with `Out of range value for column 'package'`.
-- With `0.5` the Material Receipt failed with "Quantity (0.5) cannot be a fraction".
-- With no quantity it failed with "Quantity for Item ... cannot be zero".
+Two stock-entry errors are independent of precision:
 
-Until the field length is fixed, import lines with real quantities cannot be stored.
+- With a fractional quantity such as `0.5` the Material Receipt fails with "Quantity (0.5) cannot be a fraction" for UOM `Nos`.
+- With no quantity it fails with "Quantity for Item ... cannot be zero".
 
 ## Verification
 
@@ -92,7 +91,7 @@ Until the field length is fixed, import lines with real quantities cannot be sto
 | No import items found for this date range. Try an earlier date. | Empty KRA result | Use an earlier date |
 | Oops Bad Request! | Exception while processing; see "eTIMS: Search Import Item failed" in Error Log | Read the log |
 | eTIMS: Import item stock entry failed (traceback) | No Stores warehouse for your branch, or invalid quantity | Link a Stores warehouse to the branch; see the schema limit above |
-| Out of range value for column 'package' / 'quantity' | Column is `decimal(5,5)` | App fix needed |
+| Out of range value for column 'package' / 'quantity' | App is older than commit `613c2cc` (column is `decimal(5,5)`) | Update the app and run `bench migrate`. |
 
 ## Related pages
 

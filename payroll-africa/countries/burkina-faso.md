@@ -15,7 +15,7 @@ Burkina Faso is supported by the `BurkinaFasoCalculator` using the CFA Franc (XO
 | AMO Health Employer | Employer | Gross pay (capped) | 2.5% (configurable) | `amo_employer_rate` |
 | PIT (IUTS) | Employee | Gross − CNSS employee − AMO employee | Progressive 0–25% monthly bands | `pit_bands`, `pit_threshold` |
 
-**CNSS ceiling:** Live value 800,000 XOF/month (from setup.py and code default). Both CNSS and AMO contributions use this ceiling.
+**CNSS ceiling:** 800,000 XOF/month (from setup.py, code default, and DocType JSON). Both CNSS and AMO contributions use this ceiling.
 
 **PIT threshold:** 30,000 XOF/month.
 
@@ -30,14 +30,14 @@ Burkina Faso is supported by the `BurkinaFasoCalculator` using the CFA Franc (XO
 | Effective From | `effective_from` | Date | 2025-01-01 | 2026-01-01 | Reference date. |
 | Enabled | `enabled` | Check | 1 | 1 | Enables Burkina Faso deductions. |
 | **CNSS** section | | | | | |
-| CNSS Employee Rate | `cnss_employee_rate` | Percent | 5.5 | 8 | Employee CNSS contribution. DocType default 5.5% is wrong; code default and setup use 8%. |
-| CNSS Employer Rate | `cnss_employer_rate` | Percent | 16 | 17.5 | Employer CNSS contribution. DocType default 16% differs from setup (17.5%). |
-| CNSS Ceiling (XOF) | `cnss_ceiling` | Currency | 540,000 | 800,000 | Monthly gross ceiling for CNSS/AMO. DocType default 540,000 differs from setup (800,000). |
-| Monthly Minimum Wage (XOF) | `minimum_wage` | Currency | 65,000 | 45,000 | Reference minimum wage. DocType default 65,000 differs from setup (45,000). |
+| CNSS Employee Rate | `cnss_employee_rate` | Percent | 8 | 8 | Employee CNSS contribution. |
+| CNSS Employer Rate | `cnss_employer_rate` | Percent | 17.5 | 17.5 | Employer CNSS contribution. |
+| CNSS Ceiling (XOF) | `cnss_ceiling` | Currency | 800,000 | 800,000 | Monthly gross ceiling for CNSS/AMO. |
+| Monthly Minimum Wage (XOF) | `minimum_wage` | Currency | 45,000 | 45,000 | Reference minimum wage. |
 | AMO Employee Rate | `amo_employee_rate` | Percent | 2.5 | 2.5 | AMO employee contribution. |
-| AMO Employer Rate | `amo_employer_rate` | Percent | 4 | 2.5 | AMO employer contribution. DocType default 4% differs from setup (2.5%). |
+| AMO Employer Rate | `amo_employer_rate` | Percent | 2.5 | 2.5 | AMO employer contribution. |
 | **PIT** section | | | | | |
-| Tax-Free Threshold (XOF) | `pit_threshold` | Currency | 0 | 30,000 | Monthly IUTS-free threshold. DocType default 0 differs from setup (30,000). |
+| Tax-Free Threshold (XOF) | `pit_threshold` | Currency | 30,000 | 30,000 | Monthly IUTS-free threshold. |
 | **Burkina Faso Tax Bands** section | | | | | |
 | Burkina Faso Tax Bands | `pit_bands` | Table | — | — | Child table (`Burkina Faso PIT Band`) with monthly IUTS bands. |
 
@@ -135,17 +135,7 @@ IUTS: Taxable = 537,000. (50K−30K)×12.1% + (80K−50K)×13.9% + (120K−80K)�
 
 ## Edge cases and known limitations
 
-1. **Multiple DocType JSON defaults incorrect** (`burkina_faso_payroll_settings.json`):
-   - `cnss_employee_rate`: JSON default 5.5%, code default 8%, setup 8% — JSON is wrong.
-   - `cnss_employer_rate`: JSON default 16%, code default 17.5%, setup 17.5% — JSON is wrong.
-   - `cnss_ceiling`: JSON default 540,000, code default 800,000, setup 800,000 — JSON is wrong.
-   - `minimum_wage`: JSON default 65,000, setup 45,000 — JSON is wrong.
-   - `amo_employer_rate`: JSON default 4%, code default 2.5%, setup 2.5% — JSON is wrong.
-   - `pit_threshold`: JSON default 0, setup 30,000 — JSON is wrong.
-
-2. **Module docstring rate errors** (`calculators/burkina_faso.py:4–5`): Docstring states "CNSS Pension: Employee 5.5%, Employer 9.5%; AMO Health: Employee 3%, Employer 5%" — all four values are incorrect per the code and setup.
-
-3. **AMO uses the same ceiling as CNSS**: There is no separate AMO ceiling field; both AMO and CNSS use `cnss_ceiling`. This means AMO contributions are capped at 800,000 XOF/month for both parties.
+1. **AMO uses the same ceiling as CNSS**: There is no separate AMO ceiling field; both AMO and CNSS use `cnss_ceiling`. This means AMO contributions are capped at 800,000 XOF/month for both parties.
 
 ## Related pages
 

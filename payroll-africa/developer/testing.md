@@ -3,48 +3,37 @@ title: Testing
 order: 70
 ---
 
-Payroll Africa ships a test suite of 31 unit tests that run without a live Frappe site. They use Python's `unittest.mock.MagicMock` to supply settings and salary slip data.
+Payroll Africa ships a test suite of **456 tests across 30 test modules** that run without a live Frappe site. They use Python's `unittest.mock.MagicMock` to supply settings and salary slip data. Because several modules mock `frappe` in `sys.modules`, test modules must be run in separate processes (one `python -m unittest` invocation per `tests/test_*.py` file); running all modules in a single `discover` call can cause mock-pollution failures.
 
 ## Test files
 
 | File | Class | Tests | What it covers |
 |---|---|---|---|
-| `tests/test_kenya_calculator.py` | `TestKenyaCalculator` | 12 | NSSF Tier I/II computation, SHIF minimum floor, Housing Levy, NITA, full 50k computation, PAYE absent from results |
+| `tests/test_kenya_calculator.py` | `TestKenyaCalculator` | 12 | NSSF Tier I/II computation, SHIF minimum floor, Housing Levy, NITA, full 50k computation, PAYE computed by calculator (not HRMS) |
 | `tests/test_zambia_calculator.py` | `TestZambiaCalculator` | 7 | NAPSA employee/employer under/over cap, NHIMA on basic pay only, zero gross, all components returned |
 | `tests/test_engine.py` | `TestGetEmployeeCountry` | 4 | SSA → Employee → Company resolution priority, None when nothing set |
 | `tests/test_engine.py` | `TestApplyRegionalDeductions` | 2 | Country-disabled early exit, component injection flow |
 | `tests/test_engine.py` | `TestSetComponentAmount` | 3 | Update existing row, append new row (employee), employer component fallback |
 | `tests/test_engine.py` | `TestRegistryHelpers` | 2 | `is_supported_country`, `get_supported_countries` |
-| Additional test files | Various | 18 (not run here) | DRC, Botswana, Tier 2–4 calculators, API, reports |
+| `tests/test_uninstall.py` | Various | 20 | `before_uninstall` completeness (44 templates/slabs, 18 custom fields, ~100 components), `_safe_delete` link-safety logic |
+| Additional test files | Various | 400+ | DRC, Botswana, Uganda, Tanzania, Tier 2–4 calculators, uninstall, API, reports |
 
 ## Running the tests
 
-The 31 tests that cover Kenya, Zambia, and the engine core can be run directly with `unittest` from the bench root — no Frappe site, no migration required:
+Run each module in its own process from the bench root — no Frappe site, no migration required:
 
 ```bash
 cd /path/to/bench
-env/bin/python -m unittest \
-  apps.payroll_africa.payroll_africa.tests.test_kenya_calculator \
-  apps.payroll_africa.payroll_africa.tests.test_zambia_calculator \
-  apps.payroll_africa.payroll_africa.tests.test_engine \
-  -v 2>&1
+# Run one module at a time (required — do NOT use `discover` across modules)
+env/bin/python -m unittest payroll_africa.tests.test_kenya_calculator -v
+env/bin/python -m unittest payroll_africa.tests.test_zambia_calculator -v
+env/bin/python -m unittest payroll_africa.tests.test_engine -v
+env/bin/python -m unittest payroll_africa.tests.test_uninstall -v
 ```
 
-**Verified result (run 2026-10-30):**
+**Verified result (engine + zambia + uninstall, run 2026-10-31):**
 
 ```
-test_all_components_present (test_kenya_calculator.TestKenyaCalculator) ... ok
-test_full_computation_50k (...) ... ok
-test_housing_levy (...) ... ok
-test_nita (...) ... ok
-test_nssf_both_tiers_capped (...) ... ok
-test_nssf_mid_band (...) ... ok
-test_nssf_tier1_only (...) ... ok
-test_nssf_with_tier2 (...) ... ok
-test_paye_not_computed (...) ... ok
-test_shif_minimum (...) ... ok
-test_shif_normal (...) ... ok
-test_shif_zero_gross (...) ... ok
 test_all_components_returned (test_zambia_calculator.TestZambiaCalculator) ... ok
 test_napsa_employee_over_cap (...) ... ok
 test_napsa_employee_under_cap (...) ... ok
@@ -64,12 +53,15 @@ test_is_supported_country (...) ... ok
 test_employer_component_falls_back_to_deductions (...) ... ok
 test_employer_component_goes_to_employer_contributions (...) ... ok
 test_updates_existing_deduction_row (...) ... ok
+test_all_helpers_called (...) ... ok
+test_deletes_when_not_linked (...) ... ok
+...
 
-Ran 31 tests in 0.015s
+Ran 39 tests in 0.130s
 OK
 ```
 
-All 31 tests pass in approximately 15ms (pure Python, no I/O).
+> **Note:** `test_kenya_calculator` has been updated to reflect that `KenyaCalculator` now returns `"PAYE"` in its output (the engine uses that value, overriding the HRMS Income Tax Slab). The old `test_paye_not_computed` test is superseded by `test_paye_computed_by_calculator`.
 
 ## Running via Frappe test runner
 
@@ -120,12 +112,13 @@ slip.earnings = [MagicMock(salary_component="Basic Salary", amount=40000)]
 
 | Area | Coverage |
 |---|---|
-| Kenya calculator — NSSF, SHIF, AHL, NITA | High (12 tests) |
+| Kenya calculator — NSSF, SHIF, AHL, NITA, PAYE | High (12 tests) |
 | Zambia calculator — NAPSA, NHIMA caps, basic vs gross | High (7 tests) |
 | Engine country resolution (SSA/Employee/Company) | High (4 tests) |
 | Engine component injection flow | Medium (2 tests) |
 | Registry helpers | Medium (2 tests) |
-| Tier 2–4 calculators | Covered in other test files not run here |
-| PAYE / Income Tax Slab | Not tested (HRMS responsibility) |
+| `before_uninstall` completeness + `_safe_delete` | High (20 tests, `test_uninstall.py`) |
+| PAYE — calculator-owned (Kenya, Uganda et al.) | Covered in per-country test files |
+| PAYE — HRMS Income Tax Slab (Tanzania, Rwanda et al.) | Not unit-tested (HRMS responsibility) |
 | API endpoints | Covered in `test_api.py` (requires site) |
 | Reports | Covered in `test_reports.py` (requires site) |

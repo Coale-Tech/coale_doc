@@ -9,8 +9,6 @@ The **Namibia PAYE Return** report lists each employee's gross pay and PAYE inco
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/namibia_paye_return/`. Also present in the legacy directory (`payroll_africa/payroll_africa/report/namibia_paye_return/`); the module-level copy is the registered version. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** No JavaScript filter file is defined.
-
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |

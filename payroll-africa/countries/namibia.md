@@ -88,6 +88,3 @@ Verified via `payroll_africa.api.calculate_deductions("Namibia", gross, basic)` 
 - [Namibia PAYE Return](../reports/namibia-paye-return.md)
 - [Namibia SSC Remittance](../reports/namibia-ssc-remittance.md)
 
-## Known Issues
-
-**SSC annual ceiling mismatch:** The DB value for `ssc_annual_ceiling` is **NAD 108,000** (the DocType JSON default). `setup_namibia()` attempts to write NAD 132,000 (per Government Notice 8461, March 2025), but the setup guard fires because bands were already present. The ceiling should be updated to NAD 132,000 (monthly cap NAD 11,000; max SSC per side NAD 99.00/month) by opening **Namibia Payroll Settings** and saving the corrected value. The calculator's own docstring also still references NAD 108,000, matching the current DB state.

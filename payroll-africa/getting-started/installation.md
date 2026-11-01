@@ -57,9 +57,9 @@ See [Salary Slip Custom Fields](../reference/salary-slip-custom-fields.md) for t
 **Per-country setup** — for each of the 54 countries:
 - A `<Country> Payroll Settings` singleton DocType (pre-populated with current statutory rates)
 - Country-specific `Salary Component` records for every deduction type
-- For countries with progressive tax (44 of 54): an `Income Tax Slab` record (e.g. `Kenya PAYE 2025`) and a `Salary Structure` template (e.g. `Kenya Payroll Template`)
+- For countries with progressive tax (45 of 54): an `Income Tax Slab` record (e.g. `Kenya PAYE 2025`) and a `Salary Structure` template (e.g. `Kenya Payroll Template`)
 
-**Desktop icon** — a shortcut under Frappe HR; the workspace sidebar is populated dynamically via `payroll_africa_sidebar.js` on each page load.
+**Workspace Sidebar** — a `Payroll Africa` Workspace Sidebar record (`payroll_africa/workspace_sidebar/payroll_africa.json`) is synced by `bench migrate`. After migrate you can navigate the sidebar entries from any Frappe Desk page. A Desktop Icon shortcut is also created under Frappe HR.
 
 **Countries auto-enabled** — `auto_enable_from_companies()` checks every existing Company's `country` field and enables matching countries in `Payroll Africa Settings`. See [First Run and Country Setup](first-run.md).
 
@@ -73,16 +73,14 @@ See [Salary Slip Custom Fields](../reference/salary-slip-custom-fields.md) for t
 bench --site <your-site> uninstall-app payroll_africa
 ```
 
-The `before_uninstall` hook (`setup.py`, `before_uninstall`) removes only part of what the installer created:
+The `before_uninstall` hook (`setup.py`, `before_uninstall`) removes all app-created records and custom fields for all 54 countries:
 
 | Removed | Scope |
 |---------|-------|
 | Desktop Icon | The `Payroll Africa` link icon |
-| Salary Structures | Templates for 21 countries only: Kenya, Uganda, Tanzania, Rwanda, Burundi, Zambia, Malawi, DRC, Nigeria, Mozambique, Angola, Ethiopia, South Africa, Egypt, Ghana, Botswana, Morocco, Tunisia, Namibia, Madagascar, Ivory Coast |
-| Salary Components | The components of those same 21 countries |
-| Income Tax Slabs | The `... 2025` slabs of those same 21 countries |
-| Custom Fields | `Employee-payroll_country`, `Salary Component-payroll_africa_section`, `Salary Component-p9a_tax_deduction_card_type`, `Salary Component-p10a_tax_deduction_card_type` |
+| Salary Structures | All 54 country templates |
+| Salary Components | All statutory components for all 54 countries |
+| Income Tax Slabs | All `... 202x` slabs |
+| Custom Fields | All custom fields added by the app (`payroll_country` on Employee and SSA, `zm_*` Employee fields, `p9a_tax_deduction_card_type` and `p10a_tax_deduction_card_type` on Salary Component, and the `Employer Contribution` property setter) |
 
-The templates, components and slabs of the other 33 countries are left in place. So are the Salary Structure Assignment fields (`payroll_country`, `payroll_africa_section`, `payroll_africa_notes`), the Zambia Employee fields (`zm_*`) and the `Employer Contribution` property setter on `Salary Component.type`.
-
-> **Warning:** every deletion uses `frappe.delete_doc(..., force=True)`, and `force` skips Frappe's linked-document check. A component that is used on submitted Salary Slips is deleted anyway, and those slips keep rows that point at a component that no longer exists. Back up the site before uninstalling. Salary Slips themselves are not deleted.
+> **Warning:** deletions use `frappe.delete_doc(..., force=True)`. If salary components are referenced by submitted Salary Slips, the components are deleted and the slip rows point at missing records. Back up the site before uninstalling.

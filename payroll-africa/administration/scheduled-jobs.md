@@ -3,7 +3,7 @@ title: Scheduled Jobs
 order: 10
 ---
 
-Payroll Africa registers one Scheduled Job Type with the Frappe scheduler: an annual notification that prompts Payroll Managers to review statutory rates at the start of each calendar year.
+Payroll Africa registers one Scheduled Job Type with the Frappe scheduler: an annual notification that prompts HR Managers to review statutory rates at the start of each calendar year.
 
 ## The notify_rate_review job
 
@@ -26,9 +26,9 @@ scheduler_events = {
 
 1. Calls `payroll_africa.boot.get_enabled_countries()` to obtain the list of currently-enabled countries.
 2. If no countries are enabled, exits immediately without sending mail.
-3. Queries `Has Role` for all users whose role is **Payroll Manager**.
-4. If no Payroll Managers exist, exits without sending mail.
-5. Sends each Payroll Manager one email with:
+3. Queries `Has Role` for all users whose role is **HR Manager**.
+4. If no HR Manager users exist, exits without sending mail.
+5. Sends each HR Manager one email with:
    - **Subject:** `Action Required: Review Payroll Africa Statutory Rates`
    - **Body:** `A new year has started. Please review and update statutory rates for: <comma-separated list of enabled countries>.`
    - `delayed=False` — the email is sent immediately (not queued for the email queue).
@@ -63,7 +63,7 @@ notify_rate_review()
 frappe.db.commit()
 ```
 
-No return value; output appears in logs and the Payroll Manager inboxes.
+No return value; output appears in logs and HR Manager inboxes.
 
 ### No other scheduled jobs
 

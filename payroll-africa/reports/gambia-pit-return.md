@@ -9,8 +9,6 @@ The **Gambia PIT Return** report lists submitted salary slips for a period, show
 
 Registered under the **Payroll Africa** module at `payroll_africa/payroll_africa/payroll_africa/report/gambia_pit_return/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** No JavaScript filter file is defined for this report. It runs across all companies and dates unless filters are supplied programmatically via the Frappe report API or the **Edit Filter** option.
-
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |

@@ -3,7 +3,7 @@ title: Reports
 order: 50
 ---
 
-Payroll Africa ships 111 statutory reports covering every active country. All are **Script Reports** (type `Script Report`, `ref_doctype = Salary Slip`) accessible at `/desk/query-report/<Report Name>`. Every report requires the **HR User** or **HR Manager** role and produces a totals row (`add_total_row: 1`).
+Payroll Africa ships 116 statutory reports covering every active country. All are **Script Reports** (type `Script Report`, `ref_doctype = Salary Slip`) accessible at `/desk/query-report/<Report Name>`. Every report requires the **HR User** or **HR Manager** role and produces a totals row (`add_total_row: 1`).
 
 Reports pull from submitted salary slips (`docstatus = 1`) only. They do not filter by payroll country on the employee; filter by **Company** to isolate a specific country entity.
 
@@ -48,7 +48,7 @@ These reports span all companies and all countries in one run.
 |---|---|
 | Botswana PAYE Return | [botswana-paye-return.md](botswana-paye-return.md) |
 
-> **Note:** `Botswana BPF Remittance` exists as source code (`payroll_africa/payroll_africa/report/botswana_bpf_remittance/`) in the outer app directory but is **not registered** in the Frappe module (`payroll_africa/payroll_africa/payroll_africa/report/`) and is therefore not loaded on the site. It does not appear in the Desk and cannot be run. Documentation is included below for completeness: [botswana-bpf-remittance.md](botswana-bpf-remittance.md).
+> **Note:** `Botswana BPF Remittance` was previously located outside the registered module directory and was not loaded on the site. As of v0.0.4, it has been moved to `payroll_africa/payroll_africa/report/botswana_bpf_remittance/` and is registered and accessible. See [botswana-bpf-remittance.md](botswana-bpf-remittance.md).
 
 ### Burkina Faso
 

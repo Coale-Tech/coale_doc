@@ -31,26 +31,27 @@ Permission required: **write** on Salary Slip.
 
 `errors` lists the names of slips that failed to save. The traceback of each failure is in **Error Log**, titled `Recalculate failed: <slip name>`.
 
-When no employee matches, the response has no `errors` key:
+When no slip exists in the date range, the response is:
 
 ```json
-{"updated": 0, "message": "No employees found for Kenya"}
+{"updated": 0, "errors": [], "message": "No draft salary slips found for the given date range."}
 ```
 
-### How employee matching works
+When slips exist but none resolve to the requested country, the response is:
 
-The API picks employees in this order (`api.py`, `recalculate_salary_slips`):
+```json
+{"updated": 0, "errors": [], "message": "No employees found for Kenya"}
+```
 
-1. Employees whose **Employee** `payroll_country` equals `country` (and whose `company` equals `company`, if you pass one).
-2. Only if step 1 finds nobody **and** you passed `company`: if that company's `country` equals `country`, all of its employees with an empty `payroll_country`.
+### How country matching works
 
-This is narrower than how the engine resolves a slip's country (see [Country Resolution](../getting-started/country-resolution.md)):
+The API collects **all** draft slips in the date/company range, then for each slip calls `get_employee_country(employee, company, salary_structure, start_date)` — the same resolver the engine uses when saving a slip. A slip is recalculated only if its resolved country matches the requested `country`.
 
-- The Salary Structure Assignment `payroll_country` is ignored.
-- Without `company`, employees who get their country only from their company are never found.
-- Once step 1 finds anyone, employees that inherit the country from the company are skipped, even when you pass `company`.
+Resolution order (mirrors the engine exactly):
 
-> **Tip:** on the sample site, 55 of 63 employees have `payroll_country` set on the Employee record, and no Salary Structure Assignment has it. For employees without the field, call the API once per company and pass `company`.
+1. **Salary Structure Assignment `payroll_country`** — effective for the slip's `start_date`.
+2. **Employee `payroll_country`** — if SSA has no value.
+3. **Company `country`** — if the Employee field is also empty.
 
 ### Calling from the console
 

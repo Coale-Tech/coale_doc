@@ -9,8 +9,6 @@ The **Morocco CNSS Remittance** report shows CNSS (Caisse Nationale de SÃ©curitÃ
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/morocco_cnss_remittance/`. Also present in the legacy directory; module-level copy is registered. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** No JavaScript filter file is defined. This report uses its own `get_conditions` function (not `standard_slip_conditions`) but supports the same three filters.
-
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |

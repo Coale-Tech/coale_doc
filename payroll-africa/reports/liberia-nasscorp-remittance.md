@@ -9,8 +9,6 @@ The **Liberia NASSCorp Remittance** report lists employee and employer National 
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/liberia_nasscorp_remittance/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** No JavaScript filter file is defined.
-
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |

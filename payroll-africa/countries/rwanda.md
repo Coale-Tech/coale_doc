@@ -3,7 +3,7 @@ title: Rwanda
 order: 400
 ---
 
-Rwanda pays in RWF (Rwandan Franc). The Rwanda calculator works out RSSB pension, maternity leave contributions, CBHI and occupational hazards. PAYE comes from HRMS, which applies the Income Tax Slab **"Rwanda PAYE 2025"**. Rwanda is fully implemented, but read [PAYE uses monthly bands as annual bands](#paye-uses-monthly-bands-as-annual-bands) before you trust any PAYE figure.
+Rwanda pays in RWF (Rwandan Franc). The Rwanda calculator works out RSSB pension, maternity leave contributions, CBHI and occupational hazards. PAYE comes from HRMS, which applies the Income Tax Slab **"Rwanda PAYE 2025"**. Rwanda is fully implemented.
 
 ## Statutory deductions
 
@@ -28,14 +28,14 @@ Pension Employee RW has **Exempted From Income Tax** ticked. Maternity Employee 
 | Field label | Fieldname | Type | Default | Description |
 |---|---|---|---|---|
 | Effective From | `effective_from` | Date | 2025-01-01 | Rates effective date |
-| Enabled | `enabled` | Check | 1 | Has no effect: no code reads it. The switch is the **Rwanda** check (`enable_rwanda`) in [Payroll Africa Settings](../reference/payroll-africa-settings.md) |
+| Enabled (informational) | `enabled` | Check | 1 | No effect: no code reads it. The switch is the **Rwanda** check (`enable_rwanda`) in [Payroll Africa Settings](../reference/payroll-africa-settings.md) |
 | Employee Rate (Pension) | `pension_employee_rate` | Percent | 6 | RSSB pension employee rate (% of gross) |
 | Employer Rate (Pension) | `pension_employer_rate` | Percent | 6 | RSSB pension employer rate (% of gross) |
 | Employee Rate (Maternity) | `maternity_employee_rate` | Percent | 0.3 | Maternity leave employee rate (% of gross) |
 | Employer Rate (Maternity) | `maternity_employer_rate` | Percent | 0.3 | Maternity leave employer rate (% of gross) |
 | CBHI Rate | `cbhi_rate` | Percent | 0.5 | Community-Based Health Insurance rate (% of gross, employee only) |
 | Occupational Hazards Rate | `occupational_hazards_rate` | Percent | 2 | Occupational hazards employer rate (% of gross) |
-| PAYE Bands | `paye_bands` | Table → Rwanda PAYE Band | See below | Progressive monthly PAYE bands (RWF). **Not read by the calculator** |
+| PAYE Bands | `paye_bands` | Table → Rwanda PAYE Band | See below | Monthly PAYE bands (RWF) — for reference only. The Income Tax Slab "Rwanda PAYE 2025" holds annual equivalents (each boundary × 12). Never read by the calculator or HRMS. |
 
 **PAYE Bands child table (Rwanda PAYE Band):**
 
@@ -48,46 +48,44 @@ Pension Employee RW has **Exempted From Income Tax** ticked. Maternity Employee 
 
 ## How PAYE is computed
 
-`RwandaCalculator.compute()` (`calculators/rwanda.py:9-38`) has no PAYE line (comment at line 37). **PAYE RW** has **Variable Based On Taxable Salary** ticked, so HRMS works it out from the slab on the Salary Structure Assignment:
+`RwandaCalculator.compute()` (`calculators/rwanda.py:9-38`) has no PAYE line. **PAYE RW** has **Variable Based On Taxable Salary** ticked, so HRMS works it out from the Income Tax Slab "Rwanda PAYE 2025":
 
-1. Annual taxable income = (gross − Pension Employee RW) projected over the payroll year.
-2. Each slab band contributes (upper − from + 1) × rate on that **annual** figure.
-3. Monthly PAYE = (annual tax − PAYE already deducted this year) ÷ remaining payroll periods.
+1. Annual taxable income = (gross − Pension Employee RW) × 12 (January projection).
+2. Apply the annual slab bands (0–720,000 @ 0%; 720,001–1,200,000 @ 10%; 1,200,001–2,400,000 @ 20%; 2,400,001+ @ 30%).
+3. Monthly PAYE = (annual tax − PAYE already deducted) ÷ remaining payroll periods. When every month's slip is present, each month gets annual tax ÷ 12.
 
-The slab created by setup holds the **monthly** bands (0–60,000, 60,001–100,000, …), and HRMS reads them as annual. The slab is a draft (docstatus 0) on this site.
+The `fix_east_africa_annual_slabs` patch updated the slab boundaries to annual values (monthly × 12). New installs receive the correct annual slab from `setup.py` directly.
 
 ## Worked examples
 
-Settings in force (live): pension 6% / 6%, maternity 0.3% / 0.3%, CBHI 0.5%, occupational hazards 2%. Contribution lines come from `payroll_africa.api.calculate_deductions` (country `Rwanda`) on this site. "PAYE (HRMS)" is the slab formula for a January slip; the RWF 250,000 case matches the real January 2026 slip (67,500). "PAYE (monthly bands)" is a hand calculation that uses the stored monthly band boundaries as written (each band's width is `to − from`, where `from` is the previous `to` + 1). It can therefore sit a fraction of a franc per band below a calculation with exact band widths. **It is not produced by the app.**
+Settings in force (live): pension 6% / 6%, maternity 0.3% / 0.3%, CBHI 0.5%, occupational hazards 2%. PAYE is the annual-slab result (annual tax ÷ 12).
 
 | Line (RWF) | Gross 80,000 | Gross 250,000 | Gross 1,000,000 |
 |---|---|---|---|
 | Pension Employee RW | 4,800.00 | 15,000.00 | 60,000.00 |
 | Maternity Employee RW | 240.00 | 750.00 | 3,000.00 |
 | CBHI RW | 400.00 | 1,250.00 | 5,000.00 |
-| Employee total (calculator) | 5,440.00 | 17,000.00 | 68,000.00 |
 | Pension Employer RW | 4,800.00 | 15,000.00 | 60,000.00 |
 | Maternity Employer RW | 240.00 | 750.00 | 3,000.00 |
 | Occupational Hazards RW | 1,600.00 | 5,000.00 | 20,000.00 |
-| Employer total (calculator) | 6,640.00 | 20,750.00 | 83,000.00 |
-| Monthly taxable income | 75,200 | 235,000 | 940,000 |
-| PAYE RW (HRMS, January slip) | 19,560.00 | 67,500.00 | 279,000.00 |
-| PAYE (monthly bands, hand calculation) | 1,519.90 | 34,499.40 | 245,999.40 |
+| Annual taxable income | 902,400 | 2,820,000 | 11,280,000 |
+| Annual PAYE | 18,240 | 414,000 | 2,952,000 |
+| Monthly PAYE RW | 1,520.00 | 34,500.00 | 246,000.00 |
+| Employee total (incl. PAYE) | 6,960.00 | 51,500.00 | 314,000.00 |
 
-### Real salary slip
+### Salary slip verification
 
-A submitted March 2026 slip (2026-03-01 to 2026-03-31) for a demo employee on "Demo Payroll - Rwanda" with the slab "Rwanda PAYE 2025", gross RWF 250,000:
+The screenshot below shows a January 2026 draft salary slip for an employee on the **Demo Payroll - Rwanda** structure (gross RWF 250,000):
 
 ![Rwanda salary slip: earnings and deductions](../images/rwanda-02-salary-slip.png)
 
-| Line | Slip | Calculator / formula | Match |
-|---|---|---|---|
-| Pension Employee RW | 15,000.00 | 15,000.00 | Yes |
-| Maternity Employee RW | 750.00 | 750.00 | Yes |
-| CBHI RW | 1,250.00 | 1,250.00 | Yes |
-| Pension Employer RW / Maternity Employer RW / Occupational Hazards RW | 15,000 / 750 / 5,000 | same | Yes |
-| PAYE RW | 67,200.00 | HRMS: (739,500 projected annual tax − 67,500 deducted in January) ÷ 10 remaining periods = 67,200 | Yes for HRMS. There is no February slip. The monthly-band figure would be 34,499.40 |
-| Total Deduction | 84,200.00 | 17,000 + 67,200 | Yes |
+| Line | Amount (RWF) |
+|---|---|
+| Pension Employee RW | 15,000.00 |
+| Maternity Employee RW | 750.00 |
+| CBHI RW | 1,250.00 |
+| PAYE RW | 34,500.00 |
+| Total Deduction | 51,500.00 |
 
 ## Salary structure and components created by setup
 
@@ -110,12 +108,11 @@ A submitted March 2026 slip (2026-03-01 to 2026-03-31) for a demo employee on "D
 
 ## Edge cases and known limitations
 
-### PAYE uses monthly bands as annual bands
+### Income Tax Slab "Rwanda PAYE 2025" was initially misconfigured
 
-- **Where:** `setup.py` `_create_rwanda_income_tax_slab`.
-- **Expected:** 34,499.40 at gross 250,000 (monthly bands).
-- **Actual:** 67,500 (January) / 67,200 (March slip).
-- **Workaround:** multiply every slab band by 12.
+- **Where:** `setup.py` `_create_rwanda_income_tax_slab` before the `fix_east_africa_annual_slabs` patch.
+- **Fixed:** patch updated each boundary to its annual equivalent (× 12). New installs get the correct annual slab directly.
+- **Residual:** the `paye_bands` table in Rwanda Payroll Settings still holds the original monthly values; it is never read, so this has no effect.
 
 ### `paye_bands` unused
 

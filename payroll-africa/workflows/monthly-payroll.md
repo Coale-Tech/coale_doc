@@ -35,7 +35,7 @@ Frappe creates one draft Salary Slip per employee. Every time a slip is validate
 
 1. Country is resolved (SSA → Employee → Company).
 2. The engine checks that **Enable Payroll Africa** and the country's checkbox are on in Payroll Africa Settings.
-3. The country calculator reads the current rates from the country Settings DocType and returns the statutory amounts. For Kenya these are `NSSF Employee`, `SHIF` and `Housing Levy`; `PAYE` is computed by HRMS from the Income Tax Slab `Kenya PAYE 2025` on the Salary Structure Assignment.
+3. The country calculator reads the current rates from the country Settings DocType and returns the statutory amounts. For Kenya the calculator returns `NSSF Employee`, `SHIF`, `Housing Levy`, **and `PAYE`** (computed from the monthly progressive bands with a personal-relief credit). PAYE is not computed from an HRMS Income Tax Slab for Kenya.
 4. Employer-only components (`NSSF Employer`, `Employer Housing Levy`, `NITA`) are added as statistical rows (they do not reduce net pay).
 
 ![Kenya salary slip Earnings & Deductions tab showing computed deductions](../images/kenya-salary-slip-02-deductions.png)
@@ -51,7 +51,7 @@ The example slip above (gross KES 150,000) shows the computed amounts for Januar
 
 3. On the **Earnings & Deductions** tab, check that all expected deduction components are present, the amounts fit the gross pay, and `PAYE` is non-zero for taxable earners.
 4. Check the **Net Pay Info** tab for net pay and total deduction.
-5. For countries whose income tax comes from an Income Tax Slab, the **Income Tax Breakup** tab shows HRMS's tax computation.
+5. Countries whose income tax comes from an HRMS Income Tax Slab (Zambia, Malawi, DR Congo, Nigeria, Mozambique, Angola) show the tax computation on the **Income Tax Breakup** tab. Kenya uses a calculator instead and has no Income Tax Breakup.
 
 ## Step 4: Submit the Salary Slips
 
@@ -92,5 +92,4 @@ The example slip `Sal Slip/HR-EMP-00001/00001` is the January 2026 Kenya slip.
 | No deduction rows appear on the slip | Country not enabled in Payroll Africa Settings, or employee `payroll_country` is empty and company country is not supported | Enable the country; set `payroll_country` on the employee |
 | `Payroll settings not found for <country>` | Returned by the [calculator API](deduction-calculator-api.md) when the country's Settings record is missing | Run `bench --site <site> migrate` so `after_migrate` re-creates the settings |
 | Deduction row missing and an Error Log titled `Payroll Africa: Missing Salary Component` with "Salary Component '<name>' not found. Run Setup Wizard or bench migrate." | The component was deleted or never created; the engine skips the row instead of failing the slip | Run `bench --site <site> migrate` to re-trigger `after_migrate` |
-| PAYE shows zero on a Kenya slip | The HRMS Income Tax Slab is not linked to the Salary Structure Assignment | Open the SSA and set **Income Tax Slab** to `Kenya PAYE 2025` |
-| PAYE on a Kenya slip is far higher than KRA's tables (46,369.70 instead of about 34,822.85 on 150,000) | The shipped `Kenya PAYE 2025` slab holds monthly bands, but HRMS reads slabs as annual; the personal relief row has no effect | Re-enter the slab with annual bands; see [Changing Statutory Rates](changing-statutory-rates.md#updating-an-income-tax-slab-kenya-paye) |
+| PAYE shows zero on a Kenya slip | Gross pay is below the tax-free threshold, or `personal_relief` in Kenya Payroll Settings exceeds the computed tax | Verify the gross pay and check **Kenya Payroll Settings** rates |

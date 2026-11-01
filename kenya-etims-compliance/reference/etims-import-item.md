@@ -20,9 +20,9 @@ order: 140
 | Import Item Status Code | `import_item_status_code` | Data | No | Length 5; In list view |
 | Origin Nation Code | `origin_nation_code` | Data | No | Length 5; In list view |
 | Export Nation Code | `export_nation_code` | Data | No |  |
-| Package | `package` | Float | No | Length 5 |
+| Package | `package` | Float | No |  |
 | Packaging Unit Code | `packaging_unit_code` | Data | No |  |
-| Quantity | `quantity` | Float | No | Length 5; In list view |
+| Quantity | `quantity` | Float | No | In list view |
 | Quantity Unit Code | `quantity_unit_code` | Data | No |  |
 | Gross Weight | `gross_weight` | Float | No |  |
 | Net Weight | `net_weight` | Float | No |  |
@@ -63,7 +63,7 @@ Linked DocTypes: `Item`, `Stock Entry`.
 ## Controller behaviour
 
 - `after_insert` → `create_and_link_erpnext_stock_entry`. It skips if a Stock Entry with the same `custom_task_code` and `custom_is_import_stock = 1` exists. Otherwise it builds a **Material Receipt** into the **Stores** warehouse whose `custom_tax_branch_office` is the user's default Tax Branch Office (User Permission) and saves it as a draft. Then it sets **Stock Entry** and **Stock Entry Created** with `db.set_value`. On error it logs "eTIMS: Import item stock entry failed" and throws the traceback, which rolls back the import record too.
-- **Observed defect (documentation site):** **Package** and **Quantity** are Float fields with `length 5`, which MariaDB creates as `decimal(5,5)`. The largest value they can hold is `0.99999`. Inserting `5` failed with `DataError: (1264, "Out of range value for column 'package'")`. With a fraction such as `0.5` the stock entry then fails with "Quantity (0.5) cannot be a fraction" for UOM `Nos`. With no quantity it fails with "Quantity for Item ... cannot be zero". So on a site with this schema, no realistic import line can be stored.
+- **Precision:** **Package** and **Quantity** have no length limit (commit `613c2cc`). Earlier builds set `length 5`, which MariaDB creates as `decimal(5,5)` (maximum `0.99999`), so inserting `5` failed with `DataError: (1264, "Out of range value for column 'package'")` and no realistic import line could be stored. After updating, run `bench migrate`.
 - **Item Name** is a Link to Item, so it must be an existing item code. The daily job writes KRA's raw `itemNm` into it (see [Import Items](../workflows/import-items.md)).
 - `create_supplier` and `create_buying_price_list` exist in the controller but are not called from `after_insert` `[INFERENCE]`.
 

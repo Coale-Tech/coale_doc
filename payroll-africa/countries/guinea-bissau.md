@@ -3,7 +3,7 @@ title: Guinea-Bissau
 order: 240
 ---
 
-Guinea-Bissau uses the West African CFA franc (XOF). `GuineaBissauCalculator` (`calculators/guinea_bissau.py`) computes INSS social security (employee and employer) and the IRPS income tax, which is stored on the `PIT` component. The INSS base is gross pay capped at 8 × `minimum_wage`: XOF 360,000 with the live minimum wage of 45,000. The **INSS Ceiling** field is not used. IRPS is worked out on annualised taxable pay using nine hardcoded brackets from 1% to 20%. It starts at the first franc, because there is no zero band. No employees on this site have `payroll_country` = Guinea-Bissau, so the examples come from `payroll_africa.api.calculate_deductions`.
+Guinea-Bissau uses the West African CFA franc (XOF). `GuineaBissauCalculator` (`calculators/guinea_bissau.py`) computes INSS social security (employee and employer) and the IRPS income tax, which is stored on the `PIT` component. The INSS base is gross pay capped at `inss_ceiling` when non-zero, or `minimum_wage × 8` otherwise (XOF 360,000 with the live minimum wage of 45,000 and `inss_ceiling` = 0). IRPS is worked out on annualised taxable pay using `pit_bands` (nine brackets from 1% to 20%), falling back to hardcoded brackets when the table is empty. No employees on this site have `payroll_country` = Guinea-Bissau, so the examples come from `payroll_africa.api.calculate_deductions`.
 
 ## Statutory deductions
 
@@ -27,10 +27,10 @@ The ceiling is `(minimum_wage or 45000) × 8` (`guinea_bissau.py:15-17`).
 | — | Enabled | `enabled` | Check | 1 | 1 | No |
 | INSS | INSS Employee Rate | `inss_employee_rate` | Percent | 8 | 8 | Yes |
 | INSS | INSS Employer Rate | `inss_employer_rate` | Percent | 14 | 14 | Yes |
-| INSS | INSS Ceiling (XOF) | `inss_ceiling` | Currency | 0 | 0 | **No** |
+| INSS | INSS Ceiling (XOF) | `inss_ceiling` | Currency | 0 | 0 | Yes (when non-zero, overrides `minimum_wage × 8`; live = 0 → effective ceiling = XOF 360,000) |
 | INSS | Minimum Wage (XOF) | `minimum_wage` | Currency | 45,000 | 45,000 | Yes (ceiling = × 8) |
-| IRPS | Tax-Free Threshold (XOF) | `tax_free_threshold` | Currency | 0 | 0 | No |
-| Guinea-Bissau Tax Bands | Guinea-Bissau Tax Bands | `pit_bands` | Table (Guinea-Bissau IRPS Band) | — | 9 rows | No |
+| IRPS | Tax-Free Threshold (XOF) | `tax_free_threshold` | Currency | 0 | 0 | No (first bracket applies from XOF 0; threshold is baked into the bands) |
+| Guinea-Bissau Tax Bands | Guinea-Bissau Tax Bands | `pit_bands` | Table (Guinea-Bissau IRPS Band) | — | 9 rows | Yes |
 
 No field has a description. The band table's Currency columns have no currency option, so the grid shows the site default currency symbol (`Sh` on this site) instead of XOF.
 
@@ -48,7 +48,7 @@ No field has a description. The band table's Currency columns have no currency o
 | 13,200,000 | 18,000,000 | 18 |
 | 18,000,000 | 0 | 20 |
 
-The table matches the code but is not read. Editing it has no effect.
+The table is the primary source: the calculator reads it first and falls back to the hardcoded brackets when the table is empty. There is no zero-rate first band: IRPS starts at 1% from the first franc. Editing the table rows changes the actual tax computed.
 
 ## How income tax is computed
 
@@ -97,10 +97,10 @@ At slip time, `apply_regional_deductions` overwrites the matching deduction rows
 
 ## Edge cases and known limitations
 
-1. **The `inss_ceiling` field is unused.** The ceiling is always `minimum_wage × 8` (`guinea_bissau.py:15-16`). Expected: an INSS Ceiling value above 0 caps the base. Actual: it is ignored.
-2. **No tax-free threshold.** The module docstring (`guinea_bissau.py:6`) says "Annual threshold: XOF 500,000", but the first bracket charges 1% from XOF 0 (`guinea_bissau.py:33`), and the `tax_free_threshold` field is not read.
+1. **INSS ceiling logic.** When `inss_ceiling` is 0 (the live default), the ceiling is `minimum_wage × 8`. Setting `inss_ceiling` to a positive value overrides this (`guinea_bissau.py:15-16`).
+2. **No tax-free threshold.** IRPS starts at 1% from XOF 0; there is no exempt first band. `tax_free_threshold` is not used. The bands table drives the full computation.
    > **Unverified:** whether the statutory scale has an exempt band.
-3. **The band table is ignored.** `pit_bands` is never read.
+
 
 ## Related pages
 

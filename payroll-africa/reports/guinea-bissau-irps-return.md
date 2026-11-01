@@ -9,8 +9,6 @@ The **Guinea-Bissau IRPS Return** report lists submitted salary slips showing gr
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/guinea_bissau_irps_return/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** No JavaScript filter file is defined.
-
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |

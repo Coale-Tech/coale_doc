@@ -3,7 +3,7 @@ title: Adding a New Employee to a Country's Payroll
 order: 60
 ---
 
-When you onboard a new employee, three records must be set up before the first payroll run: the Employee record (with `payroll_country`), a Salary Structure Assignment, and — for Kenya — the correct Income Tax Slab linked on the assignment.
+When you onboard a new employee, two records must be set up before the first payroll run: the Employee record (with `payroll_country`) and a Salary Structure Assignment. Countries whose PAYE comes from an HRMS Income Tax Slab (Zambia, Malawi, Tanzania, Rwanda, Burundi, Nigeria, Mozambique, Angola) also need the correct slab linked on the assignment.
 
 ## Step 1: Create the Employee
 
@@ -32,7 +32,7 @@ When you onboard a new employee, three records must be set up before the first p
 | **Salary Structure** | A **submitted**, active structure of the employee's company. The `<Country> Payroll Template` structures are drafts on the default company, so copy one to your company, add earnings and submit it first (see [Salary Components and Structures](../reference/salary-components-and-structures.md)). On the sample site Kenya employees use `Demo Payroll - Kenya`. |
 | **From Date** | Effective date of this assignment — usually the date of joining |
 | **Base** | Monthly basic pay in the company's currency |
-| **Income Tax Slab** | For Kenya: `Kenya PAYE 2025` (submitted, KES). Any country whose template has a PAYE-type component with `variable_based_on_taxable_salary = 1` needs its slab here; see the country page |
+| **Income Tax Slab** | Required only for countries whose income tax comes from an HRMS slab (Zambia, Malawi, Tanzania, Rwanda, Burundi, Nigeria, Mozambique, Angola). For Kenya, leave blank — PAYE is computed by the Kenya calculator, not from a slab. See the country page. |
 | **Payroll Country** (optional) | Override only if this assignment uses a different country from the Employee record; see [Country Resolution](../getting-started/country-resolution.md#setting-the-salary-structure-assignment-override) |
 
 3. Save and submit the assignment.

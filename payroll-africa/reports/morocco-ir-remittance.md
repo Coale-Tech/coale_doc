@@ -9,8 +9,6 @@ The **Morocco IR Remittance** report shows Impôt sur le Revenu (IR) income tax 
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/morocco_ir_remittance/`. Also in the legacy directory; module-level copy is registered. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** No JavaScript filter file is defined. Uses its own `get_conditions` function.
-
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |

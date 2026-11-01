@@ -23,7 +23,7 @@ The JavaScript file (`mra_p9_deduction_certificate.js`) defines three required f
 
 | Column | Fieldname | Type | Description |
 |--------|-----------|------|-------------|
-| Month | `month` | Data | Month name in fiscal-year order: April, May, June, July, August, September, October, November, December, January, February, March. |
+| Month | `month` | Data | Month name in fiscal-year start order. For a calendar fiscal year (January–December) the rows run January, February … December; for a Malawi April–March fiscal year they run April, May … March. |
 | Gross Pay | `gross_pay` | Currency | `gross_pay` from the submitted salary slip for that month, or blank if no submitted slip found. |
 | Pension Deduction | `pension_deduction` | Currency | `Pension Employee MW` component amount for that month. |
 | Taxable Pay | `taxable_pay` | Currency | `gross_pay − pension_deduction` computed in Python. |
@@ -31,7 +31,7 @@ The JavaScript file (`mra_p9_deduction_certificate.js`) defines three required f
 
 ## How numbers are calculated
 
-The report iterates months in the order April → March (Malawi fiscal year convention). For each month it queries `tabSalary Slip` directly:
+The report reads `year_start_date` from the selected Fiscal Year document, then iterates 12 calendar months forward from that date. For each month it queries `tabSalary Slip` directly:
 
 ```python
 SELECT name, gross_pay
@@ -46,13 +46,22 @@ LIMIT 1
 
 Then fetches `Pension Employee MW` and `PAYE MW` from `tabSalary Detail` via `frappe.db.get_value` for that slip. Months with no submitted salary slip return an empty row (all values blank).
 
-> **Important:** The fiscal year must cover Malawi's April–March tax year. If the Frappe **Fiscal Year** document is configured as January–December (as in the demo site), the report will show April–December of the start year only; the January–March months will be outside the fiscal year range and will be skipped. Configure a Malawi-specific fiscal year (e.g. `2025-2026`, 1 April 2025 – 31 March 2026) for correct results.
-
 ## Screenshot
 
-![MRA P9 Deduction Certificate for one Malawi employee](../images/mra-p9-deduction-certificate-01-report.png)
+![MRA P9 Deduction Certificate — CoaleTech Malawi, fiscal year 2026 (January–December), employee HR-EMP-00041](../images/mra-p9-deduction-certificate-01-report.png)
 
-> The demo site uses a January–December fiscal year "2026". With this configuration the report covers April–December 2026 only. The sample Malawi slips are for January and March 2026, which fall outside the April–December range of fiscal year 2026, so the report shows empty rows. In production, configure an April–March fiscal year.
+The certificate uses the fiscal year's `year_start_date` to determine month order. For the January–December fiscal year "2026" the rows run January through December. January and March show payroll data; all other months are blank because no submitted salary slip exists for those periods.
+
+## Sample data
+
+Captured for CoaleTech Malawi, fiscal year 2026, employee HR-EMP-00041:
+
+| Month | Gross Pay (MWK) | Pension Deduction | Taxable Pay | PAYE |
+|---|---|---|---|---|
+| January | 800,000 | 40,000 | 760,000 | 250,166.67 |
+| February | — | — | — | — |
+| March | 800,000 | 40,000 | 760,000 | 248,583.33 |
+| April–December | — | — | — | — |
 
 ## Export and scheduling
 

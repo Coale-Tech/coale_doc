@@ -9,8 +9,6 @@ The **Madagascar IRSA Remittance** report lists each employee's gross pay, CNaPS
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/madagascar_irsa_remittance/`. Also in the legacy directory; module-level copy is registered. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** No JavaScript filter file is defined.
-
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |

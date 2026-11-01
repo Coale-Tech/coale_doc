@@ -22,7 +22,7 @@ Tunisia uses the Tunisian Dinar (TND). The calculator implements four statutory 
 |---|---|---|---|---|
 | Effective From | `effective_from` | Date | 2025-01-01 | Rate-schedule effective date |
 | Enabled | `enabled` | Check | 1 | Whether Tunisia deductions are active |
-| CNSS Employee Rate | `cnss_employee_rate` | Percent | 9.18 | Employee CNSS rate — **see edge case below** |
+| CNSS Employee Rate | `cnss_employee_rate` | Percent | 9.68 | Employee CNSS rate. LF2025 / Law 48/2024 rate. |
 | CNSS Employer Rate | `cnss_employer_rate` | Percent | 17.07 | Standard employer CNSS rate |
 | Is Exporting Company | `is_exporting_company` | Check | 0 | Enables the reduced employer rate for wholly-exporting industrial companies |
 | Employer Export Rate | `cnss_employer_export_rate` | Percent | 16.57 | Reduced employer CNSS rate for exporting companies |
@@ -59,7 +59,7 @@ The Income Tax Slab **Tunisia IRPP 2025** (TND) is created by `setup.py` with id
 
 ## Worked examples
 
-Default settings as seeded: `cnss_employee_rate = 9.68 %`, `ssc_rate = 0.5 %`, `professional_deduction_cap = 2,000 (annual)`. No salary slips exist; figures from manual calculation.
+Default settings: `cnss_employee_rate = 9.68 %`, `ssc_rate = 0.5 %`, `professional_deduction_cap = 2,000 (annual)`. No salary slips exist; figures from manual calculation.
 
 ### Example 1 — TND 1,500 gross
 
@@ -93,7 +93,7 @@ Default settings as seeded: `cnss_employee_rate = 9.68 %`, `ssc_rate = 0.5 %`, `
 | CNSS Employer | 6,000 × 17.07 % | 1,024.20 |
 | Social Solidarity Contribution | 6,000 × 0.5 % | 30.00 |
 | taxable_annual | (5,419.20 − 166.67) × 12 | 63,030.36 |
-| IRPP (63,030.36): bands to 70k — 0+750+2,500+3,000+3,300+3,600+4,940 = 18,090; remaining 63,030−70,000<0 so total within bands ÷ 12 | actual 0+750+2,500+3,000+3,300+3,600+3,601.5 = 16,751.5 + (63.03−50)k×38% = 18,101.5 ÷ 12 | **1,508.46** |
+| IRPP (63,030.36): 0–5k=0, 5–10k×15%=750, 10–20k×25%=2,500, 20–30k×30%=3,000, 30–40k×33%=3,300, 40–50k×36%=3,600, 50–63.03k×38%=4,951.5 = 18,101.5 ÷ 12 | | **1,508.46** |
 
 ## Salary structure and components created by setup
 
@@ -116,11 +116,7 @@ Default settings as seeded: `cnss_employee_rate = 9.68 %`, `ssc_rate = 0.5 %`, `
 
 ## Edge cases and known limitations
 
-1. **DocType default CNSS rate is stale** — `tunisia_payroll_settings.json:52` sets `default: "9.18"` (the pre-2025 rate). The `setup.py:2363` and the calculator fallback (`calculators/tunisia.py:55`) both use **9.68 %** (LF2025, Law 48/2024). A DocType-default-only install will apply 9.18 % rather than 9.68 %. The comment on `compute()` line 23 also incorrectly labels the rate as "9.18%".
-
-2. **Comment/code discrepancy in compute()** — `calculators/tunisia.py:23` comment reads `# CNSS Employee contribution (9.18%)` but the actual rate applied at line 55 is `settings.cnss_employee_rate or 9.68`. This is a stale comment.
-
-3. **No Tunisia employees on site** — No salary slips exist. All figures are from manual calculation.
+1. **No Tunisia employees on site** — No salary slips exist. All figures are from manual calculation.
 
 ## Related pages
 

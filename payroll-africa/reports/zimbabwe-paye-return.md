@@ -14,7 +14,7 @@ The **Zimbabwe PAYE Return** report shows each employee's PAYE deduction and AID
 
 | Filter | Type | Required | Description |
 |---|---|---|---|
-| **Company** | Link → Company | ✓ | Zimbabwe company only. |
+| **Company** | Link → Company | ✓ | Zimbabwe company only (`get_query` restricts to `country = "Zimbabwe"`). The report auto-selects the first Zimbabwe company on load. |
 | **From Date** | Date | ✓ | Start of pay period. |
 | **To Date** | Date | ✓ | End of pay period. |
 
@@ -58,7 +58,7 @@ NSSA employee contribution is deducted from gross before PAYE is computed. The A
 
 ![Zimbabwe PAYE Return showing five Rwanda employees with zero PAYE and AIDS Levy — no Zimbabwe company is configured on this site](../images/zimbabwe-paye-return-01-report.png)
 
-The report is shown running for a different company (Rwanda); PAYE and AIDS Levy are zero because Rwanda uses a different component name (`PAYE RW`, not `PAYE`). No Zimbabwe salary structures have been run on this site. When a Zimbabwe company is configured and payroll is run, the PAYE and AIDS Levy columns will populate.
+The company filter is restricted to Zimbabwe companies (`get_query: { country: "Zimbabwe" }`). No Zimbabwe company is configured on this sandbox site, so the report returns "Nothing to show". When a Zimbabwe company is added and payroll is run, the relevant components will populate.
 
 
 ## Export and scheduling

@@ -28,13 +28,13 @@ The ceiling is `cnss_ceiling or 500000` (`togo.py:54`), so a value of 0 also mea
 | — | Effective From | `effective_from` | Date | 2025-01-01 | 2026-01-01 | No |
 | — | Enabled | `enabled` | Check | 1 | 1 | No |
 | CNSS | CNSS Employee Rate | `cnss_employee_rate` | Percent | 4 | 4 | Yes |
-| CNSS | CNSS Employer Rate | `cnss_employer_rate` | Percent | 16 | 17.5 | Yes |
-| CNSS | CNSS Ceiling (XOF) | `cnss_ceiling` | Currency | 0 | 500,000 | Yes (caps CNSS and INAM) |
+| CNSS | CNSS Employer Rate | `cnss_employer_rate` | Percent | 17.5 | 17.5 | Yes |
+| CNSS | CNSS Ceiling (XOF) | `cnss_ceiling` | Currency | 500,000 | 500,000 | Yes (caps CNSS and INAM) |
 | CNSS | Monthly Minimum Wage (XOF) | `minimum_wage` | Currency | 52,955 | 52,500 | No |
 | INAM (Health) | INAM Employee Rate | `inam_employee_rate` | Percent | 5 | 5 | Yes |
 | INAM (Health) | INAM Employer Rate | `inam_employer_rate` | Percent | 5 | 5 | Yes |
-| PIT | Tax-Free Threshold (XOF) | `pit_threshold` | Currency | 0 | 900,000 | No |
-| Togo Tax Bands | Togo Tax Bands | `pit_bands` | Table (Togo PIT Band) | — | 8 rows | No |
+| PIT | Tax-Free Threshold (XOF) | `pit_threshold` | Currency | 900,000 | 900,000 | Yes |
+| Togo Tax Bands | Togo Tax Bands | `pit_bands` | Table (Togo PIT Band) | — | 8 rows | Yes |
 
 None of these fields has a description in the DocType. The band table's Currency columns have no currency option, so the grid shows the site default currency symbol (`Sh` on this site) instead of XOF.
 
@@ -51,7 +51,7 @@ None of these fields has a description in the DocType. The band table's Currency
 | 15,000,001 | 20,000,000 | 30 |
 | 20,000,001 | 0 | 35 |
 
-The band table matches the hardcoded brackets but is only a reference copy. Editing it, or editing `pit_threshold`, does not change the tax.
+The table matches the hardcoded brackets and is the primary source: the calculator reads it first and falls back to the hardcoded brackets when the table is empty. Editing `pit_threshold` adjusts the annual threshold used in the fallback path.
 
 ## How income tax is computed
 
@@ -104,9 +104,9 @@ At slip time, the Salary Slip override (`hooks.py` `override_doctype_class` → 
 
 ## Edge cases and known limitations
 
-1. **The band table and threshold are ignored.** `pit_bands` and `pit_threshold` are never read; the brackets are hardcoded at `togo.py:62-73`. Expected: tax follows the settings. Actual: changing the table has no effect.
+1. **Band table.** `pit_bands` is read and takes priority. The hardcoded brackets (`togo.py:62-73`) are used only when the table is empty. `pit_threshold` sets the annual floor used in the fallback path.
 2. **Employer rate default mismatch.** The DocType default for `cnss_employer_rate` is 16, while the code fallback (`togo.py:32`) and `setup.py` use 17.5. A freshly created settings record shows 16 and uses 16. The fallback applies only when the value is 0 or blank.
-3. **Ceiling default mismatch.** The DocType default for `cnss_ceiling` is 0, but `togo.py:54` treats 0 as 500,000, so you cannot remove the ceiling. The module docstring (`togo.py:9`) says "typically 8x SMIG", but the code does not use `minimum_wage`.
+3. **CNSS ceiling cannot be removed.** The code treats `cnss_ceiling` = 0 as 500,000 (`togo.py:54`), so there is always an effective ceiling of XOF 500,000. Enter a positive value to apply a different ceiling.
 4. **Minimum wage mismatch.** The DocType default is 52,955 and `setup.py` seeds 52,500. The field is not used.
 5. **Top rate.** The docstring (`togo.py:7`) says "Progressive 0-40%", but the code's top rate is 35%.
 6. **The README omits INAM.** The app's `README.md` lists Togo as "CNSS (Employee + Employer), PIT/IRPP", but the calculator also deducts INAM at 5% + 5%.

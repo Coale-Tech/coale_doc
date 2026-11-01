@@ -9,8 +9,6 @@ The **Lesotho PAYE Return** report lists each employee's gross pay and PAYE tax 
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/lesotho_paye_return/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** No JavaScript filter file is defined. The report runs across all companies and dates unless filters are supplied programmatically.
-
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |

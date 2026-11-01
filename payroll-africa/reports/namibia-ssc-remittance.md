@@ -9,8 +9,6 @@ The **Namibia SSC Remittance** report lists each employee's Social Security Comm
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/namibia_ssc_remittance/`. Also present in the legacy directory (`payroll_africa/payroll_africa/report/namibia_ssc_remittance/`); the module-level copy is the registered version. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** No JavaScript filter file is defined.
-
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |

@@ -9,8 +9,6 @@ The **Ghana PAYE Schedule** report provides the monthly PAYE schedule for each e
 
 Registered under the **Payroll Africa** module at `payroll_africa/payroll_africa/payroll_africa/report/ghana_paye_schedule/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** No JavaScript filter file is defined for this report. It runs across all companies and dates unless filters are supplied programmatically via the Frappe report API or the **Edit Filter** option.
-
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |

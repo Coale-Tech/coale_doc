@@ -15,7 +15,7 @@ Navigate to **Lesotho Payroll Settings** (`/app/lesotho-payroll-settings`).
 |---|---|---|---|
 | **Effective From** | `effective_from` | Date | Rate-set effective date. JSON default `2025-01-01`; `setup_lesotho()` writes `2026-01-01`. |
 | **Enabled** | `enabled` | Check | Present on the form; has no effect in the current codebase. The active switch is **Payroll Africa Settings → Enable Lesotho**. |
-| **Tax-Free Threshold (LSL)** | `tax_free_threshold` | Currency | Annual tax-free threshold. Default **LSL 21,600**. This field is not read by the current calculator; hardcoded bands are used instead. |
+| **Tax-Free Threshold (LSL)** | `tax_free_threshold` | Currency | Optional annual zero-rate threshold. When set to a non-zero value, employees whose annual gross pay is at or below this amount pay no PAYE (return 0). Default **LSL 21,600**. Leave at 0 to disable. |
 | **Annual Tax Credit (LSL)** | `tax_credit_annual` | Currency | Annual tax credit deducted from raw annual PAYE before dividing by 12. Default **LSL 11,640** (LSL 970/month). Current DB value: **LSL 11,640**. |
 | **Lesotho Tax Bands** | `paye_bands` | Table → Lesotho PAYE Band | Reference bands only; the calculator uses hardcoded bands. See PAYE section. |
 
@@ -27,10 +27,11 @@ Navigate to **Lesotho Payroll Settings** (`/app/lesotho-payroll-settings`).
 
 PAYE is computed inside the Lesotho calculator. The process:
 
-1. Annual taxable income = `gross × 12` (no pre-deductions reduce the PAYE base for Lesotho).
-2. The progressive annual bands are applied to annual taxable income.
-3. The annual tax credit (`tax_credit_annual`) is subtracted from the annual tax.
-4. The result is divided by 12 for the monthly deduction; negative results are clamped to zero.
+1. If `tax_free_threshold` is set (non-zero) and annual gross ≤ threshold, PAYE = 0.
+2. Annual taxable income = `gross × 12` (no pre-deductions reduce the PAYE base for Lesotho).
+3. The progressive annual bands are applied to annual taxable income.
+4. The annual tax credit (`tax_credit_annual`) is subtracted from the annual tax.
+5. The result is divided by 12 for the monthly deduction; negative results are clamped to zero.
 
 **Lesotho PAYE bands — hardcoded in `calculators/lesotho.py` (annual LSL):**
 

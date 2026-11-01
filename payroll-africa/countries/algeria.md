@@ -10,7 +10,7 @@ Algeria uses the Algerian Dinar (DZD). The calculator covers CNAS (Caisse Nation
 | Salary Component | Who pays | Basis | Rate / Threshold / Cap | Settings field |
 |---|---|---|---|---|
 | CNAS Employee | Employee | Gross pay | 9 % of gross (no cap) | `cnas_employee_rate` |
-| CNAS Employer | Employer | Gross pay | 26 % of gross (no cap; see edge case) | `cnas_employer_rate` |
+| CNAS Employer | Employer | Gross pay | 26 % of gross (no cap) | `cnas_employer_rate` |
 | PIT | Employee | Monthly taxable (gross minus CNAS employee) | Progressive 0–35 % on annualised taxable income | `pit_bands` (annual DZD) |
 
 ## Settings
@@ -22,10 +22,12 @@ Algeria uses the Algerian Dinar (DZD). The calculator covers CNAS (Caisse Nation
 | Effective From | `effective_from` | Date | 2025-01-01 | Rate-schedule effective date |
 | Enabled | `enabled` | Check | 1 | Whether Algeria deductions are active |
 | CNAS Employee Rate | `cnas_employee_rate` | Percent | 9 | Employee CNAS rate on gross salary |
-| CNAS Employer Rate | `cnas_employer_rate` | Percent | 25.5 | Employer CNAS rate — **see edge case** |
+| CNAS Employer Rate | `cnas_employer_rate` | Percent | 26 | Employer CNAS rate — see Unverified note below |
 | CNAS Ceiling (DZD) | `cnas_ceiling` | Currency | 0 | Monthly gross cap for CNAS (0 = uncapped) |
 | Training Tax Rate | `training_tax_rate` | Percent | 1 | Vocational training levy rate — **not read by calculator** |
 | Algeria Tax Bands | `pit_bands` | Table → Algeria PIT Band | (see below) | Progressive IRG brackets (annual DZD) |
+
+> **Unverified:** The official CNAS employer rate is commonly cited as 25.5 % (blended composite) or 26 % (gross rate). The `setup.py` seed value and the calculator fallback both use 26 %. Confirm against official CNAS Algeria publications before live deployment.
 
 ### PIT Bands child table — seeded rows
 
@@ -46,14 +48,12 @@ Seeded by `setup.py:_create_algeria_settings()` (effective 2024-01-01):
 
 1. **Taxable income** — `max(gross − cnas_emp, 0)`.
 2. **Annualise** — `taxable × 12`.
-3. **Apply brackets** — if annual ≤ 240,000 → 0; otherwise iterates the brackets table.
+3. **Apply brackets** — reads from `pit_bands` table if populated; falls back to inline hardcoded brackets if the table is empty.
 4. Return `tax_annual ÷ 12`.
-
-Note: the calculator does **not** read `pit_bands` from settings — it uses inline hardcoded brackets in `_compute_pit()`. The `pit_bands` table is created for reference and HRMS Income Tax Slab linkage only.
 
 ## Worked examples
 
-Default settings: `cnas_employee_rate = 9 %`, `cnas_employer_rate = 26 %` (setup.py value; not 25.5 % DocType default). No salary slips exist; figures from manual calculation.
+Default settings: `cnas_employee_rate = 9 %`, `cnas_employer_rate = 26 %`. No salary slips exist; figures from manual calculation.
 
 ### Example 1 — DZD 30,000 gross
 
@@ -105,15 +105,11 @@ Default settings: `cnas_employee_rate = 9 %`, `cnas_employer_rate = 26 %` (setup
 
 ## Edge cases and known limitations
 
-1. **CNAS employer rate: DocType default 25.5 % vs. setup.py 26 %** — `algeria_payroll_settings.json:52` defaults `cnas_employer_rate` to **25.5 %** (matching the commonly cited blended rate), but `setup.py:3089` sets the live record to **26 %** and the calculator fallback (`calculators/algeria.py:30`, `or 26`) also uses 26 %. A DocType-default-only install will use 25.5 % instead of 26 %. The setup.py comment ("~25.5%") is inconsistent with the value it writes.
+1. **`training_tax_rate` is not applied** — The DocType field `training_tax_rate` (default 1 %) is stored but never read by `calculators/algeria.py`. No `Training Tax` salary component is created by `setup.py`. The field is effectively unused in the current calculator.
 
-2. **`training_tax_rate` is not applied** — The DocType field `training_tax_rate` (default 1 %) is stored but never read by `calculators/algeria.py`. No `Training Tax` salary component is created by `setup.py`. The field is effectively unused in the current calculator.
+2. **`setup.py` effective date is 2024** — `_create_algeria_settings()` sets `effective_from = "2024-01-01"` although the DocType JSON default says `2025-01-01`. The seeded record will show 2024.
 
-3. **Calculator uses hardcoded brackets** — `_compute_pit()` does not read from `settings.pit_bands`; it uses inline `brackets` list. Updating the `pit_bands` table in the UI has no effect on calculations.
-
-4. **`setup.py` effective date is 2024** — `_create_algeria_settings()` sets `effective_from = "2024-01-01"` although the DocType JSON default says `2025-01-01`. The seeded record will show 2024.
-
-5. **No Algeria employees on site** — No salary slips exist. All figures are from manual calculation.
+3. **No Algeria employees on site** — No salary slips exist. All figures are from manual calculation.
 
 ## Related pages
 

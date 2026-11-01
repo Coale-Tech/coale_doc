@@ -5,15 +5,21 @@ order: 350
 
 The **Eswatini PAYE Return** report lists Pay As You Earn (PAYE) income tax withheld per employee for monthly remittance to the Eswatini Revenue Service (ERS). It also shows the ENPF employee deduction used to compute the PAYE taxable base.
 
+## Registration
+
+Registered under the **Payroll Africa** module at `payroll_africa/payroll_africa/payroll_africa/report/eswatini_paye_return/`. Script Report. Roles: **HR User**, **HR Manager**.
+
+> **Note:** The JavaScript filter file queries the `Company` DocType using `country: "Swaziland"` (the country's pre-2018 ISO name, still used in ERPNext's `tabCountry` table). If your Eswatini Company record shows `country = "Eswatini"`, the company dropdown auto-select on report load will not fire. Verify the Company record's Country field value matches the entry in **tabCountry**.
+
 ![Eswatini PAYE Return report — no employees in sandbox](../images/eswatini-paye-return-01-report.png)
 
 ## Filters
 
-| Filter | Fieldname | Type | Description |
-|---|---|---|---|
-| Company | `company` | Link → Company | Filter to the Eswatini entity. |
-| From Date | `from_date` | Date | Minimum `ss.start_date`. |
-| To Date | `to_date` | Date | Maximum `ss.end_date`. |
+| Filter | Fieldname | Type | Required | Description |
+|--------|-----------|------|----------|-------------|
+| Company | `company` | Link → Company | Yes | Restrict to the Eswatini entity. Dropdown is pre-filtered to companies with `country = "Swaziland"` via `get_query`; the first matching company auto-selects on load. |
+| From Date | `from_date` | Date | Yes | Minimum `ss.start_date`. |
+| To Date | `to_date` | Date | Yes | Maximum `ss.end_date`. |
 
 ## Columns
 

@@ -15,7 +15,7 @@ Mali is supported by the `MaliCalculator` using the CFA Franc (XOF). The calcula
 | AMO Health Employer | Employer | Gross pay (uncapped) | 3.5% (configurable) | `amo_employer_rate` |
 | PIT | Employee | Gross − INSS employee − AMO employee | Progressive 0–40% monthly bands | `pit_bands`, `pit_threshold` |
 
-**Contribution base:** `_get_contribution_base()` returns gross pay unconditionally (no ceiling). The module docstring's claim of "capped at XOF 8× minimum wage" is incorrect — the code does not cap. See [Edge cases](#edge-cases-and-known-limitations).
+**Contribution base:** `_get_contribution_base()` returns gross pay unconditionally — there is no ceiling field in Mali Payroll Settings and no cap is applied.
 
 **PIT threshold:** XOF 175,000/month. Income at or below this amount is tax-free.
 
@@ -31,12 +31,12 @@ Mali is supported by the `MaliCalculator` using the CFA Franc (XOF). The calcula
 | Enabled | `enabled` | Check | 1 | 1 | Enables Mali deductions. |
 | **INSS Pension** section | | | | | |
 | INSS Employee Rate | `inss_employee_rate` | Percent | 3.6 | 3.6 | Employee INSS pension contribution. |
-| INSS Employer Rate | `inss_employer_rate` | Percent | 8.4 | 5.4 | Employer INSS pension contribution. Live value 5.4% (see edge cases). |
-| Monthly Minimum Wage (XOF) | `minimum_wage` | Currency | 75,000 | 75,000 | Reference minimum wage. Not used in contribution ceiling calculation. |
-| AMO Health Employee Rate | `amo_employee_rate` | Percent | 3 | 2 | Employee AMO contribution. DocType default 3% differs from setup (2%). |
-| AMO Health Employer Rate | `amo_employer_rate` | Percent | 4 | 3.5 | Employer AMO contribution. DocType default 4% differs from setup (3.5%). |
+| INSS Employer Rate | `inss_employer_rate` | Percent | 5.4 | 5.4 | Employer INSS pension contribution. |
+| Monthly Minimum Wage (XOF) | `minimum_wage` | Currency | 75,000 | 75,000 | Reference minimum wage. Not used in contribution calculation. |
+| AMO Health Employee Rate | `amo_employee_rate` | Percent | 2 | 2 | Employee AMO contribution. |
+| AMO Health Employer Rate | `amo_employer_rate` | Percent | 3.5 | 3.5 | Employer AMO contribution. |
 | **PIT** section | | | | | |
-| PIT Tax-Free Threshold (XOF Annual) | `pit_threshold` | Currency | 650,000 | 175,000 | Monthly PIT-free threshold. The label says "Annual" but the value in setup.py (175,000) and the calculator are monthly. |
+| PIT Tax-Free Threshold (XOF Monthly) | `pit_threshold` | Currency | 175,000 | 175,000 | Monthly PIT-free threshold. Income at or below this is tax-free. |
 | **Mali Tax Bands** section | | | | | |
 | Mali Tax Bands | `pit_bands` | Table | — | — | Child table (`Mali PIT Band`) with monthly ITS bands in XOF. |
 
@@ -128,22 +128,6 @@ PIT: Taxable = 944,000. (600,000 − 175,000) × 5% + (944,000 − 600,000) × 1
 |---|---|
 | Mali PIT Return | [mali-pit-return](../reports/mali-pit-return.md) |
 | Mali INSS Remittance | [mali-inss-remittance](../reports/mali-inss-remittance.md) |
-
-## Edge cases and known limitations
-
-1. **Multiple rate discrepancies in module docstring** (`calculators/mali.py:1–10`): The docstring states "INSS Pension: Employee 3.5%, Employer 7.5%" but the code defaults are `inss_employee_rate or 3.6` (3.6%) and `inss_employer_rate or 5.4` (5.4%). `setup.py:3844–3845` confirms 3.6%/5.4%. The docstring is incorrect on both values.
-
-2. **Contributions are uncapped despite docstring claim** (`calculators/mali.py:58–60`): The docstring states "Capped at XOF 8x minimum wage" but `_get_contribution_base()` returns `gross` unconditionally without any ceiling. There is no `inss_ceiling` field in Mali Payroll Settings.
-
-3. **`pit_threshold` field label is misleading** (`mali_payroll_settings.json:88`): The label reads "PIT Tax-Free Threshold (XOF Annual)" but the value (175,000) and the calculator code are monthly. The setup.py description says "INSS and AMO ceilings = 8x this value" referring to `minimum_wage`, not `pit_threshold`.
-
-4. **DocType JSON defaults differ from setup.py**:
-   - `inss_employer_rate`: JSON default 8.4%; setup sets 5.4%.
-   - `amo_employee_rate`: JSON default 3%; setup sets 2%.
-   - `amo_employer_rate`: JSON default 4%; setup sets 3.5%.
-   - `pit_threshold`: JSON default 650,000 (matches docstring annual claim); setup sets 175,000 (monthly).
-
-5. **INSS employer `_compute_inss_employer` docstring** (`mali.py:69`): Function docstring says "8.4% of capped base" but the default rate is 5.4% and the base is uncapped.
 
 ## Related pages
 

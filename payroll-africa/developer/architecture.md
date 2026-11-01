@@ -39,8 +39,9 @@ calculators/base.py
 
 boot.py
   COUNTRY_FIELD_MAP   country → settings fieldname
+  COUNTRY_SUFFIX_MAP  country → ISO-3166-1-alpha-2 suffix (injected into boot payload)
   get_enabled_countries()
-  extend_bootinfo()
+  extend_bootinfo()   injects payroll_africa_enabled_countries + payroll_africa_country_suffix_map
 ```
 
 ## Sequence diagram: Salary Slip save
@@ -59,8 +60,7 @@ sequenceDiagram
 
     UI->>SS: doc.save() / doc.submit()
     SS->>HRMS: super().calculate_net_pay()
-    Note over HRMS: HRMS computes earnings,<br/>runs Income Tax Slab for PAYE
-    HRMS->>SS: apply_regional_deductions(self)
+    Note over HRMS: HRMS computes earnings and runs the Income Tax Slab for PAYE<br/>(for countries whose calculator delegates PAYE to HRMS)
     SS->>Hook: get_employee_country(employee, company, salary_structure, start_date)
     Hook->>Utils: get_effective_ssa_values(employee, company, structure, start_date, ["payroll_country"])
     Utils->>DB: SELECT from Salary Structure Assignment WHERE from_date <= start_date

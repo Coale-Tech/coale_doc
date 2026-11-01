@@ -9,8 +9,6 @@ The **Guinea-Bissau INSS Remittance** report lists submitted salary slips showin
 
 Registered under the **Payroll Africa** module at `payroll_africa/payroll_africa/payroll_africa/report/guinea_bissau_inss_remittance/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** No JavaScript filter file is defined. The report runs across all companies and dates unless filters are supplied programmatically.
-
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |

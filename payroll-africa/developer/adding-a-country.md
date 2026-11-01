@@ -94,17 +94,23 @@ VALID_SUFFIXES = {
 
 ---
 
-## Step 5: Add the enable flag
+## Step 5: Add the enable flag and suffix
 
-In `boot.py`, add to `COUNTRY_FIELD_MAP`:
+In `boot.py`, add entries to both maps:
 
 ```python
 COUNTRY_FIELD_MAP = {
     # ... existing ...
     "Fictional Land": "enable_fictional_land",
 }
+
+COUNTRY_SUFFIX_MAP = {
+    # ... existing ...
+    "Fictional Land": "FL",   # ISO-3166-1-alpha-2 code
+}
 ```
 
+`COUNTRY_SUFFIX_MAP` is injected into the Desk boot payload so the Salary Structure form can filter salary components for disabled countries.
 ---
 
 ## Step 6: Add the enable checkbox to Payroll Africa Settings
@@ -161,6 +167,12 @@ def _create_fictional_land_salary_components():
 ```
 
 Add `setup_fictional_land` to the list in `_run_setup()`.
+
+Also register the new artifacts for removal on uninstall. In `setup.py`:
+
+- Add `"Fictional Land Payroll Template"` to `_remove_salary_structures()` if you created a template.
+- Add any new salary components (e.g. `"SC Employee FL"`, `"SC Employer FL"`) to `_PAYROLL_AFRICA_SALARY_COMPONENTS`.
+- Add any new Income Tax Slab names to `_remove_income_tax_slabs()`.
 
 ---
 

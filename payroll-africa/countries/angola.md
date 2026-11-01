@@ -15,8 +15,8 @@ Navigate to **Angola Payroll Settings** (`/app/angola-payroll-settings`).
 |---|---|---|---|
 | **Effective From** | `effective_from` | Date | Rate-set effective date. Default `2025-01-01`. |
 | **Enabled** | `enabled` | Check | Present on the form; has no effect in the current codebase. The active switch is **Payroll Africa Settings → Enable Angola**. |
-| **INSS Employee Rate** | `inss_employee_rate` | Percent | INSS employee contribution (% of gross). **Current DB value: 3 %.** |
-| **INSS Employer Rate** | `inss_employer_rate` | Percent | INSS employer contribution (% of gross). **Current DB value: 8 %.** See Known Issues. |
+| **INSS Employee Rate** | `inss_employee_rate` | Percent | INSS employee contribution (% of gross). Default **3 %**. |
+| **INSS Employer Rate** | `inss_employer_rate` | Percent | INSS employer contribution (% of gross). Default **15 %** (Presidential Decree 48/24). |
 | **PAYE Bands** | `paye_bands` | Table → Angola PAYE Band | Reference monthly IRT bands. Loaded into the **Angola PAYE 2025** Income Tax Slab. |
 
 **Permissions:** System Manager — full. HR Manager — read and write.
@@ -57,13 +57,13 @@ The bands in the settings and slab represent monthly gross income thresholds:
 
 ## Example Calculations
 
-Verified via `payroll_africa.api.calculate_deductions("Angola", gross, basic)` against live settings (INSS employee 3 %, employer 8 %).
+Verified via `payroll_africa.api.calculate_deductions("Angola", gross, basic)` against live settings (INSS employee 3 %, employer 15 %).
 
-| Gross (AOA/month) | INSS Employee (3 %) | INSS Employer (8 %) |
+| Gross (AOA/month) | INSS Employee (3 %) | INSS Employer (15 %) |
 |---|---|---|
-| 80,000 | 2,400.00 | 6,400.00 |
-| 200,000 | 6,000.00 | 16,000.00 |
-| 800,000 | 24,000.00 | 64,000.00 |
+| 80,000 | 2,400.00 | 12,000.00 |
+| 200,000 | 6,000.00 | 30,000.00 |
+| 800,000 | 24,000.00 | 120,000.00 |
 
 *IRT is computed by HRMS separately and does not appear in `calculate_deductions` output.*
 
@@ -84,6 +84,3 @@ Verified via `payroll_africa.api.calculate_deductions("Angola", gross, basic)` a
 - [INSS Angola Remittance](../reports/inss-angola-remittance.md)
 - [AGT IRT Return](../reports/agt-irt-return.md)
 
-## Known Issues
-
-**INSS employer rate mismatch:** The DocType JSON default for `inss_employer_rate` is **8 %**, which is what the DB currently holds. `setup_angola()` (`setup.py` line ≈ 1653) attempts to set the employer rate to 15 % (the statutory rate per Decree 38/08), but the setup guard `if doc.paye_bands: return` fires because Angola's PAYE bands were already present from a prior initialisation, so the update is never applied. The effective employer rate in this installation is therefore **8 %** instead of the statutory 15 %. To correct, open **Angola Payroll Settings**, set **INSS Employer Rate** to **15**, and save.

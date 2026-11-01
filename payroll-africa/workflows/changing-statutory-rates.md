@@ -30,20 +30,18 @@ The sample site currently holds these NSSF values (labels as shown in the **NSSF
 | Label | Fieldname | Site value | Used by the calculator as |
 |-------|-----------|------------|---------------------------|
 | Tier I Rate | `nssf_tier1_rate` | 6% | Tier I rate |
-| Tier I Cap | `nssf_tier1_cap` | 1,080 | Maximum Tier I contribution |
-| Lower Earnings Limit | `nssf_tier1_upper_limit` | 18,000 | Tier I ceiling (Tier I = rate × min(gross, LEL)) |
+| Tier I Cap | `nssf_tier1_cap` | 540 | Maximum Tier I contribution (KES) |
+| Lower Earnings Limit | `nssf_tier1_upper_limit` | 9,000 | Tier I ceiling (Tier I = rate × min(gross, LEL)) |
 | Tier II Rate | `nssf_tier2_rate` | 6% | Tier II rate (applied to gross above the LEL) |
-| Upper Earnings Limit | `nssf_tier2_cap` | 1,080 | **Maximum Tier II contribution**, not an earnings limit |
+| Upper Earnings Limit | `nssf_tier2_cap` | 5,940 | **Maximum Tier II contribution**, not an earnings limit |
 
 > **Warning:** the field labelled **Upper Earnings Limit** (`nssf_tier2_cap`) is used by `calculators/kenya.py` (`_compute_nssf`) as the maximum Tier II *contribution*. Enter a contribution amount (for example 5,940), not the earnings limit (108,000), or NSSF will be overstated.
 
-To move to the rates that `setup.py` ships as defaults (NSSF Year 4, effective February 2026):
+To confirm or update these values:
 
 1. Open **Kenya Payroll Settings** (`/desk/kenya-payroll-settings`).
-2. Set **Effective From** to the date the new rates take effect (e.g. `2026-02-01`). This is a record only.
-3. Set **Lower Earnings Limit** to `9000` and **Tier I Cap** to `540` (6% × 9,000).
-4. Set **Upper Earnings Limit** to `5940` (the Tier II cap: 6% × (108,000 − 9,000)).
-5. Click **Save**.
+2. Verify **Tier I Cap** = 540, **Lower Earnings Limit** = 9,000, **Upper Earnings Limit** = 5,940.
+3. To change, edit the field values and click **Save**.
 
 The next Salary Slip saved for a Kenya employee will use the new caps. Draft slips already generated (before the change) retain the old amounts until you recalculate them — see [Recalculating Draft Salary Slips](recalculating-salary-slips.md).
 
@@ -54,21 +52,21 @@ The next Salary Slip saved for a Kenya employee will use the new caps. Draft sli
 3. Edit the rate and from/to amounts on the relevant row. Add or remove rows as needed.
 4. Save.
 
-Whether a country's calculator reads this table or income tax comes from an HRMS Income Tax Slab differs per country; see the country's page under [Countries](../countries/README.md). For Kenya, the **PAYE Bands** table and **Monthly Personal Relief** in Kenya Payroll Settings are not used for slips: PAYE comes from the Income Tax Slab.
+Whether a country's calculator reads the bands table or income tax comes from an HRMS Income Tax Slab differs per country; see the country's page under [Countries](../countries/README.md). For Kenya, the **PAYE Bands** table and **Monthly Personal Relief** in Kenya Payroll Settings **are** read by the Kenya calculator to compute PAYE — they are not merely informational.
 
-## Updating an Income Tax Slab (Kenya PAYE)
+## Updating Kenya PAYE bands
 
-Kenya PAYE is computed by HRMS from the **Income Tax Slab** linked on the employee's Salary Structure Assignment (`Kenya PAYE 2025`), not by the calculator. If PAYE bands change:
+Kenya PAYE is computed by the **Kenya calculator** using the `paye_bands` child table in **Kenya Payroll Settings**, not by an HRMS Income Tax Slab. If KRA publishes new bands:
 
-1. Open **Income Tax Slab → Kenya PAYE 2025** (cancel and amend it if it is submitted, or create a new slab).
-2. Update the **Taxable Salary Slabs** table (from/to amounts, percent).
-3. Save (and submit) the slab, then point the Salary Structure Assignments at it.
+1. Open **Kenya Payroll Settings** (`/desk/kenya-payroll-settings`).
+2. Scroll to the **PAYE Bands** section.
+3. Edit or replace rows (From Amount, To Amount, Rate).
+4. Update **Monthly Personal Relief** if the reliefs also change.
+5. Click **Save**.
 
-> **Warning:** HRMS treats Income Tax Slab amounts as **annual** taxable income; it annualises the slip, applies the slab, then divides by the number of periods. The shipped `Kenya PAYE 2025` slab holds the monthly bands (24,000 / 32,333 / 500,000 / 800,000), so PAYE comes out too high. On the sample slip (taxable 141,465 a month) HRMS charges 46,369.70; monthly KRA bands less the 2,400 personal relief give 34,822.85. Enter the bands as annual amounts (monthly × 12) instead, as the app already does for Zambia in `patches/fix_zambia_paye_annual_slab.py`.
+The next Salary Slip saved for a Kenya employee will use the new bands. Draft slips already generated retain the old amounts until you recalculate them — see [Recalculating Draft Salary Slips](recalculating-salary-slips.md).
 
-> **Warning:** The "Personal Relief" row in **Other Taxes and Charges** has no effect. `setup.py` writes it as `percent = 0` with a `flat_amount` of −2,400, but HRMS v16's Income Tax Slab Other Charges has no `flat_amount` field (only description, percent, min and max taxable income), so the relief is dropped.
-
-> **Unverified:** a supported way to apply Kenya's monthly personal relief through the HRMS Income Tax Slab; none was tested on the sandbox.
+For countries that DO delegate income tax to an HRMS Income Tax Slab (Zambia, Malawi, Tanzania, Rwanda, Burundi, Nigeria, Mozambique, Angola), update the slab: cancel-and-amend the existing slab or create a new one, update the **Taxable Salary Slabs** table, submit it, and update the **Income Tax Slab** field on each affected Salary Structure Assignment. Remember that HRMS treats slab amounts as **annual** taxable income (it annualises the slip, applies the slab, then divides by the number of periods), so enter annual band boundaries.
 
 HRMS uses the slab linked on the Salary Structure Assignment, not the newest slab. If you create a new slab for the new year, update the **Income Tax Slab** field on each affected Salary Structure Assignment.
 

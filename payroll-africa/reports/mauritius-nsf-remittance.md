@@ -9,8 +9,6 @@ The **Mauritius NSF Remittance** report lists employee and employer National Sav
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/mauritius_nsf_remittance/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** No JavaScript filter file is defined.
-
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |

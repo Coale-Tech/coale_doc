@@ -14,7 +14,7 @@ The **Tunisia IRPP Remittance** report shows each employee's professional deduct
 
 | Filter | Type | Required | Description |
 |---|---|---|---|
-| **Company** | Link → Company | ✓ | Tunisia company only. |
+| **Company** | Link → Company | ✓ | Tunisia company only (`get_query` restricts to `country = "Tunisia"`). The report auto-selects the first Tunisia company on load. |
 | **From Date** | Date | ✓ | Start of pay period. |
 | **To Date** | Date | ✓ | End of pay period. |
 
@@ -53,7 +53,7 @@ The report computes the professional deduction display column directly (for the 
 
 ![Tunisia IRPP Remittance showing five employees with zero IRPP — no Tunisia company is configured on this site](../images/tunisia-irpp-remittance-01-report.png)
 
-The report is shown running for a different company; IRPP is zero because no Tunisia salary structures have been run on this site. When a Tunisia company is configured and payroll is run, the Professional Deduction and IRPP columns will populate.
+The company filter is restricted to Tunisia companies (`get_query: { country: "Tunisia" }`). No Tunisia company is configured on this sandbox site, so the report returns "Nothing to show". When a Tunisia company is added and payroll is run, the relevant components will populate.
 
 
 ## Export and scheduling

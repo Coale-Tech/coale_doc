@@ -34,11 +34,11 @@ print(result)  # {"newly_enabled": <n>}
 
 2. Open any **Employee** record. You should see a **Payroll Country** field in the **Company Details** section (inserted after the `company` field). Its value should match the employee's company country or the intended override country. See [Country Resolution](country-resolution.md).
 
-3. Open the **Salary Structure** list (`/desk/salary-structure`). You should see draft `<Country> Payroll Template` structures (44 on the sample site, e.g. `Kenya Payroll Template`, `Zambia Payroll Template`), created by the install/migrate setup.
+3. Open the **Salary Structure** list (`/desk/salary-structure`). You should see draft `<Country> Payroll Template` structures (45 on the sample site, e.g. `Kenya Payroll Template`, `Zambia Payroll Template`), created by the install/migrate setup.
 
-4. Open the **Income Tax Slab** list (`/desk/income-tax-slab`). Slabs such as `Kenya PAYE 2025`, `Uganda PAYE 2025` and `Zambia PAYE 2025` should be present (44 on the sample site). See [Salary Components and Structures](../reference/salary-components-and-structures.md#income-tax-slabs).
+4. Open the **Income Tax Slab** list (`/desk/income-tax-slab`). Slabs such as `Uganda PAYE 2025` and `Zambia PAYE 2025` should be present (45 on the sample site). See [Salary Components and Structures](../reference/salary-components-and-structures.md#income-tax-slabs).
 
-5. Create a **test Salary Slip** in draft mode for a Kenya employee. Go to the **Earnings & Deductions** tab. Deduction rows for `NSSF Employee`, `SHIF`, and `Housing Levy` should be auto-populated; `NSSF Employer`, `Employer Housing Levy`, and `NITA` should appear as statistical rows (they do not reduce net pay). A `PAYE` row should be computed by the Income Tax Slab.
+5. Create a **test Salary Slip** in draft mode for a Kenya employee. Go to the **Earnings & Deductions** tab. Deduction rows for `NSSF Employee`, `SHIF`, `Housing Levy`, and `PAYE` should be auto-populated by the Kenya calculator; `NSSF Employer`, `Employer Housing Levy`, and `NITA` should appear as statistical rows (they do not reduce net pay).
 
 ## Enabling additional countries
 
@@ -53,7 +53,9 @@ The change takes effect immediately for new Salary Slips. The workspace sidebar 
 
 ## Disabling a country
 
-Untick its checkbox in **Payroll Africa Settings** and save. The engine will silently skip employees in that country on future slip saves. Existing submitted slips are not affected. The country's salary components are hidden from the Salary Structure component dropdowns.
+Untick its checkbox in **Payroll Africa Settings** and save. The engine skips employees in that country on future slip saves — no deduction rows are computed and no error is raised. Existing submitted slips are not affected. The country's salary components are hidden from the Salary Structure component dropdowns.
+
+> **Error on calculator failure:** if the country remains enabled but the calculator crashes (e.g. after a corrupted settings record), the engine logs the traceback to **Error Log** (title `Payroll Africa: calculator failed for <country>`) and raises a `frappe.ValidationError` — the slip save fails visibly rather than silently producing a slip with no deductions.
 
 ## Country settings default rates
 
@@ -66,8 +68,10 @@ Each country's Settings DocType is pre-populated with statutory rates at install
 | SHIF Rate | 2.75% (minimum KES 300) |
 | AHL Employee Rate | 1.5% |
 | AHL Employer Rate | 1.5% |
-| NSSF Tier I Rate | 6%, cap KES 1,080 (LEL KES 18,000) |
-| NSSF Tier II Rate | 6%, cap KES 1,080 |
+| NSSF Tier I Rate | 6%, cap KES 540 (Tier I ceiling KES 9,000) |
+| NSSF Tier II Rate | 6%, cap KES 5,940 |
 | NITA | KES 50 flat |
+
+Each country Settings DocType also has an **Enabled (informational)** checkbox (field `enabled`). This checkbox is **not** read by the engine; it is a human-readable indicator only. The actual runtime gate is the country's `enable_<country>` checkbox in **Payroll Africa Settings**.
 
 Rates are updated in each country's Settings DocType when statutory changes are gazetted. See [Changing Statutory Rates](../workflows/changing-statutory-rates.md).

@@ -88,7 +88,7 @@ Source: `payroll_africa/payroll_africa/doctype/payroll_africa_settings/payroll_a
 
 The labels above are the ones in `payroll_africa_settings.json`. Desk translates some of them on screen: on the sandbox the form shows **Côte d'Ivoire** for `enable_ivory_coast` and **Congo - Brazzaville** for `enable_congo`.
 
-> **Note:** Each country Settings DocType also has its own **Enabled** checkbox. No code reads it; the engine only checks **Enable Payroll Africa** and the country's `enable_<country>` checkbox on this page (`engine/salary_slip.py:42-57`).
+> **Note:** Each country Settings DocType also has an **Enabled (informational)** checkbox (relabelled in v0.0.4). No code reads it; the engine checks only the global **Enable Payroll Africa** toggle and the country's `enable_<country>` checkbox on this page. The per-country checkbox is a human-readable indicator, not a runtime gate.
 
 ## Permissions
 

@@ -30,21 +30,26 @@ The **SHIF Remittance** report lists each Kenya employee's Social Health Insuran
 
 A totals row is appended.
 
-## How numbers are calculated
+SHIF replaced the previous NHIF in October 2023. The Kenya calculator computes SHIF as a percentage
+of gross pay from **Kenya Payroll Settings** (`shif_rate`, default 2.75 %). SHIF is also one of
+the allowable deductions reducing taxable income for Kenya PAYE.
 
-SHIF replaced the previous NHIF in October 2023. The Kenya calculator computes SHIF as a percentage of gross pay from **Kenya Payroll Settings** (`shif_rate`). SHIF is also one of the allowable deductions reducing taxable income for Kenya PAYE.
-
-> **Known bug — `Unknown column 'e.national_id'`:** The report SQL joins `tabEmployee` on `e.national_id`. This column **does not exist** in the Employee DocType on this installation — the custom field was never migrated. Running the report raises `pymysql.err.OperationalError: (1054, "Unknown column 'e.national_id' in 'field list'")`. To fix this, add the `national_id` (Data) custom field on the Employee DocType via **Customize Form → Employee**, or run the app's `setup_kenya()` migration.
+The **National ID** column reads `e.national_id` from the Employee record via SQL JOIN. This custom
+field is installed by the app during `after_install` / `after_migrate` (see
+[Salary Slip Custom Fields](../reference/salary-slip-custom-fields.md)). Populate the field on
+each Employee record to see values in the report.
 
 ## Screenshot
 
-![SHIF Remittance showing SQL error for missing e.national_id column](../images/shif-remittance-01-report.png)
+![SHIF Remittance showing five Kenya employees with gross pay and SHIF contributions](../images/shif-remittance-01-report.png)
 
-Running the report with a Kenya company triggers the `(1054, "Unknown column 'e.national_id' in 'SELECT'")` error. The report cannot produce data until the `national_id` custom field is added to the Employee DocType.
+The report runs against a Kenya company for February 2026. Five employees are listed. The
+**National ID** column is blank in the sandbox (field exists but is unpopulated). SHIF is 2.75 % of
+gross pay: for example, a gross of Sh 150,000 produces a SHIF contribution of Sh 4,125.
 
 ## Export and scheduling
 
-Use **Actions → Export** to download to Excel or CSV once the bug above is resolved.
+Use **Actions → Export** to download to Excel or CSV.
 
 ## Permissions
 
@@ -58,3 +63,4 @@ Use **Actions → Export** to download to Excel or CSV once the bug above is res
 - [Kenya](../countries/kenya.md) — SHIF rates, NSSF tiers
 - [NSSF Remittance](nssf-remittance.md) — pension schedule
 - [P10 Monthly Tax Return](p10-monthly-tax-return.md) — PAYE return
+- [Salary Slip Custom Fields](../reference/salary-slip-custom-fields.md) — Kenya Employee fields

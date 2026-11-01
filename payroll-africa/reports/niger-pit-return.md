@@ -44,10 +44,11 @@ The Niger calculator deducts CNSS pension (5.25 %) and AMO health (2.5 %) from g
 > **Unverified:** No salary slips for a Niger company exist on the sandbox site; values are derived from calculator source only.
 
 ## Screenshot
+![Niger PIT Return — the report runs with no data because no Niger company is configured on this site](../images/niger-pit-return-01-report.png)
 
-![Niger PIT Return showing employees from multiple countries — PIT and CNSS Employee are zero because no Niger salary structures are configured on this site](../images/niger-pit-return-01-report.png)
-
-No Niger company is configured on this site. The report ran across all companies (no JS filter restriction); 20 rows appear because each employee is listed twice (one row per deduction entry). PIT and CNSS Pension Employee are zero for all rows. Configure a Niger company and assign the Niger salary structure to see populated values.
+The company filter is restricted to Niger companies (`get_query: { country: "Niger" }`). No Niger
+company is configured on this sandbox site, so the report returns "Nothing to show". When a Niger
+company is added and payroll is run, PIT and CNSS deductions will appear per employee.
 
 
 ## Export and scheduling

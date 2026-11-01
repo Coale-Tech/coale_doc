@@ -47,7 +47,7 @@ This creates the tile visible at `/desk#apps`. It uses a different (line-art) ic
 
 ## Workspace Sidebar
 
-The workspace sidebar JSON is defined in `payroll_africa/payroll_africa/sidebar/payroll_africa/payroll_africa.json`. This is the full Frappe Workspace Sidebar document that Frappe imports on migrate.
+The workspace sidebar JSON is defined in `payroll_africa/workspace_sidebar/payroll_africa.json` (app-level — Frappe imports this on `bench migrate`). This is the full Frappe Workspace Sidebar document.
 
 > **Note:** On some sites the workspace sidebar may be missing if a `bench migrate` removed it as an orphan. Navigate by URL (`/desk/<doctype-slug>`, `/desk/query-report/<Report Name>`) when the sidebar is absent.
 
@@ -71,9 +71,10 @@ app_include_js = [
     "/assets/payroll_africa/js/payroll_africa_sidebar.js",
 ]
 ```
-
 These are loaded globally on every Desk page load. Rebuild after source changes:
 
 ```bash
 bench build --app payroll_africa
 ```
+
+`payroll_africa_salary_structure.js` filters the Salary Component link fields in the Salary Structure form. It reads the country-to-suffix mapping from `frappe.boot.payroll_africa_country_suffix_map` (injected by `extend_bootinfo` in `boot.py`), which covers all 54 supported countries. Salary components whose names end with a disabled country's ISO code (e.g. `" UG"` for Uganda) are excluded from the autocomplete dropdown.

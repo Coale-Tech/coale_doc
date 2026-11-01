@@ -26,12 +26,12 @@ NSIF Employee has **Exempted From Income Tax** ticked, and the calculator subtra
 | Field label | Fieldname | Type | JSON default | Live value | Used by calculator? |
 |---|---|---|---|---|---|
 | Effective From | `effective_from` | Date | 2025-01-01 | 2025-01-01 | No |
-| Enabled | `enabled` | Check | 1 | 1 | **No**: no code reads it. The switch is the **Sudan** check (`enable_sudan`) in Payroll Africa Settings |
-| NSIF Employee Rate | `nsif_employee_rate` | Percent | 8 | 8 | Yes (0 or empty → 8) |
-| NSIF Employer Rate | `nsif_employer_rate` | Percent | 17 | 17 | Yes (0 or empty → 17) |
-| NSIF Ceiling (SDG) | `nsif_ceiling` | Currency | 100000 | 100,000 | Yes (0 or empty → 100,000) |
-| Tax-Free Threshold (SDG) | `tax_free_threshold` | Currency | 0 | 0 | **No**: 120,000 a year is hardcoded |
-| Sudan Tax Bands | `pit_bands` | Table (Sudan PIT Band) | none | 4 rows (below) | **No**: brackets are hardcoded |
+| Enabled (informational) | `enabled` | Check | 1 | 1 | **No**: no code reads it. The switch is the **Sudan** check (`enable_sudan`) in Payroll Africa Settings |
+| NSIF Employee Rate | `nsif_employee_rate` | Percent | 8 | 8 | Yes. 0 is valid (no employee NSIF). Defaults to 8 when absent. |
+| NSIF Employer Rate | `nsif_employer_rate` | Percent | 17 | 17 | Yes. 0 is valid. Defaults to 17 when absent. |
+| NSIF Ceiling (SDG) | `nsif_ceiling` | Currency | 100,000 | 100,000 | Yes. 0 means uncapped. Defaults to 100,000 when absent. |
+| Tax-Free Threshold (SDG) | `tax_free_threshold` | Currency | 0 | 0 | Yes (fallback path only). JSON default is 0; see edge cases. Ignored when `pit_bands` is populated. |
+| Sudan Tax Bands | `pit_bands` | Table (Sudan PIT Band) | none | 4 rows (below) | **Yes when populated** (annual SDG). Empty → hardcoded fallback. |
 
 **PIT Bands child table (annual SDG amounts — divided by 12 for monthly PIT):**
 
@@ -46,11 +46,12 @@ NSIF Employee has **Exempted From Income Tax** ticked, and the calculator subtra
 
 `SudanCalculator.compute()` (`sudan.py:13-29`) and `_compute_pit()` (`sudan.py:31-41`):
 
-1. NSIF base = min(gross, `nsif_ceiling`). NSIF Employee = base × `nsif_employee_rate`; NSIF Employer = base × `nsif_employer_rate`.
+1. NSIF base = min(gross, `nsif_ceiling`) when ceiling > 0, else gross. NSIF Employee = base × `nsif_employee_rate`; NSIF Employer = base × `nsif_employer_rate`.
 2. Monthly taxable = max(gross − NSIF Employee, 0). Annual = monthly × 12.
-3. If annual ≤ 120,000, PIT = 0. Otherwise apply the hardcoded brackets 120,000–360,000 @ 10%, 360,000–720,000 @ 15%, above 720,000 @ 20%, then divide by 12.
+3. **If `pit_bands` is populated**: for each row (annual SDG), stop when annual < From Amount. `floor = max(From Amount − 1, 0)`; top = To Amount or annual when 0. `tax += (min(annual, top) − floor) × Rate`. PIT = tax ÷ 12.
+4. **If `pit_bands` is empty (fallback)**: if annual ≤ `tax_free_threshold` (JSON default 0; effective floor is 120,000 because the first bracket starts there), PIT = 0. Apply brackets: 120,000–360,000 @ 10%; 360,000–720,000 @ 15%; 720,000+ @ 20%. PIT = annual tax ÷ 12.
 
-**PIT** has **Variable Based On Taxable Salary** ticked. When the calculator's PIT is > 0 it overwrites the HRMS value (`engine/salary_slip.py:94-99`). When it is 0, the HRMS value from the slab "Sudan PIT 2025" stays. That slab uses the same annual bands, so it should also be 0.
+**PIT** has **Variable Based On Taxable Salary** ticked. When the calculator's PIT is > 0 it overwrites the HRMS value (`engine/salary_slip.py:94-99`). When it is 0, the HRMS value from the slab "Sudan PIT 2025" stays.
 
 > **Unverified:** no Sudan slips exist, so the slip-level behaviour was not observed.
 
@@ -87,21 +88,20 @@ Gross 100,000, step by step: (360,000 − 120,000) × 10% = 24,000; (720,000 −
 
 ## Edge cases and known limitations
 
-### Tax bands and threshold on the form do nothing
+### pit_bands table now affects PIT
 
-- **Where:** `sudan.py:31-41`.
-- **Expected:** editing **Sudan Tax Bands** or **Tax-Free Threshold** changes PIT.
-- **Actual:** the brackets and the 120,000 threshold are hardcoded at lines 36-37, so the edits change nothing. The settings controller also does not sync the table to the slab "Sudan PIT 2025"; edit the slab separately if you change the bands.
+- **Where:** `sudan.py:44-67`.
+- **Detail:** when **Sudan Tax Bands** is populated (it is on this site — 4 rows from `setup_sudan()`), the calculator uses those rows with `floor = max(From Amount − 1, 0)`. The hardcoded fallback only applies when the table is empty. Both paths give the same result for the bands the setup creates.
 
-### The ceiling cannot be switched off
+### NSIF rates and ceiling zero-value semantics
 
-- **Where:** `sudan.py:17`.
-- **Detail:** `nsif_ceiling or 100000` turns 0 into 100,000. The same ceiling caps both the employee and the employer base.
+- **Where:** `sudan.py:19-28`.
+- **Detail:** all three NSIF fields use `is not None`. Setting `nsif_ceiling` to 0 means uncapped. Setting a rate to 0 means no NSIF. Defaults (8% / 17% / 100,000) apply only when the field is absent from the settings object — not when it is zero.
 
-### Rate fields cannot be 0
+### tax_free_threshold JSON default is 0
 
-- **Where:** `sudan.py:20-21`.
-- **Detail:** a rate of 0 falls back to 8 / 17.
+- **Where:** `sudan_payroll_settings.json`.
+- **Detail:** the JSON default is 0. With threshold 0 the early-exit check passes all income to the bracket loop. However, the first bracket starts at 120,000, so income below 120,000/year still has zero tax. The effective tax-free amount (120,000/year) is a property of the bracket structure, not the threshold field.
 
 ### Not removed on uninstall
 

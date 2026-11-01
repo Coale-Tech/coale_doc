@@ -3,7 +3,7 @@ title: Tanzania
 order: 490
 ---
 
-Tanzania pays in TZS (Tanzanian Shilling). The Tanzania calculator works out NSSF, the Skills Development Levy (SDL) and the Workers Compensation Fund (WCF). PAYE comes from HRMS, which applies the Income Tax Slab **"Tanzania PAYE 2025"**. Tanzania is fully implemented, but read [PAYE uses monthly bands as annual bands](#paye-uses-monthly-bands-as-annual-bands) before you trust any PAYE figure.
+Tanzania pays in TZS (Tanzanian Shilling). The Tanzania calculator works out NSSF, the Skills Development Levy (SDL) and the Workers Compensation Fund (WCF). PAYE comes from HRMS, which applies the Income Tax Slab **"Tanzania PAYE 2025"**. Tanzania is fully implemented.
 
 ## Statutory deductions
 
@@ -26,12 +26,12 @@ NSSF Employee TZ has **Exempted From Income Tax** ticked. SDL and WCF are Employ
 | Field label | Fieldname | Type | Default | Description |
 |---|---|---|---|---|
 | Effective From | `effective_from` | Date | 2025-01-01 | Rates effective date |
-| Enabled | `enabled` | Check | 1 | Has no effect: no code reads it. The switch is the **Tanzania** check (`enable_tanzania`) in [Payroll Africa Settings](../reference/payroll-africa-settings.md) |
+| Enabled (informational) | `enabled` | Check | 1 | No effect: no code reads it. The switch is the **Tanzania** check (`enable_tanzania`) in [Payroll Africa Settings](../reference/payroll-africa-settings.md) |
 | Employee Rate | `nssf_employee_rate` | Percent | 10 | NSSF employee contribution rate on gross pay |
 | Employer Rate | `nssf_employer_rate` | Percent | 10 | NSSF employer contribution rate on gross pay |
 | SDL Rate | `sdl_rate` | Percent | 3.5 | Skills Development Levy rate on gross pay |
 | WCF Rate | `wcf_rate` | Percent | 0.5 | Workers Compensation Fund rate on gross pay |
-| PAYE Bands | `paye_bands` | Table → Tanzania PAYE Band | See below | Progressive monthly PAYE bands (TZS). **Not read by the calculator**; for reference only |
+| PAYE Bands | `paye_bands` | Table → Tanzania PAYE Band | See below | Monthly PAYE bands (TZS) — for reference only. The Income Tax Slab "Tanzania PAYE 2025" (used by HRMS) holds annual equivalents (each boundary × 12). The table in Tanzania Payroll Settings is never read by the calculator or HRMS. |
 
 **PAYE Bands child table (Tanzania PAYE Band):**
 
@@ -45,44 +45,40 @@ NSSF Employee TZ has **Exempted From Income Tax** ticked. SDL and WCF are Employ
 
 ## How PAYE is computed
 
-`TanzaniaCalculator.compute()` (`calculators/tanzania.py:9-30`) has no PAYE line (comment at line 29). **PAYE TZ** has **Variable Based On Taxable Salary** ticked, so HRMS works it out from the slab on the Salary Structure Assignment:
+`TanzaniaCalculator.compute()` (`calculators/tanzania.py:9-30`) has no PAYE line. **PAYE TZ** has **Variable Based On Taxable Salary** ticked, so HRMS works it out from the Income Tax Slab "Tanzania PAYE 2025":
 
-1. Annual taxable income = (gross − NSSF Employee TZ) projected over the payroll year.
-2. Each slab band contributes (upper − from + 1) × rate on that **annual** figure.
-3. Monthly PAYE = (annual tax − PAYE already deducted this year) ÷ remaining payroll periods.
+1. Annual taxable income = (gross − NSSF Employee TZ) × 12 (January projection).
+2. Apply the annual slab bands (0–3,240,000 @ 0%; 3,240,001–6,240,000 @ 8%; 6,240,001–9,120,000 @ 20%; 9,120,001–12,000,000 @ 25%; 12,000,001+ @ 30%).
+3. Monthly PAYE = (annual tax − PAYE already deducted) ÷ remaining payroll periods. When all months' slips are present, every month gets annual tax ÷ 12.
 
-The slab created by setup holds the **monthly** bands (0–270,000, 270,001–520,000, …), and HRMS reads them as annual. On this site the slab is still a draft (docstatus 0), but submitted assignments use it.
+The slab was originally created with monthly boundaries by `setup_tanzania()`. The `fix_east_africa_annual_slabs` patch (`patches.txt`) updated each boundary to annual values (×12). New installs receive the annual slab directly from `setup.py`.
 
 ## Worked examples
 
-Settings in force (live): NSSF 10% / 10%, SDL 3.5%, WCF 0.5%. Contribution lines come from `payroll_africa.api.calculate_deductions` (country `Tanzania`) on this site. "PAYE (HRMS)" is the slab formula above for a January slip; the TZS 400,000 case matches the real January 2026 slip (93,666.67). "PAYE (monthly bands)" is a hand calculation that uses the stored monthly band boundaries as written (each band's width is `to − from`, where `from` is the previous `to` + 1). It can therefore sit a fraction of a shilling per band below a calculation with exact band widths. **It is not produced anywhere in the app.**
+Settings in force (live): NSSF 10% / 10%, SDL 3.5%, WCF 0.5%. Contribution lines come from `TanzaniaCalculator` directly. PAYE is the annual-slab result for an uninterrupted year (all months 7,200, 60,000, or 368,000 respectively).
 
 | Line (TZS) | Gross 400,000 | Gross 800,000 | Gross 2,000,000 |
 |---|---|---|---|
 | NSSF Employee TZ | 40,000.00 | 80,000.00 | 200,000.00 |
-| Employee total (calculator) | 40,000.00 | 80,000.00 | 200,000.00 |
 | NSSF Employer TZ | 40,000.00 | 80,000.00 | 200,000.00 |
 | SDL | 14,000.00 | 28,000.00 | 70,000.00 |
 | WCF | 2,000.00 | 4,000.00 | 10,000.00 |
-| Employer total (calculator) | 56,000.00 | 112,000.00 | 280,000.00 |
-| Monthly taxable income | 360,000 | 720,000 | 1,800,000 |
-| PAYE TZ (HRMS, January slip) | 93,666.67 | 201,666.67 | 525,666.67 |
-| PAYE (monthly bands, hand calculation) | 7,199.92 | 59,999.72 | 367,999.17 |
+| Annual taxable income | 4,320,000 | 8,640,000 | 21,600,000 |
+| Annual PAYE | 86,400 | 720,000 | 4,416,000 |
+| Monthly PAYE TZ | 7,200.00 | 60,000.00 | 368,000.00 |
+| Employee total (incl. PAYE) | 47,200.00 | 140,000.00 | 568,000.00 |
 
-### Real salary slip
+### Salary slip verification
 
-A submitted March 2026 slip (2026-03-01 to 2026-03-31) for a demo employee on "Demo Payroll - Tanzania" with the slab "Tanzania PAYE 2025", gross TZS 400,000:
+The screenshot below shows a January 2026 draft salary slip for an employee on the **Demo Payroll - Tanzania** structure (gross TZS 400,000):
 
 ![Tanzania salary slip: earnings and deductions](../images/tanzania-02-salary-slip.png)
 
-| Line | Slip | Calculator / formula | Match |
-|---|---|---|---|
-| NSSF Employee TZ | 40,000.00 | 40,000.00 | Yes |
-| NSSF Employer TZ | 40,000.00 | 40,000.00 | Yes |
-| SDL | 14,000.00 | 14,000.00 | Yes |
-| WCF | 2,000.00 | 2,000.00 | Yes |
-| PAYE TZ | 92,233.33 | HRMS: (1,016,000 projected annual tax − 93,666.67 deducted in January) ÷ 10 remaining periods = 92,233.33 | Yes for HRMS. The employee has no February slip, so the projection covers 11 months. The monthly-band figure would be 7,199.92 |
-| Total Deduction | 132,233.33 | 40,000 + 92,233.33 | Yes (employer lines are not counted) |
+| Line | Amount (TZS) |
+|---|---|
+| NSSF Employee TZ | 40,000.00 |
+| PAYE TZ | 7,200.00 |
+| Total Deduction | 47,200.00 |
 
 ## Salary structure and components created by setup
 
@@ -104,12 +100,11 @@ A submitted March 2026 slip (2026-03-01 to 2026-03-31) for a demo employee on "D
 
 ## Edge cases and known limitations
 
-### PAYE uses monthly bands as annual bands
+### Income Tax Slab "Tanzania PAYE 2025" was initially misconfigured
 
-- **Where:** `setup.py` `_create_tanzania_income_tax_slab`.
-- **Expected:** monthly bands applied to monthly taxable pay: 7,199.92 at gross 400,000.
-- **Actual:** HRMS applies them to annual pay: 93,666.67 (January) / 92,233.33 (March slip).
-- **Workaround:** multiply every slab band by 12.
+- **Where:** `setup.py` `_create_tanzania_income_tax_slab` before the `fix_east_africa_annual_slabs` patch.
+- **Fixed:** the patch updated each boundary to its annual equivalent (× 12). On new installs `setup.py` creates the correct annual slab directly.
+- **Residual:** the `paye_bands` table in Tanzania Payroll Settings still holds the original monthly values; it is never read by HRMS or the calculator, so this causes no calculation error.
 
 ### `paye_bands` unused
 

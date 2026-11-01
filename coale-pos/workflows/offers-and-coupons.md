@@ -19,9 +19,9 @@ The price applied to each cart line goes through three independent layers, in th
 
 1. **ERPNext Pricing Rules** — applied automatically by `apply_pricing_rules_to_cart` in `pricing_rules.py`. Wraps `erpnext.accounts.doctype.pricing_rule.utils.get_pricing_rules`; the highest-priority rule for each item wins.
 2. **Coale POS Offers** — applied after Pricing Rules. The reward from an applicable Offer is an additional deduction on top of the already-ruled price. The two are additive (stacking is not capped in code).
-3. **Coupon Codes** — applied independently of both layers. The coupon's Pricing Rule discount is computed against the displayed (post-rules) rates and distributed proportionally across all lines.
+3. **Coupon Codes** — applied independently of both layers. The coupon's Pricing Rule discount is computed against the displayed (post-rules) rates and distributed proportionally across all lines. **Exception:** if the linked Pricing Rule is not coupon-code based (**Coupon Code Based** unticked, so it applies automatically), layer 1 has already priced it into the cart and the coupon adds no further discount (see below).
 
-> If a Pricing Rule, an Offer, and a Coupon are all active for the same line, all three discounts accumulate. There is no anti-stacking guard in the current code.
+> If a Pricing Rule, an Offer, and a Coupon are all active for the same line, all three discounts accumulate, except that a coupon never repeats a discount from a Pricing Rule that already applies automatically. There is no other anti-stacking guard in the current code.
 
 ## Part A: Using an offer at the counter
 
@@ -86,7 +86,7 @@ Coupons use ERPNext's Coupon Code DocType. Create one at **Home > Accounts > Pri
 
 ### 1. Create the Coupon Code (manager setup)
 
-A Coupon Code must be linked to a **Pricing Rule** with `selling = 1`. The Pricing Rule defines the discount type and value.
+A Coupon Code must be linked to a **Pricing Rule** with `selling = 1`. The Pricing Rule defines the discount type and value. Tick **Coupon Code Based** on that Pricing Rule so that it applies only when the coupon is entered. If it is left unticked, ERPNext applies the rule to every matching cart automatically and entering the coupon changes nothing (the POS returns `total_discount` 0 and the message "Coupon applied — discount is auto-applied via pricing rule"). Before this was fixed (Coale POS commit `24b06e0`), the discount was applied twice, once by the rule and again by the coupon, and the invoice total did not match the cart.
 
 Example sandbox coupon:
 
@@ -115,11 +115,11 @@ Click **Have a coupon code?** to reveal the text input. Type the code and click 
 2. Looks up the code in `tabCoupon Code` by `coupon_code` field.
 3. Checks `valid_from`, `valid_upto`, and `used >= maximum_use`.
 4. Reads the linked `Pricing Rule` to get `rate_or_discount`, `discount_percentage` / `discount_amount` / `rate`, and `min_qty` / `min_amt` / `max_qty` / `max_amt`.
-5. Returns a full validation object including `remaining_uses`.
+5. Returns a full validation object including `remaining_uses` and `coupon_code_based` (1 when the Pricing Rule applies only with a coupon, 0 when it auto-applies).
 
 If valid, `apply_coupon_to_cart` fires:
 
-1. Checks `can_apply_discount` POS Role Permission.
+1. Checks `can_apply_discount` POS Role Permission. If `coupon_code_based` is 0, it returns at once with `total_discount` 0 and the items unchanged, because the Pricing Rule is already applied in the cart.
 2. Computes `cart_total` and `cart_qty`; checks minimum quantity/amount thresholds from the Pricing Rule.
 3. Applies the discount per line:
    - **Discount Percentage**: `applied_rate = original_rate × (1 − discount/100)`.
@@ -133,7 +133,7 @@ If the invoice is cancelled, `unmark_coupon_used` (POS Manager only) reverses th
 
 ### 4. Worked example: DOCS-SAVE10
 
-Cart post-Pricing-Rule: Maize Flour KES 189.00 + Rice KES 234.00 + Sugar KES 171.00 = KES 594.00.
+Cart before the coupon: Maize Flour KES 189.00 + Rice KES 234.00 + Sugar KES 171.00 = KES 594.00.
 
 Coupon DOCS-SAVE10 applies a 10% Discount Percentage from Pricing Rule PRLE-0001.
 
@@ -144,6 +144,8 @@ Coupon DOCS-SAVE10 applies a 10% Discount Percentage from Pricing Rule PRLE-0001
 | Sugar 1kg | 171.00 | 17.10 | 153.90 |
 
 `total_discount` = 59.40. New subtotal = **KES 534.60**.
+
+> **Unverified:** These figures were captured before the double-discount fix. They hold only when the linked Pricing Rule has **Coupon Code Based** ticked and is not also applied automatically to the cart; the table has not been re-run since the fix. With an auto-applying rule such as the one that produced the cart prices above, the coupon now adds no discount.
 
 > **Note:** This discount is independent of the offer discount. If both DOCS-Weekend Grocery Deal (−KES 89.10) and DOCS-SAVE10 (−KES 59.40) are applied to the same KES 594.00 cart, the totals stack for a combined deduction of KES 148.50 — unless the POS profile or Role Permission prevents layering.
 

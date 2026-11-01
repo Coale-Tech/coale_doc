@@ -11,7 +11,7 @@ The country's registry key is the Frappe Country name **`Congo, The Democratic R
 
 | Component (as created) | Who pays | Basis | Rate / cap as coded | Settings field |
 |---|---|---|---|---|
-| PAYE CD | Employee | Annual taxable salary, computed by HRMS | Income Tax Slab **DRC PAYE 2025**: 3% / 15% / 30% / 40% | None. The calculator ignores `paye_bands`. |
+| PAYE CD | Employee | gross − INSS Pension Employee CD (monthly CDF) | `paye_bands` rows: 3%/15%/30%/40%; hardcoded fallback matches seeded bands | `paye_bands` |
 | INSS Pension Employee CD | Employee | Gross pay, no ceiling | `gross × inss_pension_employee_rate / 100` (live 5%) | `inss_pension_employee_rate` |
 | INSS Pension Employer CD | Employer | Gross pay, no ceiling | live 5% | `inss_pension_employer_rate` |
 | INSS Occupational Risks CD | Employer | Gross pay, no ceiling | live 1.5% | `inss_occupational_risks_rate` |
@@ -44,7 +44,7 @@ On this site the form's Currency fields show the site default currency symbol (`
 | **ONEM (Employment Office)** section | | | | | |
 | ONEM Rate | `onem_rate` | Percent | 0.2 | 0.2 | ONEM employment office employer contribution rate (% of gross) |
 | **PAYE/IPR** section | | | | | |
-| PAYE Bands | `paye_bands` | Table (DRC PAYE Band) | — | 4 rows | Progressive IPR/PAYE tax bands (monthly amounts in CDF) |
+| PAYE Bands | `paye_bands` | Table (DRC PAYE Band) | — | 4 rows | Read by `_compute_ipr` and applied to monthly taxable CDF. Editing this table changes PAYE on new slips. |
 
 **DRC PAYE Band** columns: **From Amount** (`from_amount`, Currency, required), **To Amount** (`to_amount`, Currency, required; 0 means no upper limit) and **Rate (%)** (`rate`, Percent, required).
 
@@ -57,76 +57,71 @@ Seeded rows (`setup.py:1296-1301`), identical to the live site:
 | 1,800,001 | 3,600,000 | 30 |
 | 3,600,001 | 0 (no limit) | 40 |
 
-No code reads `paye_bands`: `DRCCalculator` never touches it, and PAYE is computed from the Income Tax Slab. The table is for reference only, so changing it has no effect on slips.
-
 ## How income tax is computed
 
-The calculator returns only the six INSS/INPP/ONEM rows. Each is `gross × rate / 100` with no ceiling (`calculators/drc.py:14-35`). Line 37 states: "PAYE/IPR is NOT computed here - HRMS handles it via Income Tax Slab".
+The calculator computes all seven rows: six INSS/INPP/ONEM contributions and PAYE/IPR directly.
 
-PAYE therefore comes from HRMS:
+The six INSS/INPP/ONEM rows (lines 17-43 of `drc.py`) each equal `gross × rate / 100` with no ceiling.
 
-1. **PAYE CD** is a Deduction component with **Variable Based On Taxable Salary** set (`setup.py:1312-1322`). HRMS treats it as the slip's income-tax component.
-2. The employee's Salary Structure Assignment must name an Income Tax Slab. Setup creates **DRC PAYE 2025** (`setup.py:1385-1396`): currency CDF, effective from 2025-01-01, standard tax exemption 0, with the four bands shown below.
-3. **INSS Pension Employee CD** is flagged **Exempted from Income Tax** (`setup.py:1324-1333`), so HRMS deducts it from taxable earnings before applying the slab.
-4. HRMS annualises taxable earnings over the payroll period, applies the slab to the **annual** amount and spreads the tax over the remaining periods.
+PAYE/IPR is computed by `_compute_ipr` (lines 46-73):
 
-![Income Tax Slab DRC PAYE 2025 with four taxable salary slabs](../images/drc-03-income-tax-slab.png)
+1. **Taxable** = gross − INSS Pension Employee CD.
+2. The `paye_bands` table is read when it contains rows (live: four seeded rows). Bands are applied to the **monthly** taxable amount directly (not annualised):
 
-On this site the slab is still a **draft** (docstatus 0, "Submit this document to confirm"). It is nevertheless linked from the DRC Salary Structure Assignments, and the submitted March 2026 slips computed PAYE from it.
+   | From (CDF/month) | To | Rate |
+   |---|---|---|
+   | 0 | 162,000 | 3% |
+   | 162,001 | 1,800,000 | 15% |
+   | 1,800,001 | 3,600,000 | 30% |
+   | 3,600,001 | no limit | 40% |
 
-> **Unverified:** The PAYE Bands description says "monthly amounts in CDF", but HRMS applies Income Tax Slab bands to annual taxable income. The slab values (top band 40% above 3,600,001) therefore act as annual thresholds, and almost all income falls in the 40% band; see the example below. Confirm the intended DGI scale before going live.
+3. The hardcoded fallback uses the same four bands.
+
+**PAYE CD** (`setup.py:1346`) is a Deduction with `variable_based_on_taxable_salary = 0`. HRMS does **not** compute PAYE from the Income Tax Slab; the calculator amount is used directly. Setup still creates **DRC PAYE 2025** (`setup.py:1385-1396`) — a draft income-tax slab with the same four bands — but it has no effect on PAYE calculations from Phase-1 onwards.
 
 ## Worked examples
 
-### Calculator output (no PAYE)
+### Calculator API output
 
-These figures come from `payroll_africa.api.calculate_deductions` run on the site with **country** = `Congo, The Democratic Republic of the`. Live settings: employee 5%, employer 5%, occupational risks 1.5%, family benefits 6.5%, INPP 3%, ONEM 0.2%. The API does not include PAYE, so **Net** is gross minus INSS employee only.
+These figures come from `payroll_africa.api.calculate_deductions` with **country** = `Congo, The Democratic Republic of the`. Live settings: employee 5%, employer 5%, occupational risks 1.5%, family benefits 6.5%, INPP 3%, ONEM 0.2%. PAYE is computed from `paye_bands` (monthly CDF, taxable = gross − INSS Pension Employee CD).
 
-| Gross (CDF) | INSS Pension Employee CD | INSS Pension Employer CD | INSS Occupational Risks CD | INSS Family Benefits CD | INPP CD | ONEM CD | Employee total | Employer total | Net (before PAYE) | Cost to company |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 500,000 | 25,000 | 25,000 | 7,500 | 32,500 | 15,000 | 1,000 | 25,000 | 81,000 | 475,000 | 581,000 |
-| 800,000 | 40,000 | 40,000 | 12,000 | 52,000 | 24,000 | 1,600 | 40,000 | 129,600 | 760,000 | 929,600 |
-| 2,000,000 | 100,000 | 100,000 | 30,000 | 130,000 | 60,000 | 4,000 | 100,000 | 324,000 | 1,900,000 | 2,324,000 |
-| 5,000,000 | 250,000 | 250,000 | 75,000 | 325,000 | 150,000 | 10,000 | 250,000 | 810,000 | 4,750,000 | 5,810,000 |
+| Gross (CDF) | INSS Pension Employee | INSS Pension Employer | INSS Occ. Risks | INSS Family Benefits | INPP | ONEM | PAYE CD | Employee total | Net (after PAYE) |
+|---|---|---|---|---|---|---|---|---|---|
+| 500,000 | 25,000 | 25,000 | 7,500 | 32,500 | 15,000 | 1,000 | 51,809.85 | 76,809.85 | 423,190.15 |
+| 800,000 | 40,000 | 40,000 | 12,000 | 52,000 | 24,000 | 1,600 | 94,559.85 | 134,559.85 | 665,440.15 |
+| 2,000,000 | 100,000 | 100,000 | 30,000 | 130,000 | 60,000 | 4,000 | 280,559.55 | 380,559.55 | 1,619,440.45 |
+| 2,500,000 | 125,000 | 125,000 | 37,500 | 162,500 | 75,000 | 5,000 | 423,059.55 | 548,059.55 | 1,951,940.45 |
+| 5,000,000 | 250,000 | 250,000 | 75,000 | 325,000 | 150,000 | 10,000 | 1,250,559.15 | 1,500,559.15 | 3,499,440.85 |
+
+Worked PAYE at 800,000: taxable = 800,000 − 40,000 = 760,000. From `paye_bands`: 162,000 × 3% + (760,000 − 162,001) × 15% = 4,860 + 89,699.85 = **94,559.85**.
 
 ### Real salary slip (March 2026)
 
-Slip `Sal Slip/None/00045` for employee HR-EMP-00050 of the sample company for DR Congo. Details:
+Slip `Sal Slip/None/00045` for employee HR-EMP-00050 of the sample company for DR Congo. This slip was computed **before Phase-1** when PAYE CD had `variable_based_on_taxable_salary = 1` and HRMS used **DRC PAYE 2025** Income Tax Slab. Details:
 
 - **Period:** 2026-03-01 to 2026-03-31, CDF, submitted.
 - **Salary Structure:** `Demo Payroll - Congo, The Democratic Republic of the`.
-- **Salary Structure Assignment:** HR-SSA-26-03-00050, base 800,000, from 2026-01-01, Income Tax Slab **DRC PAYE 2025**.
-- **Country:** `payroll_country` is empty on the assignment, so the country was resolved from the Company (`engine/hooks.py`; see [Country resolution](../getting-started/country-resolution.md)).
+- **Base salary:** 800,000 CDF/month.
 
 ![Salary slip for DR Congo, Earnings and Deductions tab](../images/drc-02-salary-slip.png)
 
 | Row | Amount (CDF) | In totals |
 |---|---|---|
 | Basic Salary (earning) | 800,000 | Yes |
-| PAYE CD | 244,468 | Yes |
+| PAYE CD | 244,468 | Yes (HRMS slab, pre-Phase-1) |
 | INSS Pension Employee CD | 40,000 | Yes |
 | INSS Pension Employer CD | 40,000 | No (statistical) |
 | INSS Occupational Risks CD | 12,000 | No (statistical) |
 | INSS Family Benefits CD | 52,000 | No (statistical) |
 | INPP CD | 24,000 | No (statistical) |
 | ONEM CD | 1,600 | No (statistical) |
-| **Gross Pay** | **800,000** | |
 | **Total Deduction** | **284,468** | |
 | **Net Pay** | **515,532** | |
 
-The INSS, INPP and ONEM rows match the 800,000 line of the calculator table. The HRMS income-tax fields on the slip are:
-
-| Field | Value (CDF) |
-|---|---|
-| Annual taxable amount | 8,720,000 |
-| Total income tax (year) | 2,694,560.03 |
-| Current month income tax | 244,468.00 |
-| Income tax deducted till date | 494,348.00 |
-| Future income tax deductions | 2,200,212.03 |
-
-PAYE of 244,468 is about 30.6% of gross. If the same four bands were applied to the **monthly** taxable pay of 760,000, the result would be 162,000 × 3% + (760,000 − 162,001) × 15% ≈ 94,560 (hand calculation).
+The PAYE of 244,468 (30.6% of gross) was produced by HRMS applying the DRC PAYE 2025 slab to the annualised taxable income. New slips computed by the calculator give 94,559.85 at 800,000 gross (see API output above).
 
 > **Unverified:** The exact HRMS derivation of the 2,694,560.03 annual tax figure (projected earnings, prior-month tax and the slab's handling of the `x,xx1` band starts) was not reproduced.
+
 
 ## Salary structure and components created by setup
 
@@ -137,7 +132,7 @@ PAYE of 244,468 is about 30.6% of gross. If the same four bands were applied to 
 
 | Component | Abbr | Type | Flags |
 |---|---|---|---|
-| PAYE CD | PAYECD | Deduction | `variable_based_on_taxable_salary` 1 |
+| PAYE CD | PAYECD | Deduction | `variable_based_on_taxable_salary` 0 |
 | INSS Pension Employee CD | INSSeCD | Deduction | `exempted_from_income_tax` 1 |
 | INSS Pension Employer CD | INSSrCD | Employer Contribution | — |
 | INSS Occupational Risks CD | INSSORCD | Employer Contribution | — |
@@ -156,13 +151,10 @@ See [Salary components and structures](../reference/salary-components-and-struct
 
 ## Edge cases and known limitations
 
-1. **No defaults in the calculator.** Every rate is read as `flt(self.settings.<field>)` with no fallback (`calculators/drc.py:14-34`). If **DRC Payroll Settings** cannot be loaded, `get_calculator` passes an empty `frappe._dict` (`engine/registry.py:140-142`) and every DRC contribution is 0. Other countries' calculators fall back to hardcoded rates in that case.
-2. **No INSS ceiling.** All six contributions apply to the full gross, with no cap field.
-3. **`paye_bands` is unused** (see Settings). Edit the Income Tax Slab, not the settings table, to change PAYE.
-4. **Band period mismatch.** The settings say "monthly amounts in CDF", but the identical HRMS slab is applied annually (see the slip example). Expected: thresholds that match the period HRMS applies. Actual: monthly-looking thresholds applied to annual income.
-5. **ONEM seed mismatch.** `setup.py:1294` seeds 0.5% while the DocType default and this site use 0.2%. Because setup only seeds empty settings (`setup.py:1285`), existing sites never receive the 0.5% rate. Check the current rate and set it in the form.
-6. **Template structure on the wrong company.** `_create_salary_structure` uses the site default company (`setup.py:391`). Here **DRC Payroll Template** (CDF) belongs to the Kenya sample company. Expected: the DRC company. Actual: the default company. The live DRC employees use a separate demo structure instead.
-7. **Registry key.** Setting `payroll_country` to "Congo" selects the Brazzaville calculator, not DRC. Use `Congo, The Democratic Republic of the`.
+1. **No defaults in the calculator.** Every rate is read as `flt(self.settings.<field>)` with no fallback default (`calculators/drc.py:9`). If **DRC Payroll Settings** cannot be loaded, `get_calculator` passes an empty `frappe._dict` (`engine/registry.py:140-142`) and every DRC contribution is 0. Other countries' calculators fall back to hardcoded rates in that case.
+2. **No INSS ceiling.** All six contributions (INSS, INPP, ONEM) apply to the full gross, with no cap field.
+3. **Template structure on the wrong company.** `_create_salary_structure` uses the site default company (`setup.py:391`). Here **DRC Payroll Template** (CDF) belongs to the Kenya sample company. Expected: the DRC company. Actual: the default company. The live DRC employees use a separate demo structure instead.
+4. **Registry key.** Setting `payroll_country` to "Congo" selects the Brazzaville calculator, not DRC. Use `Congo, The Democratic Republic of the`.
 
 ## Related pages
 

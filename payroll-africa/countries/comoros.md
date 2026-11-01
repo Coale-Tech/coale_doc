@@ -21,11 +21,11 @@ Comoros uses the Comorian Franc (KMF). The calculator covers CNSS (Caisse Nation
 |---|---|---|---|---|
 | Effective From | `effective_from` | Date | 2025-01-01 | Rate-schedule effective date |
 | Enabled | `enabled` | Check | 1 | Whether Comoros deductions are active |
-| CNSS Employee Rate | `cnss_employee_rate` | Percent | 3 | Employee CNSS rate — **see edge case** |
-| CNSS Employer Rate | `cnss_employer_rate` | Percent | 9 | Employer CNSS rate — **see edge case** |
+| CNSS Employee Rate | `cnss_employee_rate` | Percent | 3.5 | Employee CNSS rate. **Unverified** — confirm against official CNSS Comoros. |
+| CNSS Employer Rate | `cnss_employer_rate` | Percent | 10.5 | Employer CNSS rate. **Unverified** — confirm against official CNSS Comoros. |
 | CNSS Ceiling (KMF) | `cnss_ceiling` | Currency | 0 | Static ceiling override (0 = use minimum-wage multiplier) |
 | Monthly Minimum Wage (KMF) | `minimum_wage` | Currency | 55,000 | Minimum wage used to compute the CNSS ceiling (8× minimum_wage) |
-| Tax-Free Threshold (KMF) | `pit_threshold` | Currency | 0 | Annual PIT-free threshold (stored; not used by calculator directly) |
+| Tax-Free Threshold (KMF) | `pit_threshold` | Currency | 360,000 | Annual PIT-free threshold; used by calculator in the hardcoded-fallback path when `pit_bands` is empty. **Unverified** — confirm against DGI Comoros. |
 | Comoros Tax Bands | `pit_bands` | Table → Comoros PIT Band | (see below) | Progressive PIT brackets (annual KMF) |
 
 ### PIT Bands child table — seeded rows
@@ -48,16 +48,14 @@ Comoros uses the Comorian Franc (KMF). The calculator covers CNSS (Caisse Nation
 2. **CNSS employee** — `base × cnss_employee_rate`.
 3. **Taxable income** — `max(gross − cnss_emp, 0)`.
 4. **Annualise** — `taxable × 12`.
-5. If annual ≤ 360,000 → PIT = 0; otherwise iterate `pit_bands`-equivalent hardcoded brackets.
+5. **Apply brackets** — reads from `pit_bands` table if populated; otherwise if annual ≤ `pit_threshold` (default 360,000 KMF) → PIT = 0, then applies hardcoded brackets equivalent to the seeded bands.
 6. Return `tax_annual ÷ 12`.
-
-Note: the calculator uses its own hardcoded brackets list (identical to the seeded bands), not the `pit_bands` table from settings.
 
 ## Worked examples
 
-Settings as seeded by `setup.py`: `cnss_employee_rate = 3.5 %` (see edge case), `cnss_employer_rate = 10.5 %`, `minimum_wage = 55,000`, CNSS ceiling = 55,000 × 8 = 440,000 KMF. No salary slips exist; figures from manual calculation.
+> **Unverified:** These examples use the estimated rates (3.5 % / 10.5 %) flagged in `setup.py`. Do not rely on them for compliance without verifying against official CNSS and DGI Comoros publications.
 
-> **Note:** All examples use the rates set by `setup.py` (3.5 % / 10.5 %), not the DocType JSON defaults (3 % / 9 %). The calculator uses `settings.minimum_wage or 75,000` as fallback, so if the settings doc is blank the ceiling would be 75,000 × 8 = 600,000 instead.
+Settings: `cnss_employee_rate = 3.5 %`, `cnss_employer_rate = 10.5 %`, `minimum_wage = 55,000`, CNSS ceiling = 55,000 × 8 = 440,000 KMF. No salary slips exist; figures from manual calculation.
 
 ### Example 1 — KMF 60,000 gross
 
@@ -109,15 +107,9 @@ Settings as seeded by `setup.py`: `cnss_employee_rate = 3.5 %` (see edge case), 
 
 ## Edge cases and known limitations
 
-1. **CNSS rates: DocType defaults vs. seeded values** — `comoros_payroll_settings.json` defaults are **3 % employee / 9 % employer**, but `setup.py:3447–3448` seeds the live record at **3.5 % / 10.5 %**. The calculator fallbacks at `calculators/comoros.py:19–20` also use 3.5 % / 10.5 %. A DocType-default-only install will use the lower rates.
+1. **All Comoros rates are unverified estimates** — `setup.py:3432` docstring: `"CNSS split CONFIRM-NEEDED"`. `_create_comoros_income_tax_slab()` comment: `"estimated bands — CONFIRM-NEEDED"`. Do not use these rates for compliance without verifying against official CNSS Comoros and DGI Comoros publications.
 
-2. **Calculator `minimum_wage` fallback is 75,000, not 55,000** — `calculators/comoros.py:15` uses `flt(self.settings.minimum_wage or 75000)`, but the DocType default and `setup.py` both use **55,000**. If the settings record is missing entirely, the ceiling would be 600,000 instead of 440,000. In practice the record always exists as a singleton.
-
-3. **All Comoros rates are unverified estimates** — `setup.py:3432` docstring: `"CNSS split CONFIRM-NEEDED"`. `_create_comoros_income_tax_slab()` comment: `"estimated bands — CONFIRM-NEEDED"`. Do not use these rates for compliance without verifying against official CNSS Comoros and DGI Comoros publications.
-
-4. **PIT calculator ignores `pit_bands` table** — The `_compute_pit()` function uses its own hardcoded bracket list identical to the seeded bands; changing `pit_bands` rows in the UI has no effect.
-
-5. **No Comoros employees on site** — No salary slips exist. All figures are from manual calculation against estimated rates.
+2. **No Comoros employees on site** — No salary slips exist. All figures are from manual calculation against estimated rates.
 
 ## Related pages
 

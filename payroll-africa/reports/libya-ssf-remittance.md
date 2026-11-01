@@ -9,8 +9,6 @@ The **Libya SSF Remittance** report lists employee and employer Social Security 
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/libya_ssf_remittance/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** No JavaScript filter file is defined.
-
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |

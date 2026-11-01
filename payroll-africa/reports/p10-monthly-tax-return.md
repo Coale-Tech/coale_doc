@@ -50,19 +50,18 @@ for row in detail_rows:
 
 The report does **not** compute totals itself. It reads amounts directly from submitted salary slips, looking up the `p10a_tax_deduction_card_type` attribute on each `tabSalary Component`. Components without that tag are excluded. To appear in the P10 report, each salary component must have its **P10A Tax Deduction Card Type** field set in the Salary Component master.
 
-## Known issue
-
-> **Bug — `Unknown column 'e.tax_id'`:** The report SQL selects `e.tax_id` from `tabEmployee` via a JOIN. This column is absent from the Employee DocType on this installation, causing the report to fail with `pymysql.err.OperationalError: (1054, "Unknown column 'e.tax_id' in 'field list'")`. Populate the `tax_id` field on the Employee DocType (ensure the field is present in the installed HRMS version) and populate KRA PINs on each Employee record before running this report.
-
 ## Screenshot
 
-![P10 Monthly Tax Return showing SQL error for missing e.tax_id column](../images/p10-monthly-tax-return-01-report.png)
+![P10 Monthly Tax Return showing an empty result — no salary components have been tagged with P10A Tax Deduction Card Type](../images/p10-monthly-tax-return-01-report.png)
 
-Running the report with a Kenya company and February 2026 dates raises the `(1054, "Unknown column 'e.tax_id' in 'SELECT'")` error. The error dialog identifies **payroll_africa** as the source. The report cannot produce data until the `tax_id` custom field is added to the Employee DocType.
+The report runs against a Kenya company for February 2026 without raising an error. It returns no
+rows because none of the salary components in the sandbox have been assigned a
+**P10A Tax Deduction Card Type** value. Assign the tag on each **Salary Component** form to populate
+the report columns.
 
 ## Export and scheduling
 
-Use **Actions → Export** to download to Excel or CSV for KRA iTax upload once the issue above is resolved.
+Use **Actions → Export** to download to Excel or CSV for KRA iTax upload.
 
 ## Permissions
 
@@ -77,3 +76,4 @@ Use **Actions → Export** to download to Excel or CSV for KRA iTax upload once 
 - [P9A Tax Deduction Card](p9a-tax-deduction-card.md) — annual per-employee card
 - [NSSF Remittance](nssf-remittance.md) — pension schedule
 - [SHIF Remittance](shif-remittance.md) — health insurance
+- [Salary Slip Custom Fields](../reference/salary-slip-custom-fields.md) — `tax_id` on Employee

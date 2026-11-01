@@ -14,7 +14,7 @@ The **Togo PIT Return** report shows each employee's Personal Income Tax (Impôt
 
 | Filter | Type | Required | Description |
 |---|---|---|---|
-| **Company** | Link → Company | ✓ | Togo company only. |
+| **Company** | Link → Company | ✓ | Togo company only (`get_query` restricts to `country = "Togo"`). The report auto-selects the first Togo company on load. |
 | **From Date** | Date | ✓ | Start of pay period. |
 | **To Date** | Date | ✓ | End of pay period. |
 
@@ -49,7 +49,7 @@ Taxable income is gross minus CNSS and INAM employee contributions. Income below
 
 ![Togo PIT Return showing five employees with zero PIT and CNSS amounts — no Togo company is configured on this site](../images/togo-pit-return-01-report.png)
 
-The report is shown running for a different company; PIT and CNSS Employee are zero because no Togo salary structures have been run on this site. When a Togo company is configured and payroll is run, the IRPP and CNSS Pension components will populate.
+The company filter is restricted to Togo companies (`get_query: { country: "Togo" }`). No Togo company is configured on this sandbox site, so the report returns "Nothing to show". When a Togo company is added and payroll is run, the relevant components will populate.
 
 
 ## Export and scheduling

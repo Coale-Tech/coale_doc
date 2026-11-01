@@ -11,17 +11,17 @@ Senegal is supported by the `SenegalCalculator` using the CFA Franc (XOF). The c
 |---|---|---|---|---|
 | IPRES Pension Employee | Employee | Gross pay (capped) | 5.6%, cap = `ipres_ceiling` | `ipres_employee_rate`, `ipres_ceiling` |
 | IPRES Pension Employer | Employer | Gross pay (capped) | 8.4%, cap = `ipres_ceiling` | `ipres_employer_rate`, `ipres_ceiling` |
-| CSS Health Employee | Employee | Gross pay (capped) | ~3%, cap = `css_ceiling` | `css_employee_rate`, `css_ceiling` |
+| CSS Health Employee | Employee | Gross pay (capped) | 0% default (configurable), cap = `css_ceiling` | `css_employee_rate`, `css_ceiling` |
 | CSS Health Employer | Employer | Gross pay (capped) | 7% (live), cap = `css_ceiling` | `css_employer_rate`, `css_ceiling` |
 | AMO Health Employee | Employee | Gross pay (capped) | 3% (if `amo_applicable = 1`) | `amo_employee_rate`, `amo_ceiling` |
 | AMO Health Employer | Employer | Gross pay (capped) | 3% (if `amo_applicable = 1`) | `amo_employer_rate`, `amo_ceiling` |
 | Income Tax | Employee | Gross − IPRES − CSS − AMO (annual, with threshold) | Progressive 0–43% annual → ÷12 monthly | `income_tax_bands`, `tax_free_threshold_annual` |
 
-**IPRES ceiling:** Stored directly in `ipres_ceiling` (live value: 432,000 XOF/month). A helper `_get_ipres_ceiling()` that derives the ceiling from `minimum_wage × ipres_ceiling_multiplier` exists in the code but is dead code — the compute methods use `ipres_ceiling` directly.
+**IPRES ceiling:** Stored directly in `ipres_ceiling` (default 432,000 XOF/month). The `minimum_wage` and `ipres_ceiling_multiplier` fields are reference only; both compute methods use `self.settings.ipres_ceiling` directly.
 
 **AMO health:** Only computed when `amo_applicable = 1`. Disabled by default. AMO is legally required for companies with more than 20 employees.
 
-**CSS employee rate:** The code hard-codes `css_employee_rate or 3`, so even if the database value is 0 the rate falls back to 3%. See [Edge cases](#edge-cases-and-known-limitations).
+**CSS employee rate:** 0% by default. If the field is `None` (blank in the database), the code falls back to 3%. Set to 0 to disable the CSS employee deduction — when the computed amount is zero the `CSS Health Employee` component is omitted from the result.
 
 ## Settings
 
@@ -36,12 +36,12 @@ Senegal is supported by the `SenegalCalculator` using the CFA Franc (XOF). The c
 | **IPRES Pension** section | | | | | |
 | IPRES Employee Rate | `ipres_employee_rate` | Percent | 5.6 | 5.6 | Employee IPRES contribution on capped gross. |
 | IPRES Employer Rate | `ipres_employer_rate` | Percent | 8.4 | 8.4 | Employer IPRES contribution on capped gross. |
-| IPRES Ceiling (XOF) | `ipres_ceiling` | Currency | 299,000 | 432,000 | Monthly gross ceiling for IPRES. |
-| Monthly Minimum Wage (XOF) — SMIG | `minimum_wage` | Currency | 74,750 | 74,750 | Used for reference; `_get_ipres_ceiling()` derives a ceiling from this field but that helper is unused. |
-| IPRES Ceiling Multiplier | `ipres_ceiling_multiplier` | Int | 4 | 6 | Multiplier for `_get_ipres_ceiling()` (dead code; does not affect actual ceiling). |
-| CSS Health Employee Rate | `css_employee_rate` | Percent | 3 | 0 | CSS employee rate. Code default is 3% regardless (see edge cases). |
-| CSS Health Employer Rate | `css_employer_rate` | Percent | 5 | 7 | CSS employer rate. Live site confirmed 7% from setup.py. |
-| CSS Ceiling (XOF) | `css_ceiling` | Currency | 299,000 | 432,000 | Monthly gross ceiling for CSS. |
+| IPRES Ceiling (XOF) | `ipres_ceiling` | Currency | 432,000 | 432,000 | Monthly gross ceiling for IPRES. |
+| Monthly Minimum Wage (XOF) — SMIG | `minimum_wage` | Currency | 74,750 | 74,750 | Reference only; does not affect the IPRES ceiling calculation. |
+| IPRES Ceiling Multiplier | `ipres_ceiling_multiplier` | Int | 6 | 6 | Reference only; does not affect the ceiling calculation. |
+| CSS Health Employee Rate | `css_employee_rate` | Percent | 0 | 0 | CSS employee rate. 0% disables the CSS employee deduction. If left blank (None), falls back to 3%. |
+| CSS Health Employer Rate | `css_employer_rate` | Percent | 7 | 7 | CSS employer rate. |
+| CSS Ceiling (XOF) | `css_ceiling` | Currency | 432,000 | 432,000 | Monthly gross ceiling for CSS. |
 | **AMO Health Insurance** section | | | | | |
 | AMO Health Applicable (>20 employees) | `amo_applicable` | Check | 0 | 0 | Tick to enable AMO for companies with more than 20 employees. |
 | AMO Employee Rate | `amo_employee_rate` | Percent | 3 | 3 | AMO employee rate (applies only if `amo_applicable = 1`). |
@@ -79,34 +79,35 @@ Senegal is supported by the `SenegalCalculator` using the CFA Franc (XOF). The c
 
 ## Worked examples
 
-Settings in force: `ipres_employee_rate=5.6`, `ipres_employer_rate=8.4`, `ipres_ceiling=432,000`, `css_employee_rate=3` (effective; see edge cases), `css_employer_rate=7`, `css_ceiling=432,000`, `amo_applicable=0`, `tax_free_threshold_annual=630,000`, `number_of_dependent_children=0`.
+Settings in force: `ipres_employee_rate=5.6`, `ipres_employer_rate=8.4`, `ipres_ceiling=432,000`, `css_employee_rate=0`, `css_employer_rate=7`, `css_ceiling=432,000`, `amo_applicable=0`, `tax_free_threshold_annual=630,000`, `number_of_dependent_children=0`.
 
 ### Example 1 — XOF 100,000 gross
 
 | Component | Amount (XOF) | Party |
 |---|---|---|
 | IPRES Pension Employee | 5,600 (5.6% × 100,000) | Employee |
-| CSS Health Employee | 3,000 (3% × 100,000) | Employee |
-| Income Tax | 7,779.98 | Employee |
+| Income Tax | 8,380 | Employee |
 | IPRES Pension Employer | 8,400 (8.4%) | Employer |
 | CSS Health Employer | 7,000 (7%) | Employer |
-| **Employee total** | **16,379.98** | |
-| **Net pay** | **83,620.02** | |
+| **Employee total** | **13,980** | |
+| **Net pay** | **86,020** | |
 
-IR walk-through: Taxable = 100,000 − 5,600 − 3,000 = 91,400/month → annual 1,096,800.  
-Annual IR: (1,096,800 − 630,000) = 466,800 in the 20% bracket → 93,360/year → **7,780/month**.
+IR walk-through: Taxable = 100,000 − 5,600 = 94,400/month → annual 1,132,800.  
+Annual IR: (1,132,800 − 630,000) = 502,800 in the 20% bracket → 100,560/year → **8,380/month**.
 
 ### Example 2 — XOF 300,000 gross
 
 | Component | Amount (XOF) | Party |
 |---|---|---|
-| IPRES Pension Employee | 16,800 | Employee |
-| CSS Health Employee | 9,000 | Employee |
-| Income Tax | 59,259.96 | Employee |
-| IPRES Pension Employer | 25,200 | Employer |
-| CSS Health Employer | 21,000 | Employer |
-| **Employee total** | **85,059.96** | |
-| **Net pay** | **214,940.04** | |
+| IPRES Pension Employee | 16,800 (5.6%) | Employee |
+| Income Tax | 61,960 | Employee |
+| IPRES Pension Employer | 25,200 (8.4%) | Employer |
+| CSS Health Employer | 21,000 (7%) | Employer |
+| **Employee total** | **78,760** | |
+| **Net pay** | **221,240** | |
+
+IR walk-through: Taxable = 300,000 − 16,800 = 283,200/month → annual 3,398,400.  
+Annual IR: 870,000 × 20% + (3,398,400 − 1,500,000) × 30% = 174,000 + 569,520 = 743,520/year → **61,960/month**.
 
 ### Example 3 — XOF 800,000 gross (above IPRES/CSS ceiling)
 
@@ -115,12 +116,14 @@ IPRES and CSS ceiling = 432,000 XOF.
 | Component | Amount (XOF) | Party |
 |---|---|---|
 | IPRES Pension Employee | 24,192 (5.6% × 432,000) | Employee |
-| CSS Health Employee | 12,960 (3% × 432,000) | Employee |
-| Income Tax | 229,253.66 | Employee |
+| Income Tax | 234,048.96 | Employee |
 | IPRES Pension Employer | 36,288 (8.4% × 432,000) | Employer |
 | CSS Health Employer | 30,240 (7% × 432,000) | Employer |
-| **Employee total** | **266,405.66** | |
-| **Net pay** | **533,594.34** | |
+| **Employee total** | **258,240.96** | |
+| **Net pay** | **541,759.04** | |
+
+IR walk-through: Taxable = 800,000 − 24,192 = 775,808/month → annual 9,309,696.  
+Annual IR: 870,000 × 20% + 2,500,000 × 30% + 4,000,000 × 35% + 1,309,696 × 37% = 174,000 + 750,000 + 1,400,000 + 484,587.52 = 2,808,587.52/year → **234,048.96/month**.
 
 ## Salary structure and components created by setup
 
@@ -131,11 +134,12 @@ IPRES and CSS ceiling = 432,000 XOF.
 | Income Tax | IR | Deduction | No |
 | IPRES Pension Employee | IPRESe | Deduction | **Yes** |
 | IPRES Pension Employer | IPRESr | Employer Contribution | No |
+| CSS Health Employee | CSSe | Deduction | **Yes** |
 | CSS Health Employer | CSSr | Employer Contribution | No |
 | AMO Health Employee | AMOe | Deduction | **Yes** |
 | AMO Health Employer | AMOr | Employer Contribution | No |
 
-> **Note:** "CSS Health Employee" is **not** created as a separate salary component by `setup_senegal()`. The CSS employee deduction is computed but posts to the existing `Income Tax` component or is absent from the structure list. Verify on the running site whether `CSS Health Employee` appears on salary slips.
+> **Note:** `CSS Health Employee` (CSSe) is only posted on slips where `css_employee_rate > 0`. With the default rate of 0%, the component is omitted from the result and does not appear on the slip.
 
 **Salary structure:** "Senegal Payroll Template" (currency XOF).  
 **Income Tax Slab:** "Senegal IR 2026" (currency XOF, `effective_from = 2026-01-01`) with annual bands.
@@ -146,18 +150,6 @@ IPRES and CSS ceiling = 432,000 XOF.
 |---|---|
 | Senegal IR Return | [senegal-ir-return](../reports/senegal-ir-return.md) |
 | Senegal IPRES Remittance | [senegal-ipres-remittance](../reports/senegal-ipres-remittance.md) |
-
-## Edge cases and known limitations
-
-1. **CSS employee rate always 3%** (`calculators/senegal.py:102`): The code uses `flt(self.settings.css_employee_rate or 3) / 100`. In Python, `0 or 3 = 3`, so if the stored value is 0 (which `setup_senegal()` sets), the effective rate is always 3%. `setup.py:3778` sets `doc.css_employee_rate = 0` intending to disable the CSS employee deduction, but the `or 3` fallback overrides it. The CSS employee deduction therefore always appears on every Senegal slip.
-
-2. **`_get_ipres_ceiling()` is dead code** (`calculators/senegal.py:79–83`): This method derives a ceiling from `minimum_wage × ipres_ceiling_multiplier`, but neither `_compute_ipres_employee` nor `_compute_ipres_employer` call it — both use `self.settings.ipres_ceiling or 432000` directly. The multiplier field and minimum-wage-based ceiling calculation have no effect.
-
-3. **DocType JSON defaults differ from `setup.py` values**: The DocType JSON `ipres_ceiling` default is 299,000, `ipres_ceiling_multiplier` is 4, `css_employee_rate` is 3%, `css_employer_rate` is 5%, and `css_ceiling` is 299,000. After `setup_senegal()` runs, the live record has 432,000 / 6 / 0 / 7% / 432,000 respectively.
-
-4. **Duplicate docstring line** (`calculators/senegal.py:138`): Line 138 is a verbatim repeat of line 137 in the income tax docstring.
-
-5. **`CSS Health Employee` component not in salary structure**: `_create_senegal_salary_components` does not create a `CSS Health Employee` salary component, but the calculator emits `CSS Health Employee` as a result key. This means the amount computed by the calculator cannot be mapped to a salary component on the slip unless the component is added manually.
 
 ## Related pages
 

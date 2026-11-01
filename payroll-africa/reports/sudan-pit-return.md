@@ -14,7 +14,7 @@ The **Sudan PIT Return** report shows each employee's Personal Income Tax (PIT) 
 
 | Filter | Type | Required | Description |
 |---|---|---|---|
-| **Company** | Link → Company | ✓ | Sudan company only. |
+| **Company** | Link → Company | ✓ | Sudan company only (`get_query` restricts to `country = "Sudan"`). The report auto-selects the first Sudan company on load. |
 | **From Date** | Date | ✓ | Start of pay period. |
 | **To Date** | Date | ✓ | End of pay period. |
 
@@ -49,7 +49,7 @@ NSIF employee is deducted from gross before applying progressive PIT. The annual
 
 ![Sudan PIT Return showing five employees with zero PIT and NSIF Employee amounts — no Sudan company is configured on this site](../images/sudan-pit-return-01-report.png)
 
-The report is shown running for a different company; PIT and NSIF Employee are zero because no Sudan salary structures have been run on this site. When a Sudan company is configured and payroll is run, the PIT and NSIF components will populate.
+The company filter is restricted to Sudan companies (`get_query: { country: "Sudan" }`). No Sudan company is configured on this sandbox site, so the report returns "Nothing to show". When a Sudan company is added and payroll is run, the relevant components will populate.
 
 
 ## Export and scheduling

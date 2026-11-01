@@ -20,7 +20,7 @@ None. Enabling Somalia adds no lines to a salary slip. To deduct anything (a pri
 | Field label | Fieldname | Type | JSON default | Live value | Used by code? |
 |---|---|---|---|---|---|
 | Effective From | `effective_from` | Date | 2025-01-01 | 2025-01-01 | No |
-| Enabled | `enabled` | Check | 1 | 1 | No. The switch is the **Somalia** check (`enable_somalia`) in [Payroll Africa Settings](../reference/payroll-africa-settings.md) |
+| Enabled (informational) | `enabled` | Check | 1 | 1 | No. The switch is the **Somalia** check (`enable_somalia`) in [Payroll Africa Settings](../reference/payroll-africa-settings.md) |
 | Somalia Tax Bands | `pit_bands` | Table (Somalia PIT Band) | none | empty | No |
 
 `setup_somalia()` (`setup.py:4343-4350`) runs from the shared setup list at `setup.py:286`. It only ticks **Enabled** and sets **Effective From** to 2026-01-01, but only when that field is empty. On this site the JSON default of 2025-01-01 was already filled in, so it stayed.

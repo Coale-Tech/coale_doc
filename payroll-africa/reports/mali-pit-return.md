@@ -9,8 +9,6 @@ The **Mali PIT Return** report lists each employee's gross pay, personal income 
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/mali_pit_return/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** No JavaScript filter file is defined.
-
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |

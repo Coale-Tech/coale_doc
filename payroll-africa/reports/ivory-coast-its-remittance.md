@@ -9,8 +9,6 @@ The **Ivory Coast ITS Remittance** report lists each employee's gross pay, compu
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/ivory_coast_its_remittance/`. Also present in the legacy directory; module-level copy is registered. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** No JavaScript filter file is defined.
-
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |

@@ -3,7 +3,7 @@ title: Djibouti
 order: 130
 ---
 
-Djibouti pays in DJF (Djiboutian Franc). The Djibouti calculator works out CNSS (Caisse Nationale de Sécurité Sociale) contributions, capped at a monthly ceiling, and Personal Income Tax (PIT). PIT is computed on annualised income from brackets **hardcoded** in the calculator. Djibouti is implemented, with lower confidence than the larger markets. The sample data has no Djibouti salary slips.
+Djibouti pays in DJF (Djiboutian Franc). The Djibouti calculator works out CNSS (Caisse Nationale de Sécurité Sociale) contributions, capped at a monthly ceiling, and Personal Income Tax (PIT). PIT is computed from the `pit_bands` child table when it is populated, otherwise it falls back to hardcoded annual brackets. Djibouti is implemented, with lower confidence than the larger markets. The sample data has no Djibouti salary slips.
 
 > **Unverified:** the source code cites "PwC WWTS 2024; ISSA health branch 2%/5%" (`setup.py:3336`) and the calculator docstring says "limited data" (`calculators/djibouti.py:1-7`). The rates were not checked against CNSS Djibouti or the tax authority. Confirm them before production use.
 
@@ -13,7 +13,7 @@ Djibouti pays in DJF (Djiboutian Franc). The Djibouti calculator works out CNSS 
 |---|---|---|---|---|
 | CNSS Employee | Employee | Gross pay (capped at `cnss_ceiling`) | 2% of capped gross | `cnss_employee_rate`, `cnss_ceiling` |
 | CNSS Employer | Employer only | Gross pay (capped at `cnss_ceiling`) | 5% of capped gross | `cnss_employer_rate`, `cnss_ceiling` |
-| PIT | Employee | Gross − CNSS Employee, annualised | Progressive 0–30% on annual income, ÷ 12 | None: brackets hardcoded in `djibouti.py:32-35` (`pit_bands` is ignored) |
+| PIT | Employee | Gross − CNSS Employee, annualised | Progressive 0–30% on annual income, ÷ 12 | `pit_bands` when populated; hardcoded annual brackets as fallback. `pit_threshold` sets the annual tax-free floor for the fallback |
 
 CNSS Employee has **Exempted From Income Tax** ticked, and the calculator subtracts it before PIT. The calculator returns PIT only when it is greater than 0 (`djibouti.py:24-26`). Djibouti must also be enabled in [Payroll Africa Settings](../reference/payroll-africa-settings.md).
 
@@ -26,15 +26,13 @@ CNSS Employee has **Exempted From Income Tax** ticked, and the calculator subtra
 | Field label | Fieldname | Type | JSON default | Live value | Used by calculator? |
 |---|---|---|---|---|---|
 | Effective From | `effective_from` | Date | 2025-01-01 | 2026-01-01 | No |
-| Enabled | `enabled` | Check | 1 | 1 | **No**: no code reads it. The switch is the **Djibouti** check (`enable_djibouti`) in Payroll Africa Settings |
-| CNSS Employee Rate | `cnss_employee_rate` | Percent | 4 | 2 | Yes (0 or empty → 2) |
-| CNSS Employer Rate | `cnss_employer_rate` | Percent | 14 | 5 | Yes (0 or empty → 5) |
-| CNSS Ceiling (DJF) | `cnss_ceiling` | Currency | 0 | 400,000 | Yes (0 or empty → 400,000) |
-| Monthly Minimum Wage (DJF) | `minimum_wage` | Currency | 40000 | 40,000 | No |
-| Tax-Free Threshold (DJF) | `pit_threshold` | Currency | 0 | 240,000 | No: 240,000 is hardcoded |
-| Djibouti Tax Bands | `pit_bands` | Table (Djibouti PIT Band) | none | 4 rows (below) | No: brackets are hardcoded |
-
-The JSON defaults (4 / 14, no ceiling) disagree with what `_create_djibouti_settings()` writes (2 / 5 / 400,000 / 240,000; `setup.py:3335-3360`). The setup docstring describes 2% / 5% as the "ISSA health branch" rates. The calculator docstring says "Employee ~4%, Employer ~12%". The calculator charges whatever is in the form, so check the rates you need are in **CNSS Employee Rate** and **CNSS Employer Rate**.
+| Enabled (informational) | `enabled` | Check | 1 | 1 | **No**: no code reads it. The switch is the **Djibouti** check (`enable_djibouti`) in Payroll Africa Settings |
+| CNSS Employee Rate | `cnss_employee_rate` | Percent | 2 | 2 | Yes. 0 is valid (no employee CNSS). Defaults to 2 when field is absent. |
+| CNSS Employer Rate | `cnss_employer_rate` | Percent | 5 | 5 | Yes. 0 is valid. Defaults to 5 when absent. |
+| CNSS Ceiling (DJF) | `cnss_ceiling` | Currency | 400,000 | 400,000 | Yes. 0 means no ceiling. Defaults to 400,000 when absent. |
+| Monthly Minimum Wage (DJF) | `minimum_wage` | Currency | 40,000 | 40,000 | No |
+| Tax-Free Threshold (DJF) | `pit_threshold` | Currency | 240,000 | 240,000 | Yes (fallback path only). Ignored when `pit_bands` is populated. |
+| Djibouti Tax Bands | `pit_bands` | Table (Djibouti PIT Band) | none | 4 rows (below) | **Yes when populated** (annual DJF). Empty → hardcoded fallback. |
 
 **PIT Bands child table (annual DJF amounts — divided by 12 for monthly PIT):**
 
@@ -49,11 +47,12 @@ The JSON defaults (4 / 14, no ceiling) disagree with what `_create_djibouti_sett
 
 `DjiboutiCalculator.compute()` (`calculators/djibouti.py:12-27`) and `_compute_pit()` (`djibouti.py:29-39`):
 
-1. CNSS base = min(gross, `cnss_ceiling`). CNSS Employee = base × `cnss_employee_rate`; CNSS Employer = base × `cnss_employer_rate`.
+1. CNSS base = min(gross, `cnss_ceiling`) when ceiling > 0, else gross. CNSS Employee = base × `cnss_employee_rate`; CNSS Employer = base × `cnss_employer_rate`.
 2. Monthly taxable = max(gross − CNSS Employee, 0). Annual = monthly taxable × 12.
-3. If annual ≤ 240,000, PIT = 0. Otherwise apply the hardcoded brackets 240,000–600,000 @ 10%, 600,000–1,200,000 @ 20%, above 1,200,000 @ 30%, then divide by 12.
+3. **If `pit_bands` is populated**: for each row (annual DJF), stop when annual < From Amount. `floor = max(From Amount − 1, 0)`; top = To Amount or annual when 0. `tax += (min(annual, top) − floor) × Rate`. PIT = tax ÷ 12.
+4. **If `pit_bands` is empty (fallback)**: if annual ≤ `pit_threshold` (default 240,000), PIT = 0. Apply brackets: 240,000–600,000 @ 10%; 600,000–1,200,000 @ 20%; 1,200,000+ @ 30%. PIT = annual tax ÷ 12.
 
-The `pit_bands` table and `pit_threshold` are never read. **PIT** has **Variable Based On Taxable Salary** ticked. When the calculator's PIT is > 0, it overwrites the HRMS value on the slip (`engine/salary_slip.py:94-99`). When it is 0, the calculator returns no PIT key, so the HRMS value from the slab "Djibouti PIT 2026" stays. That slab uses the same annual bands, so it should also be 0.
+**PIT** has **Variable Based On Taxable Salary** ticked. When the calculator's PIT is > 0, it overwrites the HRMS value on the slip (`engine/salary_slip.py:94-99`). When it is 0, the calculator returns no PIT key, so the HRMS value from the slab "Djibouti PIT 2026" stays. That slab uses the same annual bands, so it should also be 0.
 
 > **Unverified:** there are no Djibouti slips, so the "PIT 0 → slab value kept" path was not observed on a real slip.
 
@@ -92,24 +91,15 @@ Gross 150,000, step by step: (600,000 − 240,000) × 10% = 36,000; 600,000 × 2
 
 ## Edge cases and known limitations
 
-### Tax bands and threshold on the form do nothing
+### PIT when calculator returns 0
 
-- **Where:** `djibouti.py:32-35`.
-- **Detail:** to change PIT you must change code.
+- **Where:** `djibouti.py:34-37`.
+- **Detail:** the calculator only writes a PIT key when PIT > 0. An employee below the annual threshold keeps the HRMS slab PIT on the slip (slab "Djibouti PIT 2026"). On this site the slab holds the same annual bands, so it too should produce 0. If the slab is a draft (docstatus 0), the result depends on the assigned slab.
 
-### The CNSS ceiling cannot be switched off
+### CNSS rates and ceiling zero-value semantics
 
-- **Where:** `djibouti.py:15`.
-- **Detail:** `cnss_ceiling or 400000` turns 0 into 400,000. The JSON default (0) suggests "no ceiling", but the calculator applies 400,000.
-
-### Rate fields cannot be 0
-
-- **Where:** `djibouti.py:18-19`.
-- **Detail:** a rate of 0 falls back to 2 / 5.
-
-### JSON defaults and setup values disagree
-
-- **Detail:** see the [Settings](#settings) section.
+- **Where:** `djibouti.py:19-28`.
+- **Detail:** all three CNSS fields use `is not None`. Setting `cnss_ceiling` to 0 means uncapped. Setting a rate to 0 means no CNSS for that party. Defaults (2% / 5% / 400,000 ceiling) apply only when the field is absent from the settings object — not when it is zero.
 
 ### Not removed on uninstall
 

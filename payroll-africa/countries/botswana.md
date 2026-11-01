@@ -35,13 +35,12 @@ PAYE is computed inside the Botswana calculator using the `paye_bands` from sett
 | From (BWP/year) | To (BWP/year) | Rate |
 |---|---|---|
 | 0 | 48,000 | 0 % |
-| 48,001 | 96,000 | 5 % |
-| 96,001 | 144,000 | 12.5 % |
-| 144,001 | 192,000 | 18.75 % |
-| 192,001 | 240,000 | 25 % |
-| 240,001 | — | 26.5 % |
+| 48,001 | 84,000 | 5 % |
+| 84,001 | 120,000 | 12.5 % |
+| 120,001 | 156,000 | 18.75 % |
+| 156,001 | — | 25 % |
 
-The annual tax-free threshold is BWP 48,000 (BWP 4,000/month).
+The annual tax-free band is BWP 0–48,000 (BWP 4,000/month). Each band above the threshold is 36,000 BWP wide.
 
 ## Example Calculations
 
@@ -50,10 +49,12 @@ Verified via `payroll_africa.api.calculate_deductions("Botswana", gross, basic)`
 | Gross (BWP/month) | Annual Income | Monthly PAYE |
 |---|---|---|
 | 3,000 | 36,000 | 0.00 (below 48,000 threshold) |
-| 8,000 | 96,000 | 200.00 |
-| 25,000 | 300,000 | 3,774.93 |
+| 8,000 | 96,000 | 275.00 |
+| 15,000 | 180,000 | 1,587.50 |
+| 25,000 | 300,000 | 4,087.50 |
 
-*Derivation for BWP 8,000/month: annual = 96,000; band 48,001–96,000 @ 5 %: (96,000 − 48,000) × 5 % = BWP 2,400/year = BWP 200/month.*
+*Derivation for BWP 8,000/month: annual = 96,000; band 48,001–84,000 @ 5 %: 36,000 × 5 % = 1,800; band 84,001–120,000 @ 12.5 %: 12,000 × 12.5 % = 1,500; annual tax = 3,300; BWP 275.00/month.*
+*Derivation for BWP 15,000/month: annual = 180,000; annual PAYE basis = 19,050 (36,000×5 % + 36,000×12.5 % + 36,000×18.75 % + 24,000×25 %); BWP 1,587.50/month.*
 
 ## Salary Structure
 
@@ -66,6 +67,3 @@ Verified via `payroll_africa.api.calculate_deductions("Botswana", gross, basic)`
 - [Botswana PAYE Return](../reports/botswana-paye-return.md)
 - [Botswana BPF Remittance](../reports/botswana-bpf-remittance.md)
 
-## Known Issues
-
-**Band mismatch between setup.py and DB:** `setup_botswana()` writes bands with intervals 0–48,000 / 48,001–84,000 / 84,001–120,000 / 120,001–156,000 / 156,001–192,000 / 192,001+, which differ from the DB bands above (which match the current BURS table). The setup guard `if doc.paye_bands: return` fires because bands were already present from a prior initialisation, so `setup_botswana()` never overwrites them. The DB bands (documented above) are the correct BURS 2025 bands; the bands in `setup.py` are an earlier draft. The bands must be verified and updated manually whenever BURS revises the schedule.

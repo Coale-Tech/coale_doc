@@ -14,7 +14,7 @@ The **Zimbabwe NSSA Remittance** report lists employee and employer National Soc
 
 | Filter | Type | Required | Description |
 |---|---|---|---|
-| **Company** | Link → Company | ✓ | Zimbabwe company only. |
+| **Company** | Link → Company | ✓ | Zimbabwe company only (`get_query` restricts to `country = "Zimbabwe"`). The report auto-selects the first Zimbabwe company on load. |
 | **From Date** | Date | ✓ | Start of pay period. |
 | **To Date** | Date | ✓ | End of pay period. |
 
@@ -48,7 +48,7 @@ Both employee and employer contribute 4.5 % of gross pay (or the capped base if 
 
 ![Zimbabwe NSSA Remittance showing five employees with zero NSSA amounts — no Zimbabwe company is configured on this site](../images/zimbabwe-nssa-remittance-01-report.png)
 
-The report is shown running for a different company; NSSA Pension Employee and NSSA Pension Employer are zero because no Zimbabwe salary structures have been run on this site. When a Zimbabwe company is configured and payroll is run, the NSSA Pension components will populate.
+The company filter is restricted to Zimbabwe companies (`get_query: { country: "Zimbabwe" }`). No Zimbabwe company is configured on this sandbox site, so the report returns "Nothing to show". When a Zimbabwe company is added and payroll is run, the relevant components will populate.
 
 
 ## Export and scheduling

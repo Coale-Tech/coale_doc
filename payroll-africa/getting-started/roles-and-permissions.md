@@ -38,13 +38,13 @@ On this site the roles with write (and submit) permission on Salary Slip are **H
 
 ## Rate review reminder recipient
 
-The yearly rate-review email (see [Yearly Rate Review Reminder](../workflows/rate-review-reminder.md)) is sent to all users who have a role named exactly **Payroll Manager** (`tasks.py`). HRMS v16 does not ship that role and it does not exist on the sandbox site, so the reminder reaches nobody until you create a Role called `Payroll Manager` (**Role** list → **Add Role**) and assign it to the users who should receive it.
+The yearly rate-review email (see [Yearly Rate Review Reminder](../workflows/rate-review-reminder.md)) is sent to all users with the standard **HR Manager** role (`tasks.py`, `Has Role` query). HRMS v16 ships this role and it exists on the sandbox site; no extra setup is required.
 
 ## Practical role assignments
 
 | Person | Roles |
 |--------|-------|
-| Payroll administrator (maintains rates, runs payroll) | HR Manager, plus a custom `Payroll Manager` role to receive the yearly reminder |
+| Payroll administrator (maintains rates, runs payroll) | HR Manager |
 | Payroll clerk (creates and submits slips) | HR User |
 | Finance reviewer (reads slips, runs reports) | Accounts Manager or Accounts User |
 | System admin (manages settings) | System Manager |

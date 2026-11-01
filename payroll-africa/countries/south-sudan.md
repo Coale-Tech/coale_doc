@@ -20,7 +20,7 @@ None. Enabling South Sudan adds no lines to a salary slip. To deduct anything (s
 | Field label | Fieldname | Type | JSON default | Live value | Used by code? |
 |---|---|---|---|---|---|
 | Effective From | `effective_from` | Date | 2025-01-01 | 2025-01-01 | No |
-| Enabled | `enabled` | Check | 1 | 1 | No. The switch is the **South Sudan** check (`enable_south_sudan`) in [Payroll Africa Settings](../reference/payroll-africa-settings.md) |
+| Enabled (informational) | `enabled` | Check | 1 | 1 | No. The switch is the **South Sudan** check (`enable_south_sudan`) in [Payroll Africa Settings](../reference/payroll-africa-settings.md) |
 | South Sudan Tax Bands | `pit_bands` | Table (South Sudan PIT Band) | none | empty | No |
 
 `setup_south_sudan()` (`setup.py:4353-4360`) runs from the shared setup list at `setup.py:286`. It only ticks **Enabled** and sets **Effective From** to 2026-01-01, but only when that field is empty. On this site the JSON default of 2025-01-01 was already filled in, so it stayed.

@@ -44,9 +44,12 @@ Niger CNSS pension is 5.25 % from the employee and approximately 16.4 % from the
 
 ## Screenshot
 
-![Niger CNSS Remittance showing employees from multiple countries — CNSS Employee and CNSS Employer are zero because no Niger salary structures are configured on this site](../images/niger-cnss-remittance-01-report.png)
+![Niger CNSS Remittance — the report runs with no data because no Niger company is configured on this site](../images/niger-cnss-remittance-01-report.png)
 
-No Niger company is configured on this site. The report has no JS filter file, so it ran across all companies; 20 rows appear because each employee is listed twice (one row per deduction entry — a known SQL JOIN behaviour). CNSS Pension Employee and CNSS Pension Employer are zero for all rows. Configure a Niger company and assign the Niger salary structure to see populated values.
+The company filter is restricted to Niger companies (`get_query: { country: "Niger" }`). No Niger
+company is configured on this sandbox site, so the report returns "Nothing to show". When a Niger
+company is added and payroll is run, each employee's CNSS Pension Employee and Employer amounts
+will appear here.
 
 
 ## Export and scheduling

@@ -9,8 +9,6 @@ The **Ivory Coast CNPS Remittance** report lists all social contribution compone
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/ivory_coast_cnps_remittance/`. Also present in the legacy `payroll_africa/payroll_africa/report/` directory; the module-level copy is the registered version. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** No JavaScript filter file is defined. The report runs across all companies and dates unless filters are supplied programmatically.
-
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |

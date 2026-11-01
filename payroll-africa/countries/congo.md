@@ -7,9 +7,9 @@ Congo here means the **Republic of the Congo (Congo-Brazzaville)**. It is suppor
 
 - CNSS employer and employee contributions, capped at the CNSS ceiling.
 - An employer CAMU health contribution on pay above 500,000.
-- Progressive PIT on annualised **gross** pay.
+- Progressive PIT on annualised pay after the employee CNSS contribution, applied to the `pit_bands` table rows.
 
-Setup seeds **Congo Payroll Settings** only. The site has no Congo company or employees, so the examples come from the calculator API.
+Setup seeds **Congo Payroll Settings** and creates four salary components (CNSS Employee, CNSS Employer, CAMU Health Employer and PIT). The site has no Congo company or employees, so the examples come from the calculator API.
 
 The registry key is `Congo` (`engine/registry.py:37`) and the enable flag is `enable_congo` (`boot.py:40`). Do not confuse it with the Democratic Republic of the Congo. That country's registry key is `Congo, The Democratic Republic of the`, and it has its own calculator, settings (**DRC Payroll Settings**), currency (CDF) and page: [DR Congo](drc.md). An employee whose `payroll_country`, or whose company's country, is `Congo` gets this Brazzaville calculator.
 
@@ -18,9 +18,9 @@ The registry key is `Congo` (`engine/registry.py:37`) and the enable flag is `en
 | Component (as emitted) | Who pays | Basis | Rate / cap as coded | Settings field |
 |---|---|---|---|---|
 | CNSS Employer | Employer | min(gross, `cnss_ceiling` or 1,200,000) | `cnss_rate` or 20.285% | `cnss_rate`, `cnss_ceiling` |
-| CNSS Employee | Employee | min(gross, `cnss_ceiling` or **1,500,000**) | `cnss_employee_rate` or 4% | `cnss_employee_rate`, `cnss_ceiling` |
+| CNSS Employee | Employee | min(gross, `cnss_ceiling` or 1,200,000) | `cnss_employee_rate` or 4% | `cnss_employee_rate`, `cnss_ceiling` |
 | CAMU Health Employer | Employer | max(gross − 500,000, 0) | `cnamgs_rate` or 0.5% | `cnamgs_rate` |
-| PIT | Employee | gross × 12 (CNSS **not** deducted) | Hardcoded annual brackets 5% – 35% above 900,000 | None |
+| PIT | Employee | (gross − CNSS Employee) × 12 | `pit_bands` rows (1%–40%); hardcoded 5%–35% as fallback above 900,000 | `pit_bands` |
 
 The calculator always emits **CNSS Employee** and **CAMU Health Employer**, even when the amount is 0. PIT is emitted only when it is above 0.
 
@@ -44,7 +44,7 @@ The form's Currency fields show the site default currency symbol (`Sh`). The val
 | **PIT** section | | | | | |
 | Tax-Free Threshold (XAF) | `tax_free_threshold` | Currency | 0 | 0 | Not read by the calculator. |
 | **Congo Tax Bands** section | | | | | |
-| Congo Tax Bands | `pit_bands` | Table (Congo PIT Band) | — | 4 rows | Not read by the calculator. |
+| Congo Tax Bands | `pit_bands` | Table (Congo PIT Band) | — | 4 rows | Read when populated; applied to annual taxable income. |
 
 The **Congo PIT Band** table has three required columns: **From Amount** (`from_amount`), **To Amount** (`to_amount`) and **Rate (%)** (`rate`). The seeded rows (`setup.py:2973-2978`) match the live site:
 
@@ -59,15 +59,16 @@ The **Congo PIT Band** table has three required columns: **From Amount** (`from_
 
 `compute()` (`calculators/congo.py:19-57`) works in four steps:
 
-1. **CNSS Employer** is min(gross, ceiling) × `cnss_rate`/100 (lines 24-31). The ceiling falls back to 1,200,000.
-2. **CNSS Employee** is calculated in `_compute_cnss_employee` (lines 59-64) on the same `cnss_ceiling` field, but its fallback is 1,500,000.
-3. **CAMU Health Employer** is (gross − 500,000) × `cnamgs_rate`/100 (lines 41-47). The 500,000 threshold is hardcoded.
-4. **PIT**: `_compute_pit(gross)` (lines 66-101) takes the **gross** pay, not gross less CNSS:
-   1. Annual = gross × 12. If annual ≤ 900,000, PIT is 0.
-   2. The hardcoded annual brackets are: 900,000–2,400,000 at 5%; 2,400,000–6,000,000 at 10%; 6,000,000–12,000,000 at 15%; 12,000,000–24,000,000 at 25%; above 24,000,000 at 35%.
-   3. Monthly PIT = annual tax / 12.
+1. **CNSS Employer** is min(gross, `cnss_ceiling` or 1,200,000) × `cnss_rate`/100 (lines 24-31).
+2. **CNSS Employee** (`_compute_cnss_employee`, lines 59-64) uses the same `cnss_ceiling` field with the same 1,200,000 fallback.
+3. **CAMU Health Employer** is max(gross − 500,000, 0) × `cnamgs_rate`/100 (lines 41-47). The 500,000 threshold is hardcoded.
+4. **PIT**: `_compute_pit(taxable)` (lines 66-101) where `taxable` = gross − CNSS Employee:
+   1. Annual = taxable × 12. If annual ≤ 900,000, PIT is 0 (hardcoded; not controlled by `tax_free_threshold`).
+   2. The `pit_bands` table is read when it contains rows (live: four seeded rows). Bands are applied cumulatively.
+   3. Hardcoded fallback: 900,000–2,400,000 at 5%; 2,400,000–6,000,000 at 10%; 6,000,000–12,000,000 at 15%; 12,000,000–24,000,000 at 25%; above 24,000,000 at 35%.
+   4. Monthly PIT = annual tax / 12.
 
-The **Congo Tax Bands** table (1% / 10% / 25% / 40%) and `tax_free_threshold` play no part in this calculation.
+The **Congo Tax Bands** table (1% / 10% / 25% / 40%) is applied when populated. `tax_free_threshold` is not read; the 1% first band means PIT is non-zero on all positive income.
 
 ## Worked examples
 
@@ -76,21 +77,20 @@ These figures come from `payroll_africa.api.calculate_deductions(country="Congo"
 | Gross (XAF) | CNSS Employer | CNSS Employee | CAMU Health Employer | PIT | Employee total | Employer total | Net pay | Cost to company |
 |---|---|---|---|---|---|---|---|---|
 | 70,000 | 14,199.50 | 2,800 | 0 | none | 2,800 | 14,199.50 | 67,200 | 84,199.50 |
-| 200,000 | 40,570 | 8,000 | 0 | 6,250 | 14,250 | 40,570 | 185,750 | 240,570 |
-| 500,000 | 101,425 | 20,000 | 0 | 36,250 | 56,250 | 101,425 | 443,750 | 601,425 |
-| 1,500,000 | 243,420 (capped at 1,200,000) | 48,000 (capped) | 5,000 | 236,250 | 284,250 | 248,420 | 1,215,750 | 1,748,420 |
+| 200,000 | 40,570 | 8,000 | 0 | 32,019.97 | 40,019.97 | 40,570 | 159,980.03 | 240,570 |
+| 500,000 | 101,425 | 20,000 | 0 | 138,519.94 | 158,519.94 | 101,425 | 341,480.06 | 601,425 |
+| 1,500,000 | 243,420 (capped) | 48,000 (capped) | 5,000 | 527,319.94 | 575,319.94 | 248,420 | 924,680.06 | 1,748,420 |
 
-Worked PIT at 500,000:
+Worked PIT at 200,000:
 
-1. Annual gross = 6,000,000.
-2. Tax = (2,400,000 − 900,000) × 5% + (6,000,000 − 2,400,000) × 10% = 75,000 + 360,000 = 435,000.
-3. Monthly PIT = 435,000 / 12 = **36,250**.
+1. CNSS Employee = 8,000. Taxable = 192,000; annual = 2,304,000.
+2. From `pit_bands`: 464,000 × 1% + (1,000,000 − 464,001) × 10% + (2,304,000 − 1,000,001) × 25% = 4,640 + 53,599.90 + 325,999.75 = **384,239.65** annual. Monthly = **32,019.97**.
 
 ## Salary structure and components created by setup
 
-`setup_congo()` (`setup.py:2957-2959`) only calls `_create_congo_settings()` (`setup.py:2962-2982`). That function seeds the values shown above, but only while `pit_bands` is empty. It creates no components, no Income Tax Slab and no salary structure.
+`setup_congo()` (`setup.py:2957-2959`) calls `_create_congo_settings()` (which seeds all values above when `pit_bands` is empty) and `_create_congo_salary_components()` (which upserts CNSS Employee, CNSS Employer, CAMU Health Employer and PIT). It creates no Income Tax Slab or salary structure.
 
-On this site, **CNSS Employee**, **CNSS Employer** and **PIT** exist because other countries' setup created them. **CAMU Health Employer** does **not** exist. Create it as an Employer Contribution before running Congo payroll; see [Salary components and structures](../reference/salary-components-and-structures.md).
+Build a Congo salary structure manually; see [Salary components and structures](../reference/salary-components-and-structures.md).
 
 ## Reports
 
@@ -99,12 +99,9 @@ On this site, **CNSS Employee**, **CNSS Employer** and **PIT** exist because oth
 
 ## Edge cases and known limitations
 
-1. **PIT ignores CNSS.** `congo.py:50` passes `gross` to `_compute_pit`. Every other CEMAC calculator in this group taxes gross less the employee contribution, and the employee CNSS row exists here. Expected: PIT on gross − CNSS Employee. Actual: PIT on gross.
-2. **`pit_bands` and `tax_free_threshold` are ignored.** The seeded table (1% from 0) and the hardcoded brackets (0% to 900,000 a year) give different results, and editing the table changes nothing.
-3. **Inconsistent ceiling fallbacks.** The employer fallback is `or 1200000` (`congo.py:25`) and the employee fallback is `or 1500000` (`congo.py:62`). This matters only when `cnss_ceiling` is 0 or empty.
-4. **Missing CAMU component.** "CAMU Health Employer" does not exist on the site. The engine logs "Payroll Africa: Missing Salary Component" and drops the row (`engine/salary_slip.py:101-106`).
-5. **Naming and docstring drift.** The settings field and label say **CNAMGS** (Gabon's health fund), the emitted row says **CAMU** (Congo's), and the module docstring (`congo.py:1-10`) still describes CNSS at 16%, CNAMGS at 4.1% and "Employee contribution: Typically minimal or 0%". The DocType JSON defaults (21.5%, 1,000,000, 4%) also differ from setup and code (20.285%, 1,200,000, 0.5%).
-6. **Rows emitted at 0.** CAMU is always emitted, even as 0, so slips under 500,000 carry a zero CAMU row once the component exists.
+1. **`tax_free_threshold` is not read.** Setting it has no effect; PIT applies from the first franc because the first `pit_bands` row has rate 1%.
+2. **Naming and docstring drift.** The settings field and label say **CNAMGS** (Gabon's fund), but the emitted row says **CAMU** (Congo's). The module docstring (`congo.py:1-10`) still describes CNSS at 16%, CNAMGS at 4.1% and "Employee contribution: Typically minimal or 0%". The DocType JSON defaults (21.5%, 1,000,000, 4%) differ from setup and live values (20.285%, 1,200,000, 0.5%).
+3. **CAMU is always emitted, even as 0.** Slips with gross ≤ 500,000 carry a zero CAMU Health Employer row.
 
 ## Related pages
 

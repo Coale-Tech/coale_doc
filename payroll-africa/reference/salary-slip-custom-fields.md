@@ -39,6 +39,23 @@ These three fields appear in a collapsible **Zambia Statutory IDs** section (fie
 
 These fields are visible for all employees but are only relevant for employees in Zambia.
 
+### Kenya Statutory IDs (collapsible section)
+
+These four fields appear in a collapsible **Kenya Statutory IDs** section (fieldname
+`ke_statutory_section`, `collapsible = 1`) inserted after `zm_nhima_no`. They are read by the
+NSSF, SHIF, and P10 Kenya statutory reports.
+
+| Fieldname | Label | Type | Description |
+|-----------|-------|------|-------------|
+| `tax_id` | KRA PIN / Tax ID | Data | Kenya Revenue Authority Personal Identification Number |
+| `national_id` | National ID | Data | Kenya National ID (Huduma Namba). Used in NSSF and SHIF report columns. |
+| `ke_cb` | *(Column Break)* | Column Break | Layout break — splits the section into two columns. |
+| `nssf_no` | NSSF Number | Data | National Social Security Fund member number. Used in the NSSF Remittance report. |
+
+These fields are visible for all employees but are only relevant for employees in Kenya. The
+`national_id` and `nssf_no` fields are queried by the NSSF and SHIF report SQL (`e.nssf_no`,
+`e.national_id`); populate them on each Employee record to see values in those reports.
+
 ## Salary Structure Assignment
 
 Fields added to the **Salary Structure Assignment** DocType.

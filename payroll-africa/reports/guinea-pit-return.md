@@ -9,8 +9,6 @@ The **Guinea PIT Return** report lists submitted salary slips showing gross pay,
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/guinea_pit_return/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** No JavaScript filter file is defined.
-
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |

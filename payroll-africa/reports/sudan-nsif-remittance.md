@@ -14,7 +14,7 @@ The **Sudan NSIF Remittance** report lists employee and employer National Social
 
 | Filter | Type | Required | Description |
 |---|---|---|---|
-| **Company** | Link → Company | ✓ | Sudan company only. |
+| **Company** | Link → Company | ✓ | Sudan company only (`get_query` restricts to `country = "Sudan"`). The report auto-selects the first Sudan company on load. |
 | **From Date** | Date | ✓ | Start of pay period. |
 | **To Date** | Date | ✓ | End of pay period. |
 
@@ -46,7 +46,7 @@ Rates are read from **Sudan Payroll Settings** (`nsif_employee_rate`, `nsif_empl
 
 ![Sudan NSIF Remittance showing five employees with zero NSIF deductions — no Sudan company is configured on this site](../images/sudan-nsif-remittance-01-report.png)
 
-The report is shown running for a different company; NSIF Employee and NSIF Employer are zero because no Sudan salary structures have been run on this site. When a Sudan company is configured and payroll is run, the NSIF components will populate.
+The company filter is restricted to Sudan companies (`get_query: { country: "Sudan" }`). No Sudan company is configured on this sandbox site, so the report returns "Nothing to show". When a Sudan company is added and payroll is run, the relevant components will populate.
 
 
 ## Export and scheduling

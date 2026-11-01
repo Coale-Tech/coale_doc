@@ -191,7 +191,7 @@ Columns: fieldname, label, type, options, the field it is inserted after, and wh
 | `custom_payment_type_code` | Payment Type Code | Select | 01 / 02 / 03 / 04 / 05 / 06 / 07 | `custom_column_break_zeuod` | No |
 | `custom_invoice_status_code` | Invoice Status Code | Select | 01 / 02 / 03 / 04 / 05 / 06 | `custom_payment_type_code` | No |
 | `custom_sales_type_code` | Sales Type Code | Select | C / N / P / T | `custom_etims_receipt_info` | No |
-| `custom_credit_note_reason_code` | Credit Note Reason Code | Select | 01 / 02 / 03 / 04 / 04 / 06 | `custom_invoice_status_code` | No |
+| `custom_credit_note_reason_code` | Credit Note Reason Code | Select | 01 / 02 / 03 / 04 / 05 / 06 / 07 / 08 / 09 | `custom_invoice_status_code` | No |
 | `custom_control_unit_date` | Control Unit Date | Date |  | `custom_control_unit_date_time` | Yes |
 | `custom_control_unit_time` | Control Unit Time | Time |  | `custom_control_unit_date` | Yes |
 | `custom_sales_control_unit` | Sales Control Unit | Data |  | `custom_tax_branch_office` | No |

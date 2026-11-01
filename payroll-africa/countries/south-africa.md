@@ -57,7 +57,7 @@ PAYE is computed inside the South Africa calculator using the `paye_bands`, reba
 
 1. Annual taxable income = `(gross − uif_employee) × 12`.
 2. If annual taxable income is below the applicable age threshold, PAYE = 0.
-3. `_sars_tax_formula(annual_taxable)` walks all bands and accumulates tax.
+3. `_sars_tax_formula(annual_taxable)` finds the matching PAYE band and returns `base_tax + (annual_taxable − lower_limit) × marginal_rate`. `base_tax` is applied once for the matching band only.
 4. The annual primary rebate (plus secondary/tertiary for 65+/75+) is subtracted from the raw annual tax.
 5. The monthly medical tax credit is subtracted (×12 converted to monthly).
 6. Result is divided by 12 for the monthly deduction.
@@ -81,10 +81,10 @@ Verified via `payroll_africa.api.calculate_deductions("South Africa", gross, bas
 | Gross (ZAR/month) | UIF Employee | UIF Employer | SDL (empr) | Monthly PAYE |
 |---|---|---|---|---|
 | 10,000 | 100.00 | 100.00 | 100.00 | 345.75 |
-| 30,000 | 177.12 (cap) | 177.12 (cap) | 300.00 | 8,293.51 |
-| 80,000 | 177.12 (cap) | 177.12 (cap) | 800.00 | 78,910.90 |
+| 30,000 | 177.12 (cap) | 177.12 (cap) | 300.00 | 4,737.01 |
+| 80,000 | 177.12 (cap) | 177.12 (cap) | 800.00 | 22,917.68 |
 
-> **Warning — PAYE calculator bug:** The `_sars_tax_formula` function accumulates `base_tax` for every band it visits rather than applying it once for the single matching band. This causes PAYE to be significantly over-calculated for employees whose annual taxable income exceeds R 237,100 (approximately R 19,758/month). At gross R 80,000/month the system calculates R 78,911/month PAYE (≈ 99 % of gross) when the correct SARS figure is approximately R 22,875/month. See Known Issues.
+*Derivation for ZAR 30,000/month: annual taxable = (30,000 − 177.12) × 12 ≈ 357,875; falls in band 237,101–370,500 (base tax 42,678 + 120,775 × 26 % = 73,979); minus rebate 17,235 = 56,744; ÷ 12 = 4,737/month.*
 
 ## Salary Structure
 
@@ -100,6 +100,3 @@ Verified via `payroll_africa.api.calculate_deductions("South Africa", gross, bas
 - [South Africa PAYE Remittance](../reports/south-africa-paye-remittance.md)
 - [South Africa UIF Remittance](../reports/south-africa-uif-remittance.md)
 
-## Known Issues
-
-**PAYE over-calculation (`_sars_tax_formula` bug):** The calculator iterates all PAYE bands and adds each band's `base_tax` field to a running total. The standard SARS formula is: *tax = base\_tax\_for\_your\_band + (income − lower\_limit\_of\_your\_band) × marginal\_rate*. The `base_tax` value should be applied **once** for the band the income falls in, not accumulated across all bands below it. As a result, every employee with monthly taxable income above ≈ R 19,758 (annual R 237,100) has PAYE overcalculated by a compounding factor that grows with each additional band traversed. Source file: `calculators/south_africa.py`, function `_sars_tax_formula`.

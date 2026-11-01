@@ -15,7 +15,7 @@ Niger is supported by the `NigerCalculator` using the CFA Franc (XOF). The calcu
 | AMO Health Employer | Employer | Gross pay (capped) | 4.5% (configurable) | `amo_employer_rate` |
 | PIT | Employee | Gross − CNSS employee − AMO employee | Progressive 0–35% monthly bands | `pit_bands`, `pit_threshold` |
 
-**CNSS ceiling:** Live site value is 320,000 XOF/month (= 8 × 40,000 minimum wage), verified from `calculate_deductions` output. `setup.py:3906` sets `cnss_ceiling = 500,000`. The DocType JSON default is 500,000. The live site's 320,000 value indicates manual configuration after initial setup.
+**CNSS ceiling:** 320,000 XOF/month (= 8 × SMIG 40,000). Both setup.py and the DocType JSON default to 320,000. `_get_contribution_base()` reads `cnss_ceiling` directly.
 
 **PIT threshold:** 25,000 XOF/month.
 
@@ -30,14 +30,14 @@ Niger is supported by the `NigerCalculator` using the CFA Franc (XOF). The calcu
 | Effective From | `effective_from` | Date | 2025-01-01 | 2026-01-01 | Reference date. |
 | Enabled | `enabled` | Check | 1 | 1 | Enables Niger deductions. |
 | **CNSS** section | | | | | |
-| CNSS Employee Rate | `cnss_employee_rate` | Percent | 3.6 | 5.25 | Employee CNSS contribution. DocType default 3.6% is wrong; code and setup use 5.25%. |
+| CNSS Employee Rate | `cnss_employee_rate` | Percent | 5.25 | 5.25 | Employee CNSS contribution. |
 | CNSS Employer Rate | `cnss_employer_rate` | Percent | 16.4 | 16.4 | Employer CNSS contribution. |
-| CNSS Ceiling (XOF) | `cnss_ceiling` | Currency | 500,000 | 500,000 | Monthly gross ceiling for CNSS. Live site has 320,000 (manually set). |
-| Monthly Minimum Wage (XOF) | `minimum_wage` | Currency | 40,000 | 40,000 | Reference minimum wage. |
-| AMO Employee Rate | `amo_employee_rate` | Percent | 5 | 2.5 | AMO employee contribution. DocType default 5% differs from setup (2.5%). |
-| AMO Employer Rate | `amo_employer_rate` | Percent | 5 | 4.5 | AMO employer contribution. DocType default 5% differs from setup (4.5%). |
+| CNSS Ceiling (XOF) | `cnss_ceiling` | Currency | 320,000 | 320,000 | Monthly gross ceiling for CNSS/AMO (= 8 × SMIG). |
+| Monthly Minimum Wage (XOF) | `minimum_wage` | Currency | 40,000 | 40,000 | Reference minimum wage (SMIG). |
+| AMO Employee Rate | `amo_employee_rate` | Percent | 2.5 | 2.5 | AMO employee contribution. |
+| AMO Employer Rate | `amo_employer_rate` | Percent | 4.5 | 4.5 | AMO employer contribution. |
 | **PIT** section | | | | | |
-| Tax-Free Threshold (XOF) | `pit_threshold` | Currency | 0 | 25,000 | Monthly PIT-free threshold. DocType default 0 differs from setup (25,000). |
+| Tax-Free Threshold (XOF) | `pit_threshold` | Currency | 25,000 | 25,000 | Monthly PIT-free threshold. |
 | **Niger Tax Bands** section | | | | | |
 | Niger Tax Bands | `pit_bands` | Table | — | — | Child table (`Niger PIT Band`) with monthly ITS bands. |
 
@@ -67,7 +67,7 @@ Niger is supported by the `NigerCalculator` using the CFA Franc (XOF). The calcu
 
 ## Worked examples
 
-Settings: `cnss_employee_rate=5.25`, `cnss_employer_rate=16.4`, `cnss_ceiling=320,000` (live), `amo_employee_rate=2.5`, `amo_employer_rate=4.5`, `pit_threshold=25,000`.
+Settings: `cnss_employee_rate=5.25`, `cnss_employer_rate=16.4`, `cnss_ceiling=320,000`, `amo_employee_rate=2.5`, `amo_employer_rate=4.5`, `pit_threshold=25,000`.
 
 ### Example 1 — XOF 80,000 gross
 
@@ -97,7 +97,7 @@ PIT: Taxable = 80,000 − 4,200 − 2,000 = 73,800. (50,000−25,000)×2% + (73,
 
 ### Example 3 — XOF 600,000 gross (above CNSS ceiling)
 
-CNSS ceiling = 320,000 XOF (live value).
+CNSS ceiling = 320,000 XOF (= 8 × SMIG 40,000).
 
 | Component | Amount (XOF) | Party |
 |---|---|---|
@@ -133,13 +133,7 @@ CNSS ceiling = 320,000 XOF (live value).
 
 ## Edge cases and known limitations
 
-1. **Employer CNSS rate mismatch in module docstring** (`calculators/niger.py:4`): Docstring states "CNSS Pension: Employer 8.5%" but the code default is `cnss_employer_rate or 16.4` (16.4%). `setup.py:3905` confirms 16.4%. The docstring is incorrect.
-
-2. **DocType JSON defaults for employee rate and AMO** (`niger_payroll_settings.json`): The JSON file has `cnss_employee_rate` default 3.6% (should be 5.25%), `amo_employee_rate` default 5% (should be 2.5%), `amo_employer_rate` default 5% (should be 4.5%), `pit_threshold` default 0 (should be 25,000). All these differ from `setup.py` and from the code's hard-coded fallbacks.
-
-3. **CNSS ceiling discrepancy**: `setup.py` sets `cnss_ceiling = 500,000` but the live site has 320,000 XOF (= 8 × 40,000 minimum wage). The module docstring says "Contribution ceiling: XOF 8× minimum wage" which at 40,000 SMIG gives 320,000. It appears the live site was manually corrected to reflect this formula, but `setup.py` does not apply the formula.
-
-4. **AMO ceiling not in settings form**: The AMO contributions use the CNSS ceiling (`cnss_ceiling`) as their cap. There is no separate `amo_ceiling` field in Niger Payroll Settings.
+1. **AMO ceiling not in settings form**: The AMO contributions use the CNSS ceiling (`cnss_ceiling`) as their cap. There is no separate `amo_ceiling` field in Niger Payroll Settings.
 
 ## Related pages
 

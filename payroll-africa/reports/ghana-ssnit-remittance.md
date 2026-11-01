@@ -9,8 +9,6 @@ The **Ghana SSNIT Remittance** report consolidates employee SSNIT (5.5%), employ
 
 Registered under the **Payroll Africa** module at `payroll_africa/payroll_africa/payroll_africa/report/ghana_ssnit_remittance/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** No JavaScript filter file is defined for this report. It runs across all companies and dates unless filters are supplied programmatically via the Frappe report API or the **Edit Filter** option.
-
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |
@@ -25,7 +23,7 @@ Registered under the **Payroll Africa** module at `payroll_africa/payroll_africa
 |--------|-----------|------|-------------|
 | Employee | `employee` | Link → Employee | Employee document ID. |
 | Employee Name | `employee_name` | Data | Name from the salary slip. |
-| Basic Pay | `basic_pay` | Currency | `ss.basic_pay` from the salary slip header. |
+| Basic Pay | `basic_pay` | Currency | The `Basic Salary` earnings component amount, fetched via `fetch_component_amounts`. |
 | Total SSNIT | `total_ssnit` | Currency | Sum of SSNIT Employee + SSNIT Employer + Tier 2 Employer, calculated in Python. |
 | SSNIT Employee | `ssnit_employee` | Currency | Employee SSNIT at 5.5% of basic pay. |
 | SSNIT Employer | `ssnit_employer` | Currency | Employer SSNIT at 13% of basic pay. |

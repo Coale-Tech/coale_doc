@@ -27,8 +27,10 @@ deduction/employer-contribution rows written back to the slip
 
 Income tax is handled in one of two ways:
 
-- **HRMS Income Tax Slab.** For Kenya, Tanzania, Rwanda, Burundi, Zambia, Malawi, DR Congo, Nigeria, Mozambique and Angola the calculator returns no income-tax amount. Income tax comes from a salary component with `variable_based_on_taxable_salary = 1` and the Income Tax Slab on the Salary Structure Assignment. Statutory contributions that are tax-deductible are created with `exempted_from_income_tax = 1`, so HRMS subtracts them from taxable income first.
-- **Calculator.** All other countries' calculators return the income-tax component themselves (`PIT`, `PAYE`, `IRSA`, `ITS` and so on, listed below). Many of these countries also get an Income Tax Slab and a `variable_based_on_taxable_salary` tax component from `setup.py`. When the slip already has a row for that component, `_set_component_amount` in `engine/salary_slip.py` overwrites its amount with the calculator's figure.
+- **Calculator.** Most countries' calculators compute income tax themselves and return it as `PAYE`, `PIT`, `IRSA`, `ITS`, or a country-suffixed variant. `_set_component_amount` in `engine/salary_slip.py` sets the amount on the matching row.
+- **HRMS Income Tax Slab.** For Zambia, Malawi, Tanzania, Rwanda, Burundi, Nigeria, Mozambique and Angola the calculator returns no income-tax amount. Income tax comes from a salary component with `variable_based_on_taxable_salary = 1` and the Income Tax Slab on the Salary Structure Assignment. Statutory contributions that are tax-deductible are created with `exempted_from_income_tax = 1`, so HRMS subtracts them from taxable income first.
+
+> **Error handling:** if a calculator raises an exception, the engine logs it to **Error Log** (title `Payroll Africa: calculator failed for <country>`) and re-raises a `frappe.ValidationError` naming the country. The Salary Slip save will fail visibly — errors are never swallowed silently.
 
 ## Supported countries
 
@@ -38,11 +40,11 @@ The 54 countries come from `COUNTRY_MAP` in `payroll_africa/engine/registry.py`.
 
 | Country | Currency | Components |
 |---------|----------|------------|
-| [Kenya](countries/kenya.md) | KES | NSSF Employee, NSSF Employer, SHIF, Housing Levy, Employer Housing Levy, NITA (PAYE via slab) |
+| [Kenya](countries/kenya.md) | KES | NSSF Employee, NSSF Employer, SHIF, Housing Levy, Employer Housing Levy, NITA, PAYE |
 | [Uganda](countries/uganda.md) | UGX | PAYE UG, NSSF Employee UG, NSSF Employer UG, LST |
-| [Tanzania](countries/tanzania.md) | TZS | NSSF Employee TZ, NSSF Employer TZ, SDL, WCF (PAYE via slab) |
-| [Rwanda](countries/rwanda.md) | RWF | Pension Employee/Employer RW, Maternity Employee/Employer RW, CBHI RW, Occupational Hazards RW (PAYE via slab) |
-| [Burundi](countries/burundi.md) | BIF | INSS Employee/Employer BI, Health Insurance Employee/Employer BI, Training Fund Employee/Employer BI, Work Injury BI (PAYE via slab) |
+| [Tanzania](countries/tanzania.md) | TZS | NSSF Employee TZ, NSSF Employer TZ, SDL, WCF, PAYE TZ |
+| [Rwanda](countries/rwanda.md) | RWF | Pension Employee/Employer RW, Maternity Employee/Employer RW, CBHI RW, Occupational Hazards RW, PAYE RW |
+| [Burundi](countries/burundi.md) | BIF | INSS Employee/Employer BI, Health Insurance Employee/Employer BI, Training Fund Employee/Employer BI, Work Injury BI, PAYE BI |
 | [Ethiopia](countries/ethiopia.md) | ETB | PIT, Pension Employee, Pension Employer |
 | [Djibouti](countries/djibouti.md) | DJF | PIT, CNSS Employee, CNSS Employer |
 | [Eritrea](countries/eritrea.md) | ERN | PIT, NICE Employee, NICE Employer |
@@ -101,7 +103,7 @@ The 54 countries come from `COUNTRY_MAP` in `payroll_africa/engine/registry.py`.
 
 | Country | Currency | Components |
 |---------|----------|------------|
-| [DR Congo](countries/drc.md) | CDF | INSS Pension Employee/Employer CD, INSS Family Benefits CD, INSS Occupational Risks CD, INPP CD, ONEM CD (income tax via slab) |
+| [DR Congo](countries/drc.md) | CDF | INSS Pension Employee/Employer CD, INSS Family Benefits CD, INSS Occupational Risks CD, INPP CD, ONEM CD, PAYE CD |
 | [Cameroon](countries/cameroon.md) | — | PIT, CNPS Pension Employee/Employer, CNPS Family Allowances, CFC Housing Employee/Employer, FNE Employment Fund, CRTV Royalty, Taxe Communale, Work Injury Insurance |
 | [Gabon](countries/gabon.md) | — | PIT, CNSS Employee/Employer |
 | [Congo](countries/congo.md) | — | PIT, CNSS Employee/Employer, CAMU Health Employer |

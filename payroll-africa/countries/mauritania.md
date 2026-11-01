@@ -38,8 +38,8 @@ The ceiling is `cnss_ceiling or 15000` (`mauritania.py:18`).
 | CNSS | CNSS Ceiling (MRU) | `cnss_ceiling` | Currency | 15,000 | 15,000 | Yes |
 | CNSS | CNAM Health Employee Rate | `cnam_employee_rate` | Percent | 4 | 4 | Yes |
 | CNSS | CNAM Health Employer Rate | `cnam_employer_rate` | Percent | 5 | 5 | Yes |
-| PIT | Tax-Free Threshold (MRU) | `tax_free_threshold` | Currency | 0 | 72,000 | No |
-| Mauritania Tax Bands | Mauritania Tax Bands | `pit_bands` | Table (Mauritania PIT Band) | — | 4 rows | No |
+| PIT | Tax-Free Threshold (MRU) | `tax_free_threshold` | Currency | 72,000 | 72,000 | Yes |
+| Mauritania Tax Bands | Mauritania Tax Bands | `pit_bands` | Table (Mauritania PIT Band) | — | 4 rows | Yes |
 
 No field has a description. The band table's Currency columns have no currency option, so the grid shows the site default currency symbol (`Sh` on this site) instead of MRU.
 
@@ -52,7 +52,7 @@ No field has a description. The band table's Currency columns have no currency o
 | 108,001 | 252,000 | 25 |
 | 252,001 | 0 | 40 |
 
-The table matches the code but is not read. Editing it, or `tax_free_threshold`, has no effect.
+The table matches the hardcoded brackets and is the primary source: the calculator reads it first and falls back to the hardcoded brackets when the table is empty. Editing `tax_free_threshold` adjusts the annual threshold used in the fallback path.
 
 ## How income tax is computed
 
@@ -103,7 +103,7 @@ At slip time, `apply_regional_deductions` overwrites the matching deduction rows
 
 ## Edge cases and known limitations
 
-1. **The band table and threshold are ignored.** `pit_bands` and `tax_free_threshold` are never read. The DocType default for `tax_free_threshold` is 0, while `setup.py` seeds 72,000. Neither value is used.
+1. **Band table.** `pit_bands` is read and takes priority. The hardcoded brackets are used only when the table is empty. `tax_free_threshold` sets the annual floor used in the fallback path.
 2. **CNAM is uncapped.** `mauritania.py:26-27` uses `gross`, while CNSS is capped. This matches the code comment "CNAM Health (uncapped)".
 3. **Zero PIT.** When PIT is 0, no `PIT` key is returned, so the structure's `PIT` row keeps whatever HRMS computed.
    > **Unverified:** that HRMS value on a real slip.

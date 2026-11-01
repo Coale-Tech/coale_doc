@@ -15,7 +15,7 @@ Benin is supported by the `BeninCalculator` using the CFA Franc (XOF). The calcu
 | AMO Health Employer | Employer | Gross pay | 0% (default; effectively disabled) | `amo_employer_rate` |
 | PIT (ITS) | Employee | Gross − CNSS employee − AMO employee | Progressive 0–40% monthly bands | `pit_bands`, `pit_threshold` |
 
-**CNSS contribution base:** `_get_contribution_base()` returns `gross` unconditionally — no ceiling is applied. `setup.py:4032` sets `cnss_ceiling = 0`; the code ignores `cnss_ceiling` in the contribution calculation.
+**CNSS contribution base:** `_get_contribution_base()` reads `cnss_ceiling`: when > 0, gross is capped at that value; when 0 (the default), contributions apply to the full gross pay. `setup.py:4032` sets `cnss_ceiling = 0` (uncapped).
 
 **AMO:** The `amo_employee_rate` and `amo_employer_rate` settings default to 0 in both setup.py and the DocType JSON (after setup runs). The AMO components appear on salary slips with amount 0.00.
 
@@ -34,13 +34,12 @@ Benin is supported by the `BeninCalculator` using the CFA Franc (XOF). The calcu
 | **CNSS** section | | | | | |
 | CNSS Employee Rate | `cnss_employee_rate` | Percent | 3.6 | 3.6 | Employee CNSS pension contribution. |
 | CNSS Employer Rate | `cnss_employer_rate` | Percent | 15.4 | 15.4 | Employer CNSS pension contribution. |
-| CNSS Ceiling (XOF) | `cnss_ceiling` | Currency | 500,000 | 0 (uncapped) | Ceiling field. Setup sets 0; code ignores it entirely. |
+| CNSS Ceiling (XOF) | `cnss_ceiling` | Currency | 0 | 0 (uncapped) | When > 0, caps CNSS/AMO contributions. Default 0 means no ceiling. |
 | Monthly Minimum Wage (XOF) | `minimum_wage` | Currency | 52,000 | 52,000 | Reference minimum wage (SMIG). |
-| AMO Employee Rate | `amo_employee_rate` | Percent | 3.5 | 0 | AMO employee rate. DocType default 3.5% differs from setup (0). |
-| AMO Employer Rate | `amo_employer_rate` | Percent | 3.5 | 0 | AMO employer rate. DocType default 3.5% differs from setup (0). |
+| AMO Employee Rate | `amo_employee_rate` | Percent | 0 | 0 | AMO employee rate. Default 0 — AMO is disabled unless a non-zero rate is configured. |
+| AMO Employer Rate | `amo_employer_rate` | Percent | 0 | 0 | AMO employer rate. Default 0. |
 | **PIT** section | | | | | |
-| Tax-Free Threshold (XOF) | `pit_threshold` | Currency | 0 | 60,000 | Monthly ITS-free threshold. DocType default 0 differs from setup (60,000). |
-| **Benin Tax Bands** section | | | | | |
+| Tax-Free Threshold (XOF) | `pit_threshold` | Currency | 60,000 | 60,000 | Monthly ITS-free threshold. |
 | Benin Tax Bands | `pit_bands` | Table | — | — | Child table (`Benin PIT Band`) with monthly ITS bands. |
 
 ### Seeded PIT band rows
@@ -131,18 +130,6 @@ ITS: Taxable = 578,400. (150K−60K)×10% + (250K−150K)×15% + (500K−250K)×
 |---|---|
 | Benin PIT Return | [benin-pit-return](../reports/benin-pit-return.md) |
 | Benin CNSS Remittance | [benin-cnss-remittance](../reports/benin-cnss-remittance.md) |
-
-## Edge cases and known limitations
-
-1. **CNSS employer rate in module docstring is wrong** (`calculators/benin.py:4`): Docstring states "CNSS Pension: Employer 6.4%" but code default is `or 15.4` (15.4%) and setup.py sets 15.4%. The docstring is incorrect by a factor of more than 2.
-
-2. **AMO described as present but coded as zero** (`calculators/benin.py:5`): Docstring claims "AMO Health: Employee 2%, Employer 4%" but the code defaults to 0%/0% (`or 0`), setup sets 0%/0%, and AMO components are not created by setup. The AMO rows do appear on salary slips with amount 0.00, creating visual noise.
-
-3. **DocType JSON AMO defaults are non-zero** (`benin_payroll_settings.json`): `amo_employee_rate` default 3.5%, `amo_employer_rate` default 3.5% — these differ from setup.py (0%/0%) and code defaults (0%). If a fresh install uses only the DocType JSON defaults without running setup, AMO will be active at 3.5%.
-
-4. **CNSS ceiling field exists but is ignored**: `cnss_ceiling` appears in the settings form (DocType JSON default 500,000). `setup.py` sets it to 0. The code (`_get_contribution_base`) never reads `cnss_ceiling` and always returns uncapped gross. The field has no effect.
-
-5. **`pit_threshold` DocType default is 0**: If setup does not run, the tax-free threshold is 0 and ITS applies from the first XOF. Setup.py sets 60,000 as intended.
 
 ## Related pages
 

@@ -31,7 +31,7 @@ Morocco uses the Moroccan Dirham (MAD). The calculator implements the two main s
 | Annual Exemption | `annual_exemption` | Currency | 40,000 | Annual tax exemption amount (MAD) |
 | Number of Dependents | `number_of_dependents` | Int | 0 | Dependents for family-allowance reduction |
 | Max Dependents for Allowance | `max_dependents_for_allowance` | Int | 6 | Maximum dependents eligible for allowance |
-| Dependent Allowance | `dependent_allowance` | Currency | 500 | Annual family-allowance per dependent (MAD) — **see edge case** |
+| Dependent Allowance | `dependent_allowance` | Currency | 600 | Annual family-allowance per dependent (MAD). LF 50-25 (2026) rate. |
 | IR Bands | `ir_bands` | Table → Morocco PAYE Band | (see below) | Progressive IR brackets (annual MAD) |
 
 ### IR Bands child table — seeded rows
@@ -61,7 +61,7 @@ The Income Tax Slab **Morocco IR 2025** (currency MAD) is also created by `setup
 
 ## Worked examples
 
-All examples use default settings as seeded by `setup.py`: `cnss_ceiling=6,000`, rates as above, `annual_exemption=40,000`, `professional_deduction_ceiling=2,500`, `number_of_dependents=0`, `dependent_allowance=600` (2026 rate set by setup.py). No salary slips exist for Morocco; figures from manual calculation.
+All examples use default settings: `cnss_ceiling = 6,000`, rates as above, `annual_exemption = 40,000`, `professional_deduction_ceiling = 2,500`, `number_of_dependents = 0`, `dependent_allowance = 600`. No salary slips exist for Morocco; figures from manual calculation.
 
 ### Example 1 — MAD 5,000 gross
 
@@ -95,7 +95,7 @@ All examples use default settings as seeded by `setup.py`: `cnss_ceiling=6,000`,
 | monthly_exemption | 40,000 ÷ 12 | 3,333.33 |
 | taxable_monthly | 14,392.20 − 2,500 − 3,333.33 | 8,558.87 |
 | taxable_annual | 8,558.87 × 12 | 102,706.44 |
-| IR annual (102,706): 0–40k=0, 40–60k×10%=2,000, 60–80k×20%=4,000, 80–100k×30%=6,000, 100–102.706k×34%=920 | total = 12,920 ÷ 12 | **1,076.67** |
+| IR annual (102,706): 0–40k=0, 40–60k×10%=2,000, 60–80k×20%=4,000, 80–100k×30%=6,000, 100–102.706k×34%=920 = 12,920 ÷ 12 | | **1,076.67** |
 
 ### Example 3 — MAD 30,000 gross
 
@@ -106,7 +106,7 @@ All examples use default settings as seeded by `setup.py`: `cnss_ceiling=6,000`,
 | net_after_cnss | 30,000 − 946.80 | 29,053.20 |
 | prof_deduction | min(29,053.20 × 20 %, 2,500) | 2,500.00 |
 | taxable_annual | (29,053.20 − 2,500 − 3,333.33) × 12 | 278,638.44 |
-| IR annual: 0–40k=0, 40–60k=2,000, 60–80k=4,000, 80–100k=6,000, 100–180k×34%=27,200, 180–278.638k×37%=36,496 | total = 75,696 ÷ 12 | **6,308.00** |
+| IR annual: 0–40k=0, 40–60k=2,000, 60–80k=4,000, 80–100k=6,000, 100–180k×34%=27,200, 180–278.638k×37%=36,496 = 75,696 ÷ 12 | | **6,308.00** |
 
 ## Salary structure and components created by setup
 
@@ -128,13 +128,11 @@ All examples use default settings as seeded by `setup.py`: `cnss_ceiling=6,000`,
 
 ## Edge cases and known limitations
 
-1. **`dependent_allowance` default vs. seeded value** — The DocType JSON (`morocco_payroll_settings.json:155`) has `default: "500"` (MAD 500/dependent/year), but `setup.py:2273` seeds the record at **MAD 600** with comment `# LF 50-25 (2026)`. The calculator fallback (`settings.dependent_allowance or 600`) also uses 600. A DocType-default-only install (without running `setup_morocco()`) will apply MAD 500 instead of MAD 600.
+1. **`_apply_ir_bands` docstring vs. actual hardcoded bands** — `calculators/morocco.py:129` documents the band boundary as "100,001–**150,000**: 34 %" and "Over **150,000**: 37 %", but the actual `_ir_hardcoded` function (line 163) and the seeded table both use **180,000** as the boundary. The docstring is wrong; the table and hardcoded code are consistent.
 
-2. **`_apply_ir_bands` docstring vs. actual hardcoded bands** — `calculators/morocco.py:129` documents the band boundary as "100,001–**150,000**: 34 %" and "Over **150,000**: 37 %", but the actual `_ir_hardcoded` function (line 163) and the seeded table both use **180,000** as the boundary. The docstring is wrong; the table and hardcoded code are consistent.
+2. **Professional deduction ceiling is monthly** — `professional_deduction_ceiling` (default MAD 2,500) is a **monthly** cap; the DocType description says "Monthly cap on professional expense deduction (MAD)" which is correct. Do not enter the annual amount (MAD 30,000) in this field.
 
-3. **Professional deduction ceiling is monthly** — `professional_deduction_ceiling` (default MAD 2,500) is a **monthly** cap; the DocType description says "Monthly cap on professional expense deduction (MAD)" which is correct. Do not enter the annual amount (MAD 30,000) in this field.
-
-4. **No Morocco employees on site** — No salary slips exist. All figures are from manual calculation.
+3. **No Morocco employees on site** — No salary slips exist. All figures are from manual calculation.
 
 ## Related pages
 

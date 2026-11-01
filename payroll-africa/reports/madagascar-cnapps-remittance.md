@@ -7,9 +7,7 @@ The **Madagascar CNaPS Remittance** report lists social contribution components 
 
 ## Registration
 
-Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/madagascar_cnapps_remittance/`. Also present in the legacy directory; module-level copy is registered. Script Report. Roles: **HR User**, **HR Manager**.
-
-> **Note:** No JavaScript filter file is defined.
+Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/madagascar_cnaps_remittance/` (single `p` — CNaPS). A legacy directory `madagascar_cnapps_remittance/` (double `p`) also exists but is not the live registered module. Script Report. Roles: **HR User**, **HR Manager**.
 
 ## Filters
 

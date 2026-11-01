@@ -49,10 +49,28 @@ class BaseCalculator:
 ### Rules
 
 - **Keys** are the exact `Salary Component` names as they appear in the database (case-sensitive). If a component does not exist, `_set_component_amount` will log an error and skip it.
-- **`amount`** is in the company's local currency. Use `flt(value, 2)` for rounding within the calculator.
+- **`amount`** is in the company's local currency. Use `round(flt(value), 2)` for rounding within the calculator. **Do not** use `flt(value, 2)` — that calls `frappe.utils.rounded()` which requires a live database context and raises `AttributeError` in unit tests.
 - **`is_employer_only`**: when `True`, the amount increases the cost-to-company but is not deducted from the employee's net pay. The engine routes such rows to `employer_contributions` (or `deductions` with `statistical_component=1` if the table is absent).
-- PAYE (income tax) is **not** included in `compute()` output; it is handled by HRMS via the Income Tax Slab linked to the Salary Structure Assignment.
+- **PAYE handling** — some calculators return PAYE in `compute()` (see below); others leave it to the HRMS Income Tax Slab. Both approaches are valid; they must not be mixed for the same country.
 - Return an empty `{}` if no statutory deductions apply (e.g. the salary slip covers a period before the law was effective, or the gross pay is zero and all formulas yield zero).
+
+## PAYE handling
+
+Two patterns are used across the 54 countries:
+
+| Pattern | Who computes PAYE | Countries |
+|---|---|---|
+| **Calculator-owned PAYE** | The `compute()` method returns `"PAYE"` (or e.g. `"PAYE UG"`) in its output dict. The engine writes this value to the salary slip and it overrides whatever the HRMS Income Tax Slab calculated. | Kenya, Uganda, Botswana, Eswatini, Ghana, Lesotho, Liberia, Mauritius, Namibia, Seychelles, Sierra Leone, South Africa, Zimbabwe |
+| **HRMS-delegated PAYE** | `compute()` does **not** include a PAYE key. HRMS computes income tax via the Income Tax Slab linked to the Salary Structure Assignment. | Tanzania, Rwanda, Burundi, and all other countries not in the left column |
+
+When a calculator returns PAYE, NSSF/social contributions that are exempt from income tax should be computed first and passed as `allowable_deductions` to the tax function, so the taxable base is reduced correctly:
+
+```python
+# Pattern used by Kenya, Uganda, and similar calculators
+allowable = nssf_employee + shif + housing_levy
+paye = self._compute_paye(gross, allowable)
+results["PAYE"] = {"amount": paye, "is_employer_only": False}
+```
 
 ## Example: Kenya
 
@@ -62,22 +80,29 @@ class KenyaCalculator(BaseCalculator):
         gross = self.get_gross_pay(salary_slip)
         results = {}
 
+        # 1. NSSF Employee (exempt from income tax)
         nssf = self._compute_nssf(gross)
         results["NSSF Employee"] = {"amount": nssf["employee"], "is_employer_only": False}
 
+        # 2. SHIF (exempt from income tax)
         shif_rate = flt(self.settings.shif_rate) / 100
         shif_min  = flt(self.settings.shif_minimum)
         shif = max(gross * shif_rate, shif_min) if gross > 0 else 0
         results["SHIF"] = {"amount": shif, "is_employer_only": False}
 
+        # 3. Housing Levy employee portion (exempt from income tax per 2025 rules)
         emp_ahl = gross * (flt(self.settings.ahl_employee_rate) / 100)
         results["Housing Levy"] = {"amount": emp_ahl, "is_employer_only": False}
 
-        results["NSSF Employer"] = {"amount": nssf["employer"], "is_employer_only": True}
+        # 4. PAYE — computed from monthly progressive bands; personal relief is a credit
+        allowable = nssf["employee"] + shif + emp_ahl
+        paye = self._compute_paye(gross, allowable)
+        results["PAYE"] = {"amount": paye, "is_employer_only": False}
 
+        # Employer-only components
+        results["NSSF Employer"] = {"amount": nssf["employer"], "is_employer_only": True}
         empr_ahl = gross * (flt(self.settings.ahl_employer_rate) / 100)
         results["Employer Housing Levy"] = {"amount": empr_ahl, "is_employer_only": True}
-
         nita = flt(self.settings.nita_amount)
         if nita > 0:
             results["NITA"] = {"amount": nita, "is_employer_only": True}
@@ -85,18 +110,22 @@ class KenyaCalculator(BaseCalculator):
         return results
 ```
 
-For Kenya at KES 50,000 gross (2025 rates, NSSF Year 4):
+For Kenya at KES 150,000 gross (2025/2026 rates — NSSF Year 4, SHIF 2.75%, AHL 1.5%, KRA monthly bands, personal relief KES 2,400/month):
 
 | Component | Amount (KES) | Employee? |
 |---|---|---|
-| NSSF Employee | 3,000.00 | Yes (employee) |
-| SHIF | 1,375.00 | Yes (employee) |
-| Housing Levy | 750.00 | Yes (employee) |
+| NSSF Employee | 6,480.00 | Yes (employee) |
+| SHIF | 4,125.00 | Yes (employee) |
+| Housing Levy | 2,250.00 | Yes (employee) |
+| PAYE | 33,526.85 | Yes (employee) |
 | NSSF Employer | 6,480.00 | Employer only |
-| Employer Housing Levy | 750.00 | Employer only |
+| Employer Housing Levy | 2,250.00 | Employer only |
 | NITA | 50.00 | Employer only |
-| **Employee total** | **5,125.00** | |
-| **Employer total** | **7,280.00** | |
+| **Employee total** | **46,381.85** | |
+| **Employer total** | **8,780.00** | |
+| **Net pay** | **103,618.15** | |
+
+Taxable income = 150,000 − 12,855 (NSSF 6,480 + SHIF 4,125 + Housing Levy 2,250) = **137,145 KES/month**.
 
 ## Helper methods
 

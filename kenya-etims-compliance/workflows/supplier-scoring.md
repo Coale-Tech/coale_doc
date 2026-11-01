@@ -52,20 +52,14 @@ The total is capped at 100 and mapped to a status:
 
 Example: a new supplier with no invoices, no payments, PIN not verified and not registered scores 0 + 0 + 12 + 10 + 5 = 27, which gives **Non-Compliant**. The transmission component is `round(50 × 0.25)` = `round(12.5)`, which Python rounds half-to-even to 12.
 
-## Known defect: the job fails
+## Field name fix
 
-`calculate_supplier_scores` asks for the field `custom_etims_registered`. No such field exists on the Supplier; the real field is `custom_registered_in_etims`. Running the function on the documentation site raises:
+`calculate_supplier_scores` reads the Supplier field `custom_registered_in_etims`. Earlier builds asked for a field named `custom_etims_registered`, which does not exist, so the weekly run aborted with `OperationalError (1054, "Unknown column 'custom_etims_registered' in 'SELECT'")` before writing any supplier and every Supplier stayed at **Unknown**, 0 and 0%. The fix is in the app's `main` branch (commit `613c2cc`); run `bench migrate` after updating. If suppliers still show `Unknown` after the next weekly run, check **Scheduled Job Log** for the job.
 
-```
-OperationalError (1054, "Unknown column 'custom_etims_registered' in 'SELECT'")
-```
+Two effects remain by design of the current code:
 
-The whole run aborts before the first supplier is written. On this site the Scheduled Job Type for the task has `last_execution` empty. Every Supplier therefore keeps the default **Unknown**, 0 and 0%. The [eTIMS Supplier Compliance](../reports/etims-supplier-compliance.md) report and any filter on **eTIMS Compliance Status** show the same values.
-
-Two further effects follow from code once the column name is fixed:
-
-- The eTIMS-registered component would read the correct flag, which you set by hand.
-- The weekly [PIN re-verification job](./supplier-pin-verification.md#background-job-weekly-pin-re-verification) resets **KRA PIN Verified** to 0, so the PIN component would almost always be 0.
+- The eTIMS-registered component reads the flag you set by hand on the Supplier.
+- The weekly [PIN re-verification job](./supplier-pin-verification.md#background-job-weekly-pin-re-verification) resets **KRA PIN Verified** to 0, so the PIN component is almost always 0.
 
 ## How to verify
 
@@ -76,7 +70,7 @@ Two further effects follow from code once the column name is fixed:
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Every supplier shows `Unknown` / 0 | The job fails on the unknown column `custom_etims_registered` | Code fix in `supplier_scoring.py`: use `custom_registered_in_etims`. |
+| Every supplier shows `Unknown` / 0 | The app is older than commit `613c2cc` (job aborts on the unknown column `custom_etims_registered`) | Update the app and run `bench migrate`. |
 | A supplier is never scored | No Supplier Pin, or the supplier is disabled, or it falls outside the 200-supplier limit | Set the PIN. With more than 200 suppliers, some may be skipped each week, because the query has no ordering. |
 | Transmission Rate stays 0% for a supplier with invoices | Reconciliation has not matched any of its invoices (**KRA Match Status** `Pending`/`Not in KRA`) | See [KRA Purchase Pull](./kra-purchase-pull.md). |
 

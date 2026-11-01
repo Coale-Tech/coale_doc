@@ -3,7 +3,7 @@ title: Liberia
 order: 280
 ---
 
-Liberia uses the Liberian dollar (LRD). `LiberiaCalculator` (`calculators/liberia.py`) computes NASSCorp social security (employee and employer) and PAYE income tax. NASSCorp is charged on uncapped gross on this site, because the seeded `nasscorp_ceiling` is 0. PAYE is worked out on annualised taxable pay using three hardcoded brackets (5 / 15 / 25%) above an LRD 70,000 threshold. The rates differ between the docstring, the DocType defaults and the code; see the edge cases below. No employees on this site have `payroll_country` = Liberia, so the examples come from `payroll_africa.api.calculate_deductions`.
+Liberia uses the Liberian dollar (LRD). `LiberiaCalculator` (`calculators/liberia.py`) computes NASSCorp social security (employee and employer) and PAYE income tax. NASSCorp is charged on uncapped gross on this site, because the seeded `nasscorp_ceiling` is 0. PAYE is worked out on annualised taxable pay using `paye_bands` (3 bands: 5 / 15 / 25%) above an LRD 70,000 annual threshold. No employees on this site have `payroll_country` = Liberia, so the examples come from `payroll_africa.api.calculate_deductions`.
 
 ## Statutory deductions
 
@@ -23,11 +23,11 @@ Liberia uses the Liberian dollar (LRD). `LiberiaCalculator` (`calculators/liberi
 |---|---|---|---|---|---|---|
 | — | Effective From | `effective_from` | Date | 2025-01-01 | 2026-01-01 | No |
 | — | Enabled | `enabled` | Check | 1 | 1 | No |
-| PAYE | Tax-Free Threshold (LRD) | `tax_free_threshold` | Currency | 0 | 70,000 | No |
-| NASSCorp | NASSCorp Employee Rate | `nasscorp_employee_rate` | Percent | 3 | 4 | Yes |
-| NASSCorp | NASSCorp Employer Rate | `nasscorp_employer_rate` | Percent | 4.75 | 6 | Yes |
-| NASSCorp | NASSCorp Ceiling (LRD) | `nasscorp_ceiling` | Currency | 500,000 | 0 | Yes (0 = no cap) |
-| Liberia Tax Bands | Liberia Tax Bands | `paye_bands` | Table (Liberia PAYE Band) | — | 4 rows | No |
+| PAYE | Tax-Free Threshold (LRD) | `tax_free_threshold` | Currency | 70,000 | 70,000 | Yes |
+| NASSCorp | NASSCorp Employee Rate | `nasscorp_employee_rate` | Percent | 4 | 4 | Yes |
+| NASSCorp | NASSCorp Employer Rate | `nasscorp_employer_rate` | Percent | 6 | 6 | Yes |
+| NASSCorp | NASSCorp Ceiling (LRD) | `nasscorp_ceiling` | Currency | 0 | 0 | Yes (0 = no cap) |
+| Liberia Tax Bands | Liberia Tax Bands | `paye_bands` | Table (Liberia PAYE Band) | — | 4 rows | Yes |
 
 No field has a description. The band table's Currency columns have no currency option, so the grid shows the site default currency symbol (`Sh` on this site) instead of LRD.
 
@@ -40,7 +40,7 @@ No field has a description. The band table's Currency columns have no currency o
 | 200,001 | 800,000 | 15 |
 | 800,001 | 0 | 25 |
 
-The table matches the code but is not read. Editing it, or `tax_free_threshold`, has no effect.
+The table matches the hardcoded brackets and is the primary source: the calculator reads it first and falls back to the hardcoded brackets when the table is empty. Editing `tax_free_threshold` adjusts the annual threshold used in the fallback path.
 
 ## How income tax is computed
 
@@ -99,7 +99,7 @@ At slip time, `apply_regional_deductions` overwrites the matching deduction rows
 
    > **Unverified:** which set is statutory.
 2. **PAYE bands.** The `_compute_paye` docstring (`liberia.py:50-56`) lists six bands (0 / 5 / 10 / 15 / 20 / 25%). The code has a zero band plus three rated bands (5 / 15 / 25%). Expected: the docstring and the code agree. Actual: they produce different tax.
-3. **The band table and threshold are ignored.** `paye_bands` and `tax_free_threshold` are never read.
+3. **Band table.** `paye_bands` is read and takes priority. The hardcoded brackets are used only when the table is empty. `tax_free_threshold` sets the annual floor used in the fallback path.
 4. **Zero PAYE.** When PAYE is 0, no `PAYE` key is returned, so the structure's `PAYE` row keeps whatever HRMS computed.
    > **Unverified:** that HRMS value on a real slip.
 

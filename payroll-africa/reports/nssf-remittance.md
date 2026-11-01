@@ -34,20 +34,28 @@ A totals row is appended.
 
 ## How numbers are calculated
 
-The Kenya calculator applies the NSSF Tier I / Tier II graduated contribution schedule from **Kenya Payroll Settings**. The total combined rate (employee + employer) depends on the employee's gross against the Lower Earnings Limit (LEL) and Upper Earnings Limit (UEL) bands. NSSF is not deductible for PAYE purposes under the current Kenya rules.
+The Kenya calculator applies the NSSF Year 4 contribution schedule from **Kenya Payroll Settings**.
+Employee and employer each contribute 6 % of gross pay, subject to a Lower Earnings Limit (LEL)
+of KES 9,000 (capped contribution KES 540) and an Upper Earnings Limit (UEL) of KES 108,000
+(maximum additional contribution KES 5,940). Total maximum combined per employee per month is
+KES 12,960 (KES 6,480 each side). NSSF is not deductible for PAYE purposes under current Kenya rules.
 
-> **Known bug — `Unknown column 'e.nssf_no'`:** The report SQL joins `tabEmployee` on `e.nssf_no` and `e.national_id`. These columns **do not exist** in the Employee DocType on this installation — the custom fields were never migrated (`nssf_no`, `national_id` are absent from the Employee field list). Running the report raises `pymysql.err.OperationalError: (1054, "Unknown column 'e.nssf_no' in 'field list'")`. To fix this, add the missing Employee custom fields via **Customize Form → Employee** and add `nssf_no` (Data) and `national_id` (Data), or run the app's `setup_kenya()` migration to install them.
+The **NSSF No** and **National ID** columns read `e.nssf_no` and `e.national_id` from the Employee
+record via SQL JOIN. These custom fields are installed by the app during `after_install` /
+`after_migrate` (see [Salary Slip Custom Fields](../reference/salary-slip-custom-fields.md)).
+Populate the fields on each Employee record to see values in the report.
 
 ## Screenshot
 
-![NSSF Remittance showing Server Error dialog: MySQLdb.OperationalError (1054) "Unknown column 'e.nssf_no' in 'SELECT'" — source: payroll_africa (app)](../images/nssf-remittance-01-report.png)
+![NSSF Remittance showing five Kenya employees with employee and employer NSSF contributions](../images/nssf-remittance-01-report.png)
 
-Running the NSSF Remittance report raises `MySQLdb.OperationalError: (1054, "Unknown column 'e.nssf_no' in 'SELECT'")`, source identified as **payroll_africa (app)**. The report cannot produce data until the `nssf_no` and `national_id` custom fields are added to the Employee DocType (see Known bug above).
-
+The report runs against a Kenya company for February 2026, returning five employees. The **NSSF No**
+and **National ID** columns are blank in the sandbox (fields exist but are unpopulated). Employee
+and employer contributions are Sh 2,160.00 each per employee.
 
 ## Export and scheduling
 
-Use **Actions → Export** to download to Excel or CSV once the bug above is resolved.
+Use **Actions → Export** to download to Excel or CSV.
 
 ## Permissions
 
@@ -62,3 +70,4 @@ Use **Actions → Export** to download to Excel or CSV once the bug above is res
 - [SHIF Remittance](shif-remittance.md) — health insurance schedule
 - [P10 Monthly Tax Return](p10-monthly-tax-return.md) — PAYE return
 - [P9A Tax Deduction Card](p9a-tax-deduction-card.md) — annual tax card
+- [Salary Slip Custom Fields](../reference/salary-slip-custom-fields.md) — Kenya Employee fields

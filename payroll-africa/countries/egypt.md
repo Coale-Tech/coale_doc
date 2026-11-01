@@ -29,7 +29,7 @@ Egypt uses the Egyptian Pound (EGP). The calculator covers the four mandatory st
 | Social Insurance Ceiling | `social_insurance_ceiling` | Currency | 16,700 | Monthly gross cap for SI (EGP) |
 | Health Insurance Employee Rate | `health_insurance_employee_rate` | Percent | 1 | Employee health insurance rate |
 | Health Insurance Employer Rate | `health_insurance_employer_rate` | Percent | 3.25 | Employer health insurance rate |
-| Personal Exemption | `personal_exemption` | Currency | 15,000 | Annual personal tax exemption (EGP) — **see edge case below** |
+| Personal Exemption | `personal_exemption` | Currency | 20,000 | Annual personal tax exemption (EGP). Law 7/2024 rate. |
 | Number of Dependents | `number_of_dependents` | Int | 0 | Dependents for tax deduction |
 | Max Dependents | `max_dependents` | Int | 3 | Maximum dependents allowed |
 | Dependent Deduction | `dependent_deduction` | Currency | 3,000 | Annual deduction per dependent (EGP) |
@@ -63,7 +63,7 @@ The Income Tax Slab **Egypt IT 2025** (currency EGP) is also created by `setup.p
 
 ## Worked examples
 
-All examples use default settings: `personal_exemption = 20,000` (as set by `setup.py` — see edge case), `number_of_dependents = 0`, `si_ceiling = 16,700`. Calculated without a salary slip; output from `calculate_deductions("egypt", gross, gross*0.7)` reproduced by manual calculation.
+All examples use default settings: `personal_exemption = 20,000`, `number_of_dependents = 0`, `si_ceiling = 16,700`. Figures from manual calculation.
 
 ### Example 1 — EGP 5,000 gross
 
@@ -124,11 +124,9 @@ All examples use default settings: `personal_exemption = 20,000` (as set by `set
 
 ## Edge cases and known limitations
 
-1. **`personal_exemption` default mismatch** — `egypt_payroll_settings.json:108` sets the DocType default to **EGP 15,000**, but `setup.py:1963` sets the live record to **EGP 20,000** (Law 7/2024). The calculator fallback (line 60) also uses 20,000. A fresh install that runs `setup_egypt()` will have 20,000; the DocType JSON field description shows 15,000 as the stale default. **Impact**: a site that resets or re-creates the settings without running setup will use 15,000.
+1. **Martyrs Fund is hardcoded** — The 0.05 % rate is `gross * 0.0005` in `calculators/egypt.py:52`; there is no corresponding settings field to override it without modifying the source.
 
-2. **Martyrs Fund is hardcoded** — The 0.05 % rate is `gross * 0.0005` in `calculators/egypt.py:52`; there is no corresponding settings field to override it without modifying the source.
-
-3. **No employees on site** — The sample site has no Egypt employees or salary slips. All figures above are from manual calculation against the code. Run `calculate_deductions("egypt", gross, basic)` for ad-hoc verification.
+2. **No employees on site** — The sample site has no Egypt employees or salary slips. All figures above are from manual calculation against the code. Run `calculate_deductions("egypt", gross, basic)` for ad-hoc verification.
 
 ## Related pages
 

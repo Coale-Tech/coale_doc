@@ -14,7 +14,7 @@ The **South Africa UIF Remittance** report shows the monthly Unemployment Insura
 
 | Filter | Type | Required | Description |
 |---|---|---|---|
-| **Company** | Link → Company | ✓ | South Africa company only. |
+| **Company** | Link → Company | ✓ | South Africa company only (`get_query` restricts to `country = "South Africa"`). The report auto-selects the first South Africa company on load. |
 | **From Date** | Date | ✓ | Start of pay period. |
 | **To Date** | Date | ✓ | End of pay period. |
 
@@ -49,8 +49,7 @@ UIF is 1 % from the employee and 1 % from the employer, each capped at ZAR 17,71
 
 ![South Africa UIF Remittance showing "Nothing to show" — no South Africa company is configured on this site](../images/south-africa-uif-remittance-01-report.png)
 
-No South Africa company is configured on this site. The report shows "Nothing to show". When a South Africa company is added and payroll is run, each employee's UIF Employee, UIF Employer, and SDL rows will appear here — one row per component per employee per period.
-
+The company filter is restricted to South Africa companies (`get_query: { country: "South Africa" }`). No South Africa company is configured on this sandbox site, so the report returns "Nothing to show". When a South Africa company is added and payroll is run, the relevant components will populate.
 ## Export and scheduling
 
 Use **Actions → Export** to download to Excel or CSV.

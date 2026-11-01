@@ -5,15 +5,21 @@ order: 340
 
 The **Eswatini ENPF Remittance** report lists monthly contributions due to the Eswatini National Provident Fund (ENPF) for each employee, together with the employer Skills Development Levy (SDL). It is used to complete the monthly ENPF contribution schedule submitted to the ENPF.
 
+## Registration
+
+Registered under the **Payroll Africa** module at `payroll_africa/payroll_africa/payroll_africa/report/eswatini_enpf_remittance/`. Script Report. Roles: **HR User**, **HR Manager**.
+
+> **Note:** The JavaScript filter file queries the `Company` DocType using `country: "Swaziland"` (the country's pre-2018 ISO name, still used in ERPNext's `tabCountry` table). If your Eswatini Company record shows `country = "Eswatini"`, the company dropdown auto-select on report load will not fire. Verify the Company record's Country field value and update it to match the entry in **tabCountry** if needed.
+
 ![Eswatini ENPF Remittance report — no employees in sandbox](../images/eswatini-enpf-remittance-01-report.png)
 
 ## Filters
 
-| Filter | Fieldname | Type | Description |
-|---|---|---|---|
-| Company | `company` | Link → Company | Filter to the Eswatini entity. |
-| From Date | `from_date` | Date | Minimum `ss.start_date`. |
-| To Date | `to_date` | Date | Maximum `ss.end_date`. |
+| Filter | Fieldname | Type | Required | Description |
+|--------|-----------|------|----------|-------------|
+| Company | `company` | Link → Company | Yes | Restrict to the Eswatini entity. Dropdown is pre-filtered to companies with `country = "Swaziland"` via `get_query`; the first matching company auto-selects on load. |
+| From Date | `from_date` | Date | Yes | Minimum `ss.start_date`. |
+| To Date | `to_date` | Date | Yes | Maximum `ss.end_date`. |
 
 ## Columns
 
