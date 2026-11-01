@@ -18,12 +18,12 @@ The registry key is `Chad` (`engine/registry.py:44`). The enable flag is `enable
 | Component (as emitted) | Who pays | Basis | Rate / cap as coded | Settings field |
 |---|---|---|---|---|
 | CNPS Pension Employee | Employee | min(gross, ceiling) | `cnps_pension_employee_rate` or 3.5% | `cnps_pension_employee_rate`, `cnps_ceiling`, `minimum_wage` |
-| CNPS Pension Employer | Employer | min(gross, ceiling) | `cnps_pension_employer_rate` or 7% | `cnps_pension_employer_rate`, `cnps_ceiling`, `minimum_wage` |
+| CNPS Pension Employer | Employer | min(gross, ceiling) | `cnps_pension_employer_rate` or 5% | `cnps_pension_employer_rate`, `cnps_ceiling`, `minimum_wage` |
 | CNPS Family Allowances | Employer | min(gross, ceiling) | `family_allowances_rate` or 7.5% | `family_allowances_rate` |
 | Work Injury Insurance | Employer | Gross, uncapped | Class 1 = 2%, 2 = 3%, 3 = 5% (other values use 2%) | `work_injury_risk_class` |
 | PIT | Employee | (gross − CNPS Pension Employee) × 12 | `pit_bands` rows if populated; hardcoded annual brackets 10.5% – 30% above 800,000 | `pit_bands` |
 
-The ceiling is `cnps_ceiling` when that field is non-zero; otherwise `minimum_wage` × 8. With the live `cnps_ceiling` of 500,000, the CNPS pension contribution caps at 500,000 a month.
+The ceiling is `cnps_ceiling` when that field is non-zero; otherwise `minimum_wage` × 8. The JSON default and setup both set `cnps_ceiling` to 500,000 (the legal fixed monthly ceiling per ONPT). With `cnps_ceiling` of 500,000, CNPS pension contributions cap at 500,000 a month.
 
 ## Settings
 
@@ -39,10 +39,10 @@ The form's Currency fields show the site default currency symbol (`Sh`); the val
 | Enabled | `enabled` | Check | 1 | 1 | No code reads this field. The real switch is **Payroll Africa Settings > Enable Chad** (`enable_chad`). |
 | **CNPS** section | | | | | |
 | CNPS Employee Rate | `cnps_pension_employee_rate` | Percent | 3.5 | 3.5 | — |
-| CNPS Employer Rate | `cnps_pension_employer_rate` | Percent | 7.5 | 7 | — |
-| CNPS Ceiling (XAF) | `cnps_ceiling` | Currency | 0 | 500,000 | Read when non-zero; then used as the CNPS contribution ceiling. Falls back to `minimum_wage` × 8 when zero or empty. |
-| Monthly Minimum Wage (XAF) | `minimum_wage` | Currency | 60000 | 60,000 | Fallback ceiling when `cnps_ceiling` is zero. The code falls back to 75,000 when `minimum_wage` is also empty. |
-| Family Allowances Rate | `family_allowances_rate` | Percent | 6 | 7.5 | — |
+| CNPS Employer Rate | `cnps_pension_employer_rate` | Percent | 5 | 5 | PwC 2024 / Central Africa Tax Guide 2023. |
+| CNPS Ceiling (XAF) | `cnps_ceiling` | Currency | 500,000 | 500,000 | Legal fixed monthly ceiling. Falls back to `minimum_wage` × 8 when zero or empty. |
+| Monthly Minimum Wage (XAF) | `minimum_wage` | Currency | 60,000 | 60,000 | Fallback ceiling when `cnps_ceiling` is zero. The code falls back to 60,000 when `minimum_wage` is also empty. |
+| Family Allowances Rate | `family_allowances_rate` | Percent | 7.5 | 7.5 | — |
 | Work Injury Risk Class (1-3) | `work_injury_risk_class` | Int | 1 | 1 | — |
 | **PIT** section | | | | | |
 | Tax-Free Threshold (XAF) | `pit_threshold` | Currency | 0 | 0 | Not read. |
@@ -66,32 +66,32 @@ The values are annual. The calculator's hardcoded brackets match these rows. Whe
 
 `compute()` (`calculators/chad.py:18-56`) runs in this order:
 
-1. Ceiling = `cnps_ceiling` when non-zero; otherwise (`minimum_wage` or 75,000) × 8 (`_get_contribution_base`, lines 58-65). Live ceiling: 500,000.
+1. Ceiling = `cnps_ceiling` when non-zero; otherwise (`minimum_wage` or 60,000) × 8.
 2. Base = min(gross, ceiling).
-3. Pension employee and employer = base × rate (lines 25-32).
-4. Family allowances = base × `family_allowances_rate` / 100 (line 35). Live: 7.5%.
-5. Work injury = gross × class rate (lines 41-46).
+3. Pension employee and employer = base × rate.
+4. Family allowances = base × `family_allowances_rate` / 100.
+5. Work injury = gross × class rate.
 6. Taxable = max(gross − pension employee, 0).
 
-`_compute_pit(taxable)` (lines 63-96) then works out the tax:
+`_compute_pit(taxable)`:
 
 1. Annual = taxable × 12. If annual ≤ 800,000, PIT = 0.
-2. The `pit_bands` table is read when it contains rows (live: six seeded rows). The bands are applied cumulatively to the annual income. When the table is empty, the hardcoded brackets apply: 800,000–6,000,000 at 10.5%; 6,000,000–7,500,000 at 15%; 7,500,000–9,000,000 at 20%; 9,000,000–12,000,000 at 25%; above 12,000,000 at 30%.
+2. `pit_bands` table is read when populated. Bands are applied cumulatively. Hardcoded fallback: 800,000–6,000,000 at 10.5%; 6,000,000–7,500,000 at 15%; 7,500,000–9,000,000 at 20%; 9,000,000–12,000,000 at 25%; above 12,000,000 at 30%.
 3. Monthly PIT = annual tax / 12.
 
 ## Worked examples
 
-These figures come from `payroll_africa.api.calculate_deductions(country="Chad", gross_pay=…)` on the site. Live settings: pension employee 3.5%, pension employer 7%, ceiling 500,000 (`cnps_ceiling`), family allowances 7.5%, risk class 1 (work injury 2%).
+Settings in force: pension employee 3.5%, pension employer 5%, `cnps_ceiling` 500,000, family allowances 7.5%, risk class 1 (work injury 2%).
 
 | Gross (XAF) | CNPS Pension Employee | CNPS Pension Employer | CNPS Family Allowances | Work Injury Insurance | PIT | Employee total | Net pay | Cost to company |
 |---|---|---|---|---|---|---|---|---|
-| 200,000 | 7,000 | 14,000 | 15,000 | 4,000 | 13,264.99 | 20,264.99 | 179,735.01 | 233,000 |
-| 500,000 | 17,500 (capped) | 35,000 | 37,500 | 10,000 | 43,662.49 | 61,162.49 | 438,837.51 | 582,500 |
-| 1,000,000 | 17,500 (capped) | 35,000 | 37,500 | 20,000 | 147,374.94 | 164,874.94 | 835,125.06 | 1,092,500 |
+| 200,000 | 7,000 | 10,000 | 15,000 | 4,000 | 13,264.99 | 20,264.99 | 179,735.01 | 229,000 |
+| 500,000 | 17,500 (capped) | 25,000 (capped) | 37,500 (capped) | 10,000 | 43,662.49 | 61,162.49 | 438,837.51 | 572,500 |
+| 1,000,000 | 17,500 (capped) | 25,000 (capped) | 37,500 (capped) | 20,000 | 147,374.94 | 164,874.94 | 835,125.06 | 1,082,500 |
 
 Worked PIT at 500,000:
 
-1. CNPS Pension Employee is 17,500 (3.5% × 500,000, already at the 500,000 ceiling). Taxable = 482,500, annual = 5,790,000.
+1. CNPS Pension Employee is 17,500 (3.5% × 500,000, at the ceiling). Taxable = 482,500, annual = 5,790,000.
 2. From the `pit_bands` table: (5,790,000 − 800,001) × 10.5% = 4,989,999 × 10.5% = **523,949.90**. Monthly = **43,662.49**.
 
 ## Salary structure and components created by setup
@@ -107,9 +107,7 @@ Build a Chad salary structure manually; see [Salary components and structures](.
 
 ## Edge cases and known limitations
 
-1. **`pit_threshold` and `pit_bands` fallback/seeded mismatch.** The seeded pit_bands and hardcoded brackets both give the same results; however, `pit_threshold` is not read.
-2. **Default mismatches.** The JSON defaults are employer 7.5% and family 6%. Setup seeds 7% and 7.5%. The code falls back to 7% and 7.5% (and minimum wage 75,000), while the JSON minimum wage is 60,000.
-3. **The PIT docstring disagrees with the code** (`chad.py:64-74` versus 82-88).
+1. **`pit_threshold` is not read.** Setting `pit_threshold` has no effect; the annual threshold is hardcoded at 800,000.
 
 ## Related pages
 

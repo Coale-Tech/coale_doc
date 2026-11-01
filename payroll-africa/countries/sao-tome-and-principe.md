@@ -28,8 +28,8 @@ The form shows Currency fields with the site default currency symbol (`Sh`), but
 | Effective From | `effective_from` | Date | 2025-01-01 | 2025-01-01 | — |
 | Enabled | `enabled` | Check | 1 | 1 | No code reads this field. The switch that takes effect is **Payroll Africa Settings > Enable Sao Tome and Principe** (`enable_sao_tome`). |
 | **INSS** section | | | | | |
-| INSS Employee Rate | `inss_employee_rate` | Percent | 8 | 5 | — |
-| INSS Employer Rate | `inss_employer_rate` | Percent | 12 | 7 | — |
+| INSS Employee Rate | `inss_employee_rate` | Percent | 5 | 5 | Decree-Law 1/2025 (7 Jan 2025). |
+| INSS Employer Rate | `inss_employer_rate` | Percent | 7 | 7 | Decree-Law 1/2025 (7 Jan 2025). Total: 12%. |
 | INSS Ceiling (STN) | `inss_ceiling` | Currency | 500000 | 500,000 | — |
 | **PIT** section | | | | | |
 | Tax-Free Threshold (STN) | `tax_free_threshold` | Currency | 0 | 0 | Not read by the calculator. |
@@ -97,9 +97,10 @@ Build the salary structure manually; see [Salary components and structures](../r
 
 ## Edge cases and known limitations
 
-1. **The DocType defaults are the old rates.** The JSON defaults are 8% for the employee and 12% for the employer, and the module docstring repeats them (`sao_tome_principe.py:4`, "INSS: Employee 8%, Employer 12%"). Setup seeds 5% and 7% (`setup.py:3056-3057`), and the code falls back to 5% and 7%. A settings record created from JSON defaults without setup would charge 8% and 12%.
-2. **`pit_bands` and `tax_free_threshold` are ignored.** The brackets are hardcoded (`sao_tome_principe.py:33-34`), so editing the table has no effect.
-3. **Currency label only.** Amounts are entered and computed in STN. The labels say "(STN)", but the form displays the site's default currency symbol.
+1. **`pit_bands` and `tax_free_threshold` are ignored.** The brackets are hardcoded, so editing the table has no effect.
+2. **Currency label only.** Amounts are entered and computed in STN. The labels say "(STN)", but the form displays the site's default currency symbol.
+
+> **Unverified:** The INSS ceiling (STN 500,000/month) and the PIT bands in the code (0%/10%/15%/25%) have not been confirmed from two independent primary sources. An administrator should verify these against the current INSS Sao Tome circular before relying on them.
 
 ## Related pages
 

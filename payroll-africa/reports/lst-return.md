@@ -9,7 +9,7 @@ The **LST Return** report lists each employee's monthly take-home pay and Local 
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/lst_return/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-The JavaScript file (`lst_return.js`) defines three required filters and auto-populates **Company** from the first Ugandan company on page load.
+The JavaScript file (`lst_return.js`) defines three required filters and fills **Company** with your default company when it is a Ugandan company, otherwise with the first Ugandan company.
 
 ## Filters
 

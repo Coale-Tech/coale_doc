@@ -14,7 +14,7 @@ The **NAPSA Remittance** report lists every submitted employee salary slip for t
 
 | Filter | Type | Required | Description |
 |---|---|---|---|
-| **Company** | Link → Company | ✓ | Zambia company only. The filter's `get_query` restricts the lookup to companies whose `country = "Zambia"`. On load, the first Zambia company is auto-selected. |
+| **Company** | Link → Company | ✓ | Zambia company only. The filter's `get_query` restricts the lookup to companies whose `country = "Zambia"`. On load the report keeps your default company when it is a Zambia company; otherwise it selects the first Zambia company. |
 | **From Date** | Date | ✓ | Start of the pay period (`ss.start_date >=`). |
 | **To Date** | Date | ✓ | End of the pay period (`ss.end_date <=`). |
 

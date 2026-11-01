@@ -104,7 +104,7 @@ At slip time, `apply_regional_deductions` overwrites the matching deduction rows
 
 1. **Work Injury Rate stores a risk class, not a rate.** The field is labelled "Work Injury Rate" with type Percent, but the code maps it as a risk class: 1 → 2%, 2 → 4%, 3 → 6%. The live value 2 means class 2 (4%), not 2%. This is correct behaviour but can mislead administrators editing the field.
 2. **INPS ceiling cannot be set to zero.** The code uses `inps_ceiling or 80000`, so setting the ceiling to 0 silently applies 80,000. Use a very large value if you need uncapped INPS.
-3. **GL accounts are not set on salary components.** See [Salary components and structures](../reference/salary-components-and-structures.md).
+3. **GL accounts on salary components** are filled in automatically for Earning and Deduction components; see [GL accounts on components](../reference/salary-components-and-structures.md#gl-accounts-on-components).
 
 ## Related pages
 

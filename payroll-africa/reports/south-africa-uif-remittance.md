@@ -14,7 +14,7 @@ The **South Africa UIF Remittance** report shows the monthly Unemployment Insura
 
 | Filter | Type | Required | Description |
 |---|---|---|---|
-| **Company** | Link → Company | ✓ | South Africa company only (`get_query` restricts to `country = "South Africa"`). The report auto-selects the first South Africa company on load. |
+| **Company** | Link → Company | ✓ | South Africa company only (`get_query` restricts to `country = "South Africa"`). On load the report keeps your default company when it is a South Africa company; otherwise it selects the first South Africa company. |
 | **From Date** | Date | ✓ | Start of pay period. |
 | **To Date** | Date | ✓ | End of pay period. |
 

@@ -9,7 +9,7 @@ The **MRA P12 PAYE Return** report generates the monthly PAYE schedule (P12 form
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/mra_p12_paye_return/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-The JavaScript file (`mra_p12_paye_return.js`) defines three required filters and auto-populates **Company** from the first Malawi company on page load.
+The JavaScript file (`mra_p12_paye_return.js`) defines three required filters and fills **Company** with your default company when it is a Malawi company, otherwise with the first Malawi company.
 
 ## Filters
 

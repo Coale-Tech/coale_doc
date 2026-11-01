@@ -9,7 +9,7 @@ The **INSS Angola Remittance** report lists each employee's Instituto Nacional d
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/inss_angola_remittance/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-The JavaScript file (`inss_angola_remittance.js`) defines three required filters and auto-populates **Company** from the first Angolan company on page load.
+The JavaScript file (`inss_angola_remittance.js`) defines three required filters and fills **Company** with your default company when it is a Angolan company, otherwise with the first Angolan company.
 
 ## Filters
 

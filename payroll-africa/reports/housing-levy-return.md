@@ -9,13 +9,13 @@ The **Housing Levy Return** report lists each employee's National Housing Develo
 
 Registered under the **Payroll Africa** module at `payroll_africa/payroll_africa/payroll_africa/report/housing_levy_return/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-The report's JavaScript file (`housing_levy_return.js`) defines three required filters and auto-populates the **Company** field from the first alphabetical Kenyan company on page load. If that company is not your active payroll company, set the **Company** filter manually before running the report.
+The report's JavaScript file (`housing_levy_return.js`) defines three required filters and fills the **Company** field with your default company when it is a Kenyan company, otherwise with the first Kenyan company. If that company is not your active payroll company, set the **Company** filter manually before running the report.
 
 ## Filters
 
 | Filter | Fieldname | Type | Required | Description |
 |--------|-----------|------|----------|-------------|
-| Company | `company` | Link → Company | **Yes** | Must be a Kenya company (`country = "Kenya"`). Auto-filled on load from the first matching company. |
+| Company | `company` | Link → Company | **Yes** | Must be a Kenya company (`country = "Kenya"`). Filled on load with your default company if it is a Kenya company, else the first Kenya company. |
 | From Date | `from_date` | Date | **Yes** | Earliest slip start date. Defaults to one month before today. |
 | To Date | `to_date` | Date | **Yes** | Latest slip end date. Defaults to today. |
 

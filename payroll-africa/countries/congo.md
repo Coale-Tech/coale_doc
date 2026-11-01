@@ -37,10 +37,10 @@ The form's Currency fields show the site default currency symbol (`Sh`). The val
 | Effective From | `effective_from` | Date | 2025-01-01 | 2025-01-01 | — |
 | Enabled | `enabled` | Check | 1 | 1 | No code reads this field. The effective switch is **Payroll Africa Settings > Enable Congo** (`enable_congo`). |
 | **CNSS** section | | | | | |
-| CNSS Employer Rate | `cnss_rate` | Percent | 21.5 | 20.285 | — |
+| CNSS Employer Rate | `cnss_rate` | Percent | 20.285 | 20.285 | — |
 | CNSS Employee Rate | `cnss_employee_rate` | Percent | 4 | 4 | Employee CNSS contribution rate (%) |
-| CNSS Ceiling (XAF) | `cnss_ceiling` | Currency | 1000000 | 1,200,000 | — |
-| CNAMGS Health Employer Rate | `cnamgs_rate` | Percent | 4 | 0.5 | Drives the **CAMU Health Employer** row. |
+| CNSS Ceiling (XAF) | `cnss_ceiling` | Currency | 1,200,000 | 1,200,000 | — |
+| CAMU Solidarity Employer Rate | `cnamgs_rate` | Percent | 0.5 | 0.5 | CAMU solidarity contribution: 0.5% on gross above XAF 500,000. Field name is `cnamgs_rate` for data compatibility. |
 | **PIT** section | | | | | |
 | Tax-Free Threshold (XAF) | `tax_free_threshold` | Currency | 0 | 0 | Not read by the calculator. |
 | **Congo Tax Bands** section | | | | | |
@@ -100,8 +100,10 @@ Build a Congo salary structure manually; see [Salary components and structures](
 ## Edge cases and known limitations
 
 1. **`tax_free_threshold` is not read.** Setting it has no effect; PIT applies from the first franc because the first `pit_bands` row has rate 1%.
-2. **Naming and docstring drift.** The settings field and label say **CNAMGS** (Gabon's fund), but the emitted row says **CAMU** (Congo's). The module docstring (`congo.py:1-10`) still describes CNSS at 16%, CNAMGS at 4.1% and "Employee contribution: Typically minimal or 0%". The DocType JSON defaults (21.5%, 1,000,000, 4%) differ from setup and live values (20.285%, 1,200,000, 0.5%).
-3. **CAMU is always emitted, even as 0.** Slips with gross ≤ 500,000 carry a zero CAMU Health Employer row.
+2. **CAMU is always emitted, even as 0.** Slips with gross ≤ 500,000 carry a zero CAMU Health Employer row.
+3. **Field name `cnamgs_rate`.** The DocType field is named `cnamgs_rate` (CNAMGS is Gabon's fund) but the label and emitted component are now correctly labelled CAMU. The field name is retained for data compatibility.
+
+> **Unverified:** The 2026 ITS (Impôt sur le Traitement des Salaires) regime and TUS (Taxe Unique sur les Salaires) payroll tax have been reported in some sources. These are not implemented; an administrator using Congo 2026+ should verify whether these contributions apply to their situation.
 
 ## Related pages
 

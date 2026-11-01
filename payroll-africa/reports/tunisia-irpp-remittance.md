@@ -14,7 +14,7 @@ The **Tunisia IRPP Remittance** report shows each employee's professional deduct
 
 | Filter | Type | Required | Description |
 |---|---|---|---|
-| **Company** | Link → Company | ✓ | Tunisia company only (`get_query` restricts to `country = "Tunisia"`). The report auto-selects the first Tunisia company on load. |
+| **Company** | Link → Company | ✓ | Tunisia company only (`get_query` restricts to `country = "Tunisia"`). On load the report keeps your default company when it is a Tunisia company; otherwise it selects the first Tunisia company. |
 | **From Date** | Date | ✓ | Start of pay period. |
 | **To Date** | Date | ✓ | End of pay period. |
 

@@ -70,6 +70,15 @@ The **Salary Structure** picker on a Salary Structure Assignment only offers str
 
 The sandbox has 56 Salary Structures: 45 `<Country> Payroll Template` drafts (one per country that has a `_create_salary_structure()` call) and 11 submitted `Demo Payroll - <Country>` structures used by the sample companies.
 
+## GL accounts on components
+
+HRMS **Payroll Entry** will not book a salary slip whose component has no account for the company (`Please set account in Salary Component …`). Payroll Africa fills this in for you in `after_migrate` and whenever a Company is saved (`setup.ensure_component_accounts`):
+
+- Only Earning and Deduction components used by the `<Country> Payroll Template` structures are covered, and only for companies whose country is a Payroll Africa country.
+- Earnings post to the company's **Salary** expense account; deductions post to the company's **Default Payroll Payable Account**.
+- Existing account rows are never changed. A company that has no `Salary` account or no default payroll payable account is skipped, so set those first and save the Company again.
+- **Employer Contribution** and statistical components get no row: HRMS does not book them in the Payroll Entry journal entry. Employer contributions appear on the slip and in the reports, but you have to accrue them in the ledger yourself.
+
 ## Salary component list
 
 The full list (142 components on the sandbox, newest first) includes the components created for every country:

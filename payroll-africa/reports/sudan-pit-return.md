@@ -14,7 +14,7 @@ The **Sudan PIT Return** report shows each employee's Personal Income Tax (PIT) 
 
 | Filter | Type | Required | Description |
 |---|---|---|---|
-| **Company** | Link → Company | ✓ | Sudan company only (`get_query` restricts to `country = "Sudan"`). The report auto-selects the first Sudan company on load. |
+| **Company** | Link → Company | ✓ | Sudan company only (`get_query` restricts to `country = "Sudan"`). On load the report keeps your default company when it is a Sudan company; otherwise it selects the first Sudan company. |
 | **From Date** | Date | ✓ | Start of pay period. |
 | **To Date** | Date | ✓ | End of pay period. |
 

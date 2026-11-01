@@ -14,7 +14,7 @@ The **NHIMA Remittance** report lists each employee's National Health Insurance 
 
 | Filter | Type | Required | Description |
 |---|---|---|---|
-| **Company** | Link → Company | ✓ | Zambia company only (`get_query` filters by `country = "Zambia"`). Auto-selects the first Zambia company on load. |
+| **Company** | Link → Company | ✓ | Zambia company only (`get_query` filters by `country = "Zambia"`). On load the report keeps your default company when it is a Zambia company; otherwise it selects the first Zambia company. |
 | **From Date** | Date | ✓ | Start of the pay period (`ss.start_date >=`). |
 | **To Date** | Date | ✓ | End of the pay period (`ss.end_date <=`). |
 

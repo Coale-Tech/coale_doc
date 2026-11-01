@@ -9,7 +9,7 @@ The **Eswatini ENPF Remittance** report lists monthly contributions due to the E
 
 Registered under the **Payroll Africa** module at `payroll_africa/payroll_africa/payroll_africa/report/eswatini_enpf_remittance/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** The JavaScript filter file queries the `Company` DocType using `country: "Swaziland"` (the country's pre-2018 ISO name, still used in ERPNext's `tabCountry` table). If your Eswatini Company record shows `country = "Eswatini"`, the company dropdown auto-select on report load will not fire. Verify the Company record's Country field value and update it to match the entry in **tabCountry** if needed.
+The JavaScript filter queries the `Company` DocType for companies with `country` = `"Swaziland"` or `"Eswatini"`. Both values are accepted; on load your default company is kept if it matches, otherwise the first match is selected.
 
 ![Eswatini ENPF Remittance report — no employees in sandbox](../images/eswatini-enpf-remittance-01-report.png)
 
@@ -17,7 +17,7 @@ Registered under the **Payroll Africa** module at `payroll_africa/payroll_africa
 
 | Filter | Fieldname | Type | Required | Description |
 |--------|-----------|------|----------|-------------|
-| Company | `company` | Link → Company | Yes | Restrict to the Eswatini entity. Dropdown is pre-filtered to companies with `country = "Swaziland"` via `get_query`; the first matching company auto-selects on load. |
+| Company | `company` | Link → Company | Yes | Restrict to the Eswatini entity. Dropdown is pre-filtered to companies with `country = "Swaziland"` via `get_query`; on load your default company is kept if it matches, otherwise the first match is selected. |
 | From Date | `from_date` | Date | Yes | Minimum `ss.start_date`. |
 | To Date | `to_date` | Date | Yes | Maximum `ss.end_date`. |
 
@@ -37,16 +37,16 @@ A totals row sums all currency columns.
 ## Calculation
 
 ```
-ENPF monthly cap = enpf_cap_total / 2   (cap_total default SZL 400 → SZL 200 per side, 2025)
+ENPF monthly cap = enpf_cap_total / 2   (cap_total default SZL 430 → SZL 215 per side, from 1 Jan 2026)
 contribution     = gross_pay × enpf_rate  (default 5 %)
 
-ENPF Employee = min(contribution, SZL 200)
-ENPF Employer = min(contribution, SZL 200)
+ENPF Employee = min(contribution, SZL 215)
+ENPF Employer = min(contribution, SZL 215)
 
 Skills Development Levy = gross_pay × sdl_rate  (default 1 %)
 ```
 
-The `EswatiniCalculator` (source: `payroll_africa/calculators/eswatini.py`) applies the per-side cap. The cap increases annually: SZL 200/side in 2025, SZL 215/side in 2026, SZL 230/side in 2027 as per ENPF schedule. The cap total is configurable in **Eswatini Payroll Settings** (`enpf_cap_total`).
+The `EswatiniCalculator` (source: `payroll_africa/calculators/eswatini.py`) applies the per-side cap. The cap increases annually per ENPF schedule (Legal Notice 5 of 2025): SZL 215/side from 1 Jan 2026; SZL 230/side from 2027. The cap total is configurable in **Eswatini Payroll Settings** (`enpf_cap_total`).
 
 ## Export and scheduling
 

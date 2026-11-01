@@ -3,7 +3,7 @@ title: Testing
 order: 70
 ---
 
-Payroll Africa ships a test suite of **456 tests across 30 test modules** that run without a live Frappe site. They use Python's `unittest.mock.MagicMock` to supply settings and salary slip data. Because several modules mock `frappe` in `sys.modules`, test modules must be run in separate processes (one `python -m unittest` invocation per `tests/test_*.py` file); running all modules in a single `discover` call can cause mock-pollution failures.
+Payroll Africa ships a test suite of **544 tests across 33 test modules** that run without a live Frappe site. They use Python's `unittest.mock.MagicMock` to supply settings and salary slip data. Because several modules mock `frappe` in `sys.modules`, test modules must be run in separate processes (one `python -m unittest` invocation per `tests/test_*.py` file); running all modules in a single `discover` call can cause mock-pollution failures.
 
 ## Test files
 
@@ -16,7 +16,10 @@ Payroll Africa ships a test suite of **456 tests across 30 test modules** that r
 | `tests/test_engine.py` | `TestSetComponentAmount` | 3 | Update existing row, append new row (employee), employer component fallback |
 | `tests/test_engine.py` | `TestRegistryHelpers` | 2 | `is_supported_country`, `get_supported_countries` |
 | `tests/test_uninstall.py` | Various | 20 | `before_uninstall` completeness (44 templates/slabs, 18 custom fields, ~100 components), `_safe_delete` link-safety logic |
-| Additional test files | Various | 400+ | DRC, Botswana, Uganda, Tanzania, Tier 2–4 calculators, uninstall, API, reports |
+| `tests/test_central_statutory.py` | Chad, Congo, Gabon, Senegal, CAR, Togo, Sao Tome | 30 | Statutory rate, ceiling and fallback boundaries after the Central Africa corrections; Togo's uncapped base |
+| `tests/test_south_statutory.py` | Guinea, Namibia, Eswatini, Lesotho, Zimbabwe | 31 | Guinea INSS rates and fixed ceiling, Namibia 2025/26 PAYE bands, Eswatini secondary rebate by age, Lesotho zero threshold |
+| `tests/test_north_statutory.py` | Algeria, Libya | 15 | Algeria CNAS employer 25 %, Libya without the abolished Jihad tax |
+| Additional test files | Various | 340+ | DRC, Botswana, Uganda, Tanzania, Tier 2–4 calculators, uninstall, API, reports |
 
 ## Running the tests
 

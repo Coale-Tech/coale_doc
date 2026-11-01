@@ -9,7 +9,7 @@ The **INSS Burundi Remittance** report lists each employee's Institut National d
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/inss_burundi_remittance/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-The JavaScript file (`inss_burundi_remittance.js`) defines three required filters and auto-fills **Company** from the first Burundian company.
+The JavaScript file (`inss_burundi_remittance.js`) defines three required filters and fills **Company** with your default company when it is a Burundian company, otherwise with the first Burundian company.
 
 ## Filters
 

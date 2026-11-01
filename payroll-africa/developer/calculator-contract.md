@@ -137,6 +137,14 @@ Returns `flt(salary_slip.gross_pay)`. Use this instead of `salary_slip.gross_pay
 
 Scans `salary_slip.earnings` for a row where `salary_component == "Basic Salary"` and returns `flt(row.amount)`. Falls back to `get_gross_pay()` if no Basic Salary row is found. Used by calculators (e.g. Zambia's NHIMA) where the base for a contribution is basic salary rather than gross.
 
+### _num(field, default)
+
+Returns the stored setting as a number, and `default` only when the field was never saved (`None`). An explicit `0` is honoured, so setting a rate to 0 in the Settings form turns that contribution off. Use it for rates, thresholds and deductions. Ceilings, minimum wages and caps keep the `flt(self.settings.x or N)` form, because a 0 there would silently zero the contribution.
+
+### get_employee_age(salary_slip)
+
+Returns the employee's age in whole years on the slip's end date, read from `Employee.date_of_birth`, or `None` when no date of birth is on file. Used by South Africa (age-based rebates) and Eswatini (secondary rebate at 60).
+
 ### validate_settings()
 
 Called by the registry before returning the calculator. Override in subclasses that require specific settings to be non-null:

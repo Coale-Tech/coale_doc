@@ -9,7 +9,7 @@ The **INSS Mozambique Remittance** report lists each employee's Instituto Nacion
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/inss_mozambique_remittance/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-The JavaScript file (`inss_mozambique_remittance.js`) defines three required filters and auto-fills **Company** from the first Mozambican company.
+The JavaScript file (`inss_mozambique_remittance.js`) defines three required filters and fills **Company** with your default company when it is a Mozambican company, otherwise with the first Mozambican company.
 
 ## Filters
 

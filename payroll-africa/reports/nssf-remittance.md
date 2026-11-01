@@ -14,7 +14,7 @@ The **NSSF Remittance** report lists each Kenya employee's National Social Secur
 
 | Filter | Type | Required | Description |
 |---|---|---|---|
-| **Company** | Link → Company | ✓ | Kenya company only (`get_query` restricts to `country = "Kenya"`). The report auto-selects the first Kenya company on load. |
+| **Company** | Link → Company | ✓ | Kenya company only (`get_query` restricts to `country = "Kenya"`). On load the report keeps your default company when it is a Kenya company; otherwise it selects the first Kenya company. |
 | **From Date** | Date | ✓ | Start of pay period (defaults to one month ago). |
 | **To Date** | Date | ✓ | End of pay period (defaults to today). |
 

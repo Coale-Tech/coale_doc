@@ -46,7 +46,7 @@ Senegal is supported by the `SenegalCalculator` using the CFA Franc (XOF). The c
 | AMO Health Applicable (>20 employees) | `amo_applicable` | Check | 0 | 0 | Tick to enable AMO for companies with more than 20 employees. |
 | AMO Employee Rate | `amo_employee_rate` | Percent | 3 | 3 | AMO employee rate (applies only if `amo_applicable = 1`). |
 | AMO Employer Rate | `amo_employer_rate` | Percent | 3 | 3 | AMO employer rate. |
-| AMO Ceiling (XOF) | `amo_ceiling` | Currency | 299,000 | 250,000 | Monthly gross ceiling for AMO. |
+| AMO Ceiling (XOF) | `amo_ceiling` | Currency | 250,000 | 250,000 | Monthly gross ceiling for AMO (CLEISS 2026). |
 | **Income Tax** section | | | | | |
 | Annual Tax-Free Threshold (XOF) | `tax_free_threshold_annual` | Currency | 630,000 | 630,000 | Annual income below which IR is zero. |
 | Dependent Children | `number_of_dependent_children` | Int | 0 | 0 | Number of dependent children for tax deduction. |
@@ -150,6 +150,10 @@ Annual IR: 870,000 × 20% + 2,500,000 × 30% + 4,000,000 × 35% + 1,309,696 × 3
 |---|---|
 | Senegal IR Return | [senegal-ir-return](../reports/senegal-ir-return.md) |
 | Senegal IPRES Remittance | [senegal-ipres-remittance](../reports/senegal-ipres-remittance.md) |
+
+## Edge cases and known limitations
+
+> **Unverified:** The statutory ceiling for CSS (`css_ceiling`) is uncertain. CLEISS 2026 lists 250,000 XOF/month for health (AMO) and 80,000/month for family contributions, while older sources cite 432,000 for both. The current `css_ceiling` default of 432,000 (and the code fallback) reflects one source; verify against the current IPRES/CSS bulletin before relying on it for companies above the AMO threshold.
 
 ## Related pages
 

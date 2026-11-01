@@ -14,7 +14,7 @@ The **Togo PIT Return** report shows each employee's Personal Income Tax (Impôt
 
 | Filter | Type | Required | Description |
 |---|---|---|---|
-| **Company** | Link → Company | ✓ | Togo company only (`get_query` restricts to `country = "Togo"`). The report auto-selects the first Togo company on load. |
+| **Company** | Link → Company | ✓ | Togo company only (`get_query` restricts to `country = "Togo"`). On load the report keeps your default company when it is a Togo company; otherwise it selects the first Togo company. |
 | **From Date** | Date | ✓ | Start of pay period. |
 | **To Date** | Date | ✓ | End of pay period. |
 

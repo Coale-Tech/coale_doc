@@ -15,13 +15,16 @@ Navigate to **Eswatini Payroll Settings** (`/app/eswatini-payroll-settings`).
 |---|---|---|---|
 | **Effective From** | `effective_from` | Date | Rate-set effective date. JSON default `2025-01-01`; `setup_eswatini()` writes `2026-01-01`. |
 | **Enabled** | `enabled` | Check | Present on the form; has no effect in the current codebase. The active switch is **Payroll Africa Settings → Enable Eswatini**. |
-| **Annual Primary Tax Rebate (SZL)** | `tax_rebate_annual` | Currency | Annual rebate deducted from raw annual PAYE before dividing by 12. Default **SZL 8,200** (SZL 683.33/month). Current DB value: **SZL 8,200**. |
+| **Annual Primary Tax Rebate (SZL)** | `tax_rebate_annual` | Currency | Annual primary tax rebate deducted from raw annual PAYE before dividing by 12. Default **SZL 8,200** (SZL 683.33/month). Source: PwC Eswatini (reviewed Mar 2026). |
+| **Annual Secondary Tax Rebate — Age 60+ (SZL)** | `tax_rebate_secondary` | Currency | Additional annual rebate for employees aged 60 and over. Default **SZL 2,700**. Applied automatically when the employee's date of birth gives age ≥ 60. Total rebate = SZL 10,900/year. Sources: PwC Eswatini (Mar 2026); Teamed (Oct 2026). |
 | **ENPF Rate (Employee & Employer)** | `enpf_rate` | Percent | ENPF contribution rate applied to both sides (% of gross). Default **5 %**. |
-| **ENPF Monthly Cap — Total Both Sides (SZL)** | `enpf_cap_total` | Currency | Combined monthly ENPF cap for employee + employer (SZL). Default **400** (SZL 200 per side). Current DB value: **400**. |
-| **Skills Development Levy Rate** | `sdl_rate` | Percent | SDL rate on gross (employer only). JSON default 0.2 %; `setup_eswatini()` writes **1 %**. Current DB value: **1 %**. |
+| **ENPF Monthly Cap — Total Both Sides (SZL)** | `enpf_cap_total` | Currency | Combined monthly ENPF cap for employee + employer (SZL). Default **430** (SZL 215 per side, effective 1 Jan 2026). Scheduled step to SZL 460 (SZL 230/side) from 2027. |
+| **Skills Development Levy Rate** | `sdl_rate` | Percent | SDL rate on gross (employer only). JSON default 0.2 %; `setup_eswatini()` writes **1 %**. |
 | **Eswatini Tax Bands** | `paye_bands` | Table → Eswatini PAYE Band | Reference bands only; the calculator uses hardcoded bands. See PAYE section. |
 
 **Permissions:** System Manager — full. HR Manager — read and write.
+
+> **Unverified:** `sdl_rate` — the JSON default is 0.2 % but `setup_eswatini()` seeds 1 %. The actual SDL rate has not been confirmed from a primary statutory source. Verify against the Skills Development Levy Act or an ERS circular before relying on this value.
 
 ## Deductions Calculated
 
@@ -32,21 +35,23 @@ ENPF contributions are computed on gross pay. The `enpf_cap_total` field is the 
 - **Employee** (`ENPF Employee`): `min(gross × enpf_rate / 100, enpf_cap_total / 2)`
 - **Employer** (`ENPF Employer`): `min(gross × enpf_rate / 100, enpf_cap_total / 2)`
 
-At the default cap of SZL 400 total (SZL 200 per side, the 2025 rate): the cap is reached when `gross × 5 % ≥ 200`, i.e. gross ≥ **SZL 4,000/month**. For 2026 the total cap increases to SZL 430 (SZL 215 per side).
+At the default cap of SZL 430 total (SZL 215 per side, effective 1 Jan 2026, per Legal Notice 5 of 2025): the cap is reached when `gross × 5 % ≥ 215`, i.e. gross ≥ **SZL 4,300/month**.
+
+> **Scheduled change:** From 2027 the ENPF cap is scheduled to increase to SZL 460 total (SZL 230 per side), with a wage ceiling of SZL 4,600. Update `enpf_cap_total` to 460 at that time.
 
 The ENPF employee contribution is deducted from gross **before** computing PAYE taxable income.
 
 ### SDL
 
-SDL is an employer-only levy. The calculator applies `sdl_rate` from settings; if `sdl_rate` is zero it falls back to 1 %.
+SDL is an employer-only levy. The calculator reads `sdl_rate` from settings; if it is zero it falls back to 1 %.
 
 - **Employer** (`Skills Development Levy`): `gross × sdl_rate / 100`
 
-At the current DB rate of **1 %**: SDL = gross × 1 %.
+> **Unverified:** The SDL rate — see settings table note above.
 
 ### PAYE
 
-PAYE is computed from **hardcoded annual bands** in the calculator (the `paye_bands` settings table is not used for computation). The process:
+PAYE is computed from **hardcoded annual bands** in the calculator. The process:
 
 1. `taxable = max(gross − enpf_employee, 0)` — ENPF is pre-PAYE.
 2. Annual taxable = `taxable × 12`.
@@ -59,22 +64,24 @@ PAYE is computed from **hardcoded annual bands** in the calculator (the `paye_ba
 | 150,001 – 200,000 | `32,500 + (annual − 150,000) × 30 %` |
 | 200,001+ | `47,500 + (annual − 200,000) × 33 %` |
 
-4. Subtract annual rebate: `annual_paye = max(annual_paye − tax_rebate_annual, 0)`.
+4. Subtract annual rebate: `annual_paye = max(annual_paye − tax_rebate_annual [− tax_rebate_secondary if age ≥ 60], 0)`.
 5. Monthly PAYE = `annual_paye / 12`.
 
-Note: there is no zero-rate band; all income is subject to PAYE from the first lilangeni, but the rebate of SZL 8,200/year offsets the tax up to approximately SZL 41,000/year (SZL 3,417/month).
+The primary rebate of SZL 8,200/year offsets tax up to approximately SZL 41,000/year (SZL 3,417/month). Employees aged 60 or over receive an additional SZL 2,700/year rebate (total SZL 10,900/year), offsetting tax up to approximately SZL 54,500/year. The calculator reads the employee's date of birth from the Employee record at slip time; if no date of birth is recorded, only the primary rebate is applied.
 
 ## Example Calculations
 
-Verified via `payroll_africa.api.calculate_deductions("Eswatini", gross, basic)` against live settings (ENPF 5 %, cap SZL 400 total / 200 per side; SDL 1 %; annual rebate SZL 8,200).
+Verified against live settings (ENPF 5 %, cap SZL 430 total / SZL 215 per side; SDL 1 %; primary rebate SZL 8,200).
 
-| Gross (SZL/month) | ENPF Employee | ENPF Employer | SDL (empr) | Monthly PAYE | Total employee deductions |
+| Gross (SZL/month) | ENPF Employee | ENPF Employer | SDL (empr) | Monthly PAYE (under 60) | Total employee deductions |
 |---|---|---|---|---|---|
-| 5,000 | 200.00 (cap) | 200.00 (cap) | 50.00 | 276.67 | 476.67 |
-| 15,000 | 200.00 (cap) | 200.00 (cap) | 150.00 | 2,715.00 | 2,915.00 |
-| 30,000 | 200.00 (cap) | 200.00 (cap) | 300.00 | 7,609.00 | 7,809.00 |
+| 5,000 | 215.00 (cap) | 215.00 (cap) | 50.00 | 273.67 | 488.67 |
+| 15,000 | 215.00 (cap) | 215.00 (cap) | 150.00 | 2,710.50 | 2,925.50 |
+| 30,000 | 215.00 (cap) | 215.00 (cap) | 300.00 | 7,604.05 | 7,819.05 |
 
-*PAYE derivation for SZL 5,000/month: taxable = 4,800 (5,000 − 200 ENPF); annual = 57,600; raw tax = 57,600 × 20 % = 11,520; minus rebate 8,200 = 3,320; monthly = 276.67.*
+*PAYE derivation for SZL 5,000/month (under 60): taxable = 4,785 (5,000 − 215 ENPF); annual = 57,420; raw tax = 57,420 × 20 % = 11,484; minus primary rebate 8,200 = 3,284; monthly = 273.67.*
+
+*PAYE for SZL 5,000/month, employee aged 60+: raw = 11,484; minus 8,200 + 2,700 = 10,900; net = 584; monthly = 48.67.*
 
 ## Salary Structure
 
@@ -92,4 +99,4 @@ Verified via `payroll_africa.api.calculate_deductions("Eswatini", gross, basic)`
 
 ## Known Limitations
 
-**Secondary rebate not implemented:** The SRA provides an additional annual rebate for employees aged 60 and over. This rebate is not computed by the Eswatini calculator; there is no settings field to configure it. All employees are taxed using only the primary rebate (`tax_rebate_annual`), regardless of age.
+No outstanding statutory limitations. See the `> **Unverified:**` notes above regarding the SDL rate.

@@ -19,7 +19,7 @@ Navigate to **Zimbabwe Payroll Settings** (`/app/zimbabwe-payroll-settings`).
 | **NSSA Rate** | `nssa_rate` | Percent | NSSA contribution rate per side (%). Default **4.5 %**. |
 | **NSSA Annual Ceiling** | `nssa_annual_ceiling` | Currency | Maximum annual gross subject to NSSA **in the currency selected in Currency Mode**. Default **8,400** (USD 700/month, NSSA 2025). Enter the ZiG equivalent when `currency_mode = "ZiG"`. The `fix_zimbabwe_nssa_ceiling` migration patch rewrites the legacy ZiG value of 1,914,360 to 8,400 on existing installations. When the field is 0 or empty the calculator falls back to 8,400. |
 | **AIDS Levy Rate** | `aids_levy_rate` | Percent | AIDS Levy as % of PAYE. Default **3 %**. |
-| **Tax Free Threshold** | `tax_free_threshold` | Currency | Monthly income below which PAYE is zero (USD). Default **100** (USD 100/month). |
+| **Tax Free Threshold** | `tax_free_threshold` | Currency | Monthly income below which PAYE is zero (USD). Default **0**. This is correct: the first PAYE band already covers 0–USD 100/month at 0 %, so a separate threshold field is not needed. Do not set a non-zero value here unless ZIMRA introduces an explicit threshold outside the band table. |
 | **PAYE Bands** | `paye_bands` | Table → Zimbabwe PAYE Band | Monthly PAYE bands (`from_amount`, `to_amount`, `rate`, `deduction`). Populated by the `fix_zimbabwe_nssa_ceiling` migration patch with ZIMRA 2025 formula-method bands. See PAYE section. |
 
 **Permissions:** System Manager — full. HR Manager — read and write.
@@ -33,9 +33,10 @@ NSSA applies to gross pay up to the monthly ceiling (`nssa_annual_ceiling / 12`)
 - **Employee** (`NSSA Pension Employee`): `min(gross, monthly_ceiling) × nssa_rate / 100`
 - **Employer** (`NSSA Pension Employer`): `min(gross, monthly_ceiling) × nssa_rate / 100`
 
-At a ceiling of USD 8,400/year (USD 700/month), the maximum NSSA deduction per side is **USD 31.50/month** (700 × 4.5 %). If you change `currency_mode`, update `nssa_annual_ceiling` to the corresponding annual amount in that currency.
+At a ceiling of USD 8,400/year (USD 700/month, verified NSSA 2025 tables), the maximum NSSA deduction per side is **USD 31.50/month** (700 × 4.5 %). If you change `currency_mode`, update `nssa_annual_ceiling` to the corresponding annual amount in that currency.
 
 ### PAYE
+
 PAYE is computed via the ZIMRA monthly formula method. The `paye_bands` child table is populated with six USD bands; the band-based code path is active:
 
 | Monthly Taxable (USD) | Formula | Deduction |
@@ -48,6 +49,8 @@ PAYE is computed via the ZIMRA monthly formula method. The `paye_bands` child ta
 | 3,001+ | taxable × 40 % − 335 | 335 |
 
 Taxable income = gross − NSSA employee contribution. The `Zimbabwe PAYE Band` DocType carries a `deduction` (Currency) field used by this formula.
+
+The first band (0–100) is already at 0 %, making `tax_free_threshold = 0` the correct default: the zero rate is handled by the band table itself, not by a separate threshold field. Source: ZIMRA 2025 tables (verified).
 
 ### AIDS Levy
 

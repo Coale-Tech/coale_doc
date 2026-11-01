@@ -9,7 +9,7 @@ The **MRA P9 Deduction Certificate** generates a full-year monthly breakdown of 
 
 Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_africa/report/mra_p9_deduction_certificate/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-The JavaScript file (`mra_p9_deduction_certificate.js`) defines three required filters and auto-fills **Company** from the first Malawi company on page load.
+The JavaScript file (`mra_p9_deduction_certificate.js`) defines three required filters and fills **Company** with your default company when it is a Malawi company, otherwise with the first Malawi company.
 
 ## Filters
 

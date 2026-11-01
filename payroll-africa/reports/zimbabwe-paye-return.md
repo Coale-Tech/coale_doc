@@ -14,7 +14,7 @@ The **Zimbabwe PAYE Return** report shows each employee's PAYE deduction and AID
 
 | Filter | Type | Required | Description |
 |---|---|---|---|
-| **Company** | Link → Company | ✓ | Zimbabwe company only (`get_query` restricts to `country = "Zimbabwe"`). The report auto-selects the first Zimbabwe company on load. |
+| **Company** | Link → Company | ✓ | Zimbabwe company only (`get_query` restricts to `country = "Zimbabwe"`). On load the report keeps your default company when it is a Zimbabwe company; otherwise it selects the first Zimbabwe company. |
 | **From Date** | Date | ✓ | Start of pay period. |
 | **To Date** | Date | ✓ | End of pay period. |
 

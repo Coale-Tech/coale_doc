@@ -3,7 +3,9 @@ title: Libya SSF Remittance
 order: 580
 ---
 
-The **Libya SSF Remittance** report lists employee and employer Social Security Fund (SSF) contributions and Jehad Tax for the selected period in Libya. Used to prepare the monthly SSF payment schedule.
+The **Libya SSF Remittance** report lists employee and employer Social Security Fund (SSF) contributions for the selected period in Libya. Used to prepare the monthly SSF payment schedule.
+
+**Note:** The Jehad Tax column was removed effective July 2025 following the abolishment of the Jehad Tax on 14 July 2025 (EY Tax News Update 2025-1651). The column no longer appears and the component is no longer fetched. Historical submitted slips that contain a Jehad Tax component are unaffected.
 
 ## Registration
 
@@ -26,7 +28,6 @@ Registered under **Payroll Africa** at `payroll_africa/payroll_africa/payroll_af
 | Gross Pay | `gross_pay` | Currency | `ss.gross_pay` from the salary slip header. |
 | SSF Employee | `ssf_emp` | Currency | Employee SSF contribution (`SSF Employee`). |
 | SSF Employer | `ssf_empr` | Currency | Employer SSF contribution (`SSF Employer`). |
-| Jehad Tax | `jehad` | Currency | Jehad Tax contribution (`Jehad Tax`). |
 
 ## How numbers are calculated
 
@@ -35,7 +36,6 @@ Queries `tabSalary Slip` (`docstatus = 1`) then calls `fetch_component_amounts()
 ```
 SSF Employee → ssf_emp
 SSF Employer → ssf_empr
-Jehad Tax    → jehad
 ```
 
 ## Screenshot
@@ -50,4 +50,4 @@ Use **Actions → Export** for CSV or Excel.
 
 ## Country page
 
-See [Libya](../countries/libya.md) for SSF contribution rates, Jehad Tax details, and statutory references.
+See [Libya](../countries/libya.md) for SSF contribution rates and statutory references.

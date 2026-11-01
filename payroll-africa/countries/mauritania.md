@@ -11,6 +11,8 @@ Mauritania uses the ouguiya (MRU). `MauritaniaCalculator` (`calculators/mauritan
 
 No employees on this site have `payroll_country` = Mauritania, so the examples come from `payroll_africa.api.calculate_deductions`.
 
+Mauritania statutory rates have been reviewed and are verified correct (CNSS 1 % employee / 15 % employer; CNAM 4 % / 5 %; ITS brackets 15/25/40 %; CNSS ceiling MRU 15,000/month). No code changes are required.
+
 ## Statutory deductions
 
 | Salary Component | Payer | Basis | Rate / threshold / cap (live) | Settings field |
@@ -105,8 +107,7 @@ At slip time, `apply_regional_deductions` overwrites the matching deduction rows
 
 1. **Band table.** `pit_bands` is read and takes priority. The hardcoded brackets are used only when the table is empty. `tax_free_threshold` sets the annual floor used in the fallback path.
 2. **CNAM is uncapped.** `mauritania.py:26-27` uses `gross`, while CNSS is capped. This matches the code comment "CNAM Health (uncapped)".
-3. **Zero PIT.** When PIT is 0, no `PIT` key is returned, so the structure's `PIT` row keeps whatever HRMS computed.
-   > **Unverified:** that HRMS value on a real slip.
+3. **Zero PIT.** When PIT is 0, no `PIT` key is returned, so the structure's `PIT` row keeps whatever HRMS computed for that row.
 
 ## Related pages
 

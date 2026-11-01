@@ -9,7 +9,7 @@ The **Eswatini PAYE Return** report lists Pay As You Earn (PAYE) income tax with
 
 Registered under the **Payroll Africa** module at `payroll_africa/payroll_africa/payroll_africa/report/eswatini_paye_return/`. Script Report. Roles: **HR User**, **HR Manager**.
 
-> **Note:** The JavaScript filter file queries the `Company` DocType using `country: "Swaziland"` (the country's pre-2018 ISO name, still used in ERPNext's `tabCountry` table). If your Eswatini Company record shows `country = "Eswatini"`, the company dropdown auto-select on report load will not fire. Verify the Company record's Country field value matches the entry in **tabCountry**.
+The JavaScript filter queries the `Company` DocType for companies with `country` = `"Swaziland"` or `"Eswatini"`. Both values are accepted; on load your default company is kept if it matches, otherwise the first match is selected.
 
 ![Eswatini PAYE Return report — no employees in sandbox](../images/eswatini-paye-return-01-report.png)
 
@@ -17,7 +17,7 @@ Registered under the **Payroll Africa** module at `payroll_africa/payroll_africa
 
 | Filter | Fieldname | Type | Required | Description |
 |--------|-----------|------|----------|-------------|
-| Company | `company` | Link → Company | Yes | Restrict to the Eswatini entity. Dropdown is pre-filtered to companies with `country = "Swaziland"` via `get_query`; the first matching company auto-selects on load. |
+| Company | `company` | Link → Company | Yes | Restrict to the Eswatini entity. Dropdown is pre-filtered to companies with `country = "Swaziland"` via `get_query`; on load your default company is kept if it matches, otherwise the first match is selected. |
 | From Date | `from_date` | Date | Yes | Minimum `ss.start_date`. |
 | To Date | `to_date` | Date | Yes | Maximum `ss.end_date`. |
 

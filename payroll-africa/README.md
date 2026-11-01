@@ -97,7 +97,7 @@ The 54 countries come from `COUNTRY_MAP` in `payroll_africa/engine/registry.py`.
 | [Morocco](countries/morocco.md) | MAD | IR, CNSS Employee/Employer |
 | [Tunisia](countries/tunisia.md) | TND | IRPP, CNSS Employee/Employer, Social Solidarity Contribution |
 | [Algeria](countries/algeria.md) | DZD | PIT, CNAS Employee/Employer |
-| [Libya](countries/libya.md) | LYD | PIT, SSF Employee/Employer, Jehad Tax, Solidarity Fund |
+| [Libya](countries/libya.md) | LYD | PIT, SSF Employee/Employer, Solidarity Fund |
 
 ### Central Africa
 

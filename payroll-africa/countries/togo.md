@@ -29,7 +29,7 @@ The ceiling is `cnss_ceiling or 500000` (`togo.py:54`), so a value of 0 also mea
 | — | Enabled | `enabled` | Check | 1 | 1 | No |
 | CNSS | CNSS Employee Rate | `cnss_employee_rate` | Percent | 4 | 4 | Yes |
 | CNSS | CNSS Employer Rate | `cnss_employer_rate` | Percent | 17.5 | 17.5 | Yes |
-| CNSS | CNSS Ceiling (XOF) | `cnss_ceiling` | Currency | 500,000 | 500,000 | Yes (caps CNSS and INAM) |
+| CNSS | CNSS Ceiling (XOF) | `cnss_ceiling` | Currency | 0 | 0 | Yes (0 = uncapped; positive value caps CNSS and INAM) |
 | CNSS | Monthly Minimum Wage (XOF) | `minimum_wage` | Currency | 52,955 | 52,500 | No |
 | INAM (Health) | INAM Employee Rate | `inam_employee_rate` | Percent | 5 | 5 | Yes |
 | INAM (Health) | INAM Employer Rate | `inam_employer_rate` | Percent | 5 | 5 | Yes |
@@ -60,21 +60,21 @@ The table matches the hardcoded brackets and is the primary source: the calculat
 3. Tax is charged on each slice above 900,000: 3% to 3,000,000, 10% to 6,000,000, 15% to 9,000,000, 20% to 12,000,000, 25% to 15,000,000, 30% to 20,000,000, and 35% above that.
 4. The monthly IRPP is the annual tax ÷ 12. The `PIT` row is returned only when this is above 0 (`togo.py:46`).
 
-There are no reliefs, family quotients or allowances. Taxable pay uses the uncapped gross, while CNSS and INAM are capped.
+There are no reliefs, family quotients or allowances. Both CNSS and INAM use the same uncapped gross (unless `cnss_ceiling` is set to a positive value).
 
 ## Worked examples
 
-These come from `calculate_deductions("Togo", gross)` with the live settings (CNSS 4%/17.5%, INAM 5%/5%, ceiling 500,000).
+These come from `calculate_deductions("Togo", gross)` with the live settings (CNSS 4%/17.5%, INAM 5%/5%, no ceiling).
 
 | Gross (XOF) | CNSS Emp. | CNSS Empr. | INAM Emp. | INAM Empr. | PIT | Net pay | Cost to company |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 100,000 | 4,000 | 17,500 | 5,000 | 5,000 | 480 | 90,520 | 122,500 |
 | 300,000 | 12,000 | 52,500 | 15,000 | 15,000 | 7,550 | 265,450 | 367,500 |
-| 700,000 | 20,000 | 87,500 | 25,000 | 25,000 | 53,500 | 601,500 | 812,500 |
+| 700,000 | 28,000 | 122,500 | 35,000 | 35,000 | 50,800 | 581,200 | 912,500 |
 
-- **100,000:** taxable 91,000, which is 1,092,000/yr. (1,092,000 − 900,000) × 3% = 5,760, and 5,760 ÷ 12 = 480.
-- **300,000:** taxable 273,000, which is 3,276,000/yr. 2,100,000 × 3% + 276,000 × 10% = 90,600, and 90,600 ÷ 12 = 7,550.
-- **700,000:** the base is capped at 500,000. Taxable is 655,000, which is 7,860,000/yr. 63,000 + 300,000 + 1,860,000 × 15% = 642,000, and 642,000 ÷ 12 = 53,500.
+- **100,000:** taxable 91,000, 1,092,000/yr; (1,092,000 − 900,000) × 3% = 5,760 ÷ 12 = 480.
+- **300,000:** taxable 273,000, 3,276,000/yr; 2,100,000 × 3% + 276,000 × 10% = 90,600 ÷ 12 = 7,550.
+- **700,000:** no ceiling. Taxable = 700,000 − 28,000 − 35,000 = 637,000; annual 7,644,000. Tax: 2,100,000 × 3% + 3,000,000 × 10% + 1,644,000 × 15% = 609,600; 609,600 ÷ 12 = 50,800.
 
 ## Salary structure and components created by setup
 
@@ -104,13 +104,9 @@ At slip time, the Salary Slip override (`hooks.py` `override_doctype_class` → 
 
 ## Edge cases and known limitations
 
-1. **Band table.** `pit_bands` is read and takes priority. The hardcoded brackets (`togo.py:62-73`) are used only when the table is empty. `pit_threshold` sets the annual floor used in the fallback path.
-2. **Employer rate default mismatch.** The DocType default for `cnss_employer_rate` is 16, while the code fallback (`togo.py:32`) and `setup.py` use 17.5. A freshly created settings record shows 16 and uses 16. The fallback applies only when the value is 0 or blank.
-3. **CNSS ceiling cannot be removed.** The code treats `cnss_ceiling` = 0 as 500,000 (`togo.py:54`), so there is always an effective ceiling of XOF 500,000. Enter a positive value to apply a different ceiling.
-4. **Minimum wage mismatch.** The DocType default is 52,955 and `setup.py` seeds 52,500. The field is not used.
-5. **Top rate.** The docstring (`togo.py:7`) says "Progressive 0-40%", but the code's top rate is 35%.
-6. **The README omits INAM.** The app's `README.md` lists Togo as "CNSS (Employee + Employer), PIT/IRPP", but the calculator also deducts INAM at 5% + 5%.
-7. **Zero PIT.** When IRPP is 0, the calculator returns no `PIT` key, so the engine leaves the structure's `PIT` row as HRMS computed it.
+1. **Band table.** `pit_bands` is read and takes priority. The hardcoded brackets are used only when the table is empty. `pit_threshold` sets the annual floor used in the fallback path.
+2. **Minimum wage field.** `minimum_wage` is not used by the calculator; it exists for reference only.
+3. **Zero PIT.** When IRPP is 0, the calculator returns no `PIT` key, so the engine leaves the structure's `PIT` row as HRMS computed it.
    > **Unverified:** what HRMS puts in that row for a Togo slip whose assignment has no Income Tax Slab. No Togo slip exists to check.
 
 ## Related pages

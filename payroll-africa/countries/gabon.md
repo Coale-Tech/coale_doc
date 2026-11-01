@@ -33,8 +33,8 @@ The form's Currency fields show the site default currency symbol (`Sh`). The val
 | Enabled | `enabled` | Check | 1 | 1 | Not read by any code. The real switch is **Payroll Africa Settings > Enable Gabon** (`enable_gabon`). |
 | **CNSS** section | | | | | |
 | Use 2026 Reform Rates | `use_2026_reform` | Check | 1 | 1 | Selects which fallback rates apply when the rate fields are empty. |
-| CNSS Employee Rate | `cnss_employee_rate` | Percent | 2.5 | 5 | — |
-| CNSS Employer Rate | `cnss_employer_rate` | Percent | 20.1 | 18 | — |
+| CNSS Employee Rate | `cnss_employee_rate` | Percent | 5 | 5 | — |
+| CNSS Employer Rate | `cnss_employer_rate` | Percent | 18 | 18 | — |
 | CNSS Ceiling (XAF) | `cnss_ceiling` | Currency | 1500000 | 1,500,000 | — |
 | **PIT** section | | | | | |
 | PIT Annual Threshold (XAF) | `pit_threshold_annual` | Currency | 2160000 | 2,160,000 | — |
@@ -59,7 +59,7 @@ The calculator reads these rows when the table is populated (see How income tax 
 
 `compute()` (`calculators/gabon.py:31-75`):
 
-1. Line 36 reads `use_2026_reform` (live: 1). With reform on, the employee rate is `cnss_employee_rate` or 5% and the employer rate is `cnss_employer_rate` or 18%; with reform off, the fallbacks are 2.5% and 16.5%.
+1. Line 36 reads `use_2026_reform` (live: 1). With reform on, the employee rate is `cnss_employee_rate` or 5% and the employer rate is `cnss_employer_rate` or 18%; with reform off, the fallbacks are 2.5% and 16%.
 2. CNSS base = min(gross, `cnss_ceiling` or 1,500,000). Employee and employer contributions = base × rate.
 3. Taxable = max(gross − CNSS Employee, 0).
 
@@ -114,9 +114,10 @@ Create a Gabon salary structure manually; see [Salary components and structures]
 
 ## Edge cases and known limitations
 
-1. **DocType defaults disagree with code and setup.** The JSON defaults are employee 2.5% and employer 20.1%. Setup seeds 5 / 18, and the code falls back to 5 / 18 with reform on, or 2.5 / 16.5 with it off. A fresh settings record created from JSON defaults, without setup, would charge 2.5% / 20.1%.
-2. **Module docstring describes other rates** (`gabon.py:1-22`): pension 5% / 11%, family 5%, work injury 2%, CNAMGS 4.1%. Only CNSS employee and employer are implemented.
-3. **Hardcoded fallback brackets start at 2,160,000.** When `pit_bands` is empty, PIT uses the hardcoded brackets that begin at 2,160,000 regardless of `pit_threshold_annual`. Because the live `pit_bands` table is populated, this does not affect normal operation.
+1. **Module docstring describes other rates** (`gabon.py:1-22`): pension 5% / 11%, family 5%, work injury 2%, CNAMGS 4.1%. Only CNSS employee and employer are implemented (CNAMGS health is a known missing contribution — see below).
+2. **Hardcoded fallback brackets start at 2,160,000.** When `pit_bands` is empty, PIT uses hardcoded brackets beginning at 2,160,000 regardless of `pit_threshold_annual`. Because the live `pit_bands` table is populated, this does not affect normal operation.
+
+> **Unverified:** CNAMGS health contribution (employee 2% / employer 4.1%, ceiling 2,500,000 XAF/month) is not modelled. An administrator should add it manually if it applies.
 
 ## Related pages
 

@@ -3,7 +3,9 @@ title: Libya
 order: 290
 ---
 
-Libya uses the Libyan Dinar (LYD). The calculator covers five statutory deductions: Social Security Fund (SSF) employee and employer contributions, the Solidarity Fund levy, PIT progressive income tax, and the Jehad Tax. Rates are sourced from PwC Worldwide Tax Summaries (2026 edition). The tax year runs 1 January to 31 December.
+Libya uses the Libyan Dinar (LYD). The calculator covers four statutory deductions: Social Security Fund (SSF) employee and employer contributions, the Solidarity Fund levy, and PIT progressive income tax. Rates are sourced from PwC Worldwide Tax Summaries (2026 edition). The tax year runs 1 January to 31 December.
+
+**Note:** The Jehad Tax was abolished effective 14 July 2025 (EY Tax News Update 2025-1651 "Libya cancels Jihad Tax"; confirmed by Orbitax). It has been removed from the calculator. For salary slips dated before 14 July 2025, the tax applied; amounts on submitted historical slips are preserved.
 
 ## Statutory deductions
 
@@ -13,7 +15,6 @@ Libya uses the Libyan Dinar (LYD). The calculator covers five statutory deductio
 | SSF Employer | Employer | Gross pay | 14.35 % (no cap) | `ssf_employer_rate` |
 | Solidarity Fund | Employee | Gross pay | 1 % | `solidarity_fund_rate` |
 | PIT | Employee | Annual taxable (gross − SSF emp − Solidarity) | 5 % on first LYD 12,000/year; 10 % above | `pit_bands` |
-| Jehad Tax | Employee | Gross pay | Tiered: < LYD 50 → 1 %; LYD 50–100 → 2 %; > LYD 100 → 3 % (hardcoded) | — (not read from settings) |
 
 ## Settings
 
@@ -26,7 +27,6 @@ Libya uses the Libyan Dinar (LYD). The calculator covers five statutory deductio
 | SSF Employee Rate | `ssf_employee_rate` | Percent | 5.125 | Employee SSF rate (PwC 2026) |
 | SSF Employer Rate | `ssf_employer_rate` | Percent | 14.35 | Employer SSF rate (PwC 2026) |
 | SSF Ceiling (LYD) | `ssf_ceiling` | Currency | 0 | Monthly gross cap for SSF (0 = uncapped) |
-| Jehad Tax Rate | `jehad_tax_rate` | Percent | 4 | Field exists but **not read** by the calculator — see edge case |
 | Solidarity Fund Rate | `solidarity_fund_rate` | Percent | 1 | Solidarity Fund employee levy rate; read by calculator |
 | Tax-Free Threshold (LYD) | `tax_free_threshold` | Currency | 0 | Annual PIT-free threshold |
 | Libya Tax Bands | `pit_bands` | Table → Libya PIT Band | (see below) | Progressive PIT brackets (annual LYD) |
@@ -47,8 +47,6 @@ Libya uses the Libyan Dinar (LYD). The calculator covers five statutory deductio
 3. **Apply PIT**: reads from `pit_bands` table if populated; falls back to hardcoded brackets (`12,000 × 5 % + (annual − 12,000) × 10 %`).
 4. Return `tax_annual ÷ 12`.
 
-**Jehad Tax** (`_compute_jehad`): tiered on **monthly gross** — < LYD 50 → 1 %; LYD 50–100 → 2 %; > LYD 100 → 3 %. For any realistic monthly salary (> LYD 100), the effective rate is 3 % of gross.
-
 ## Worked examples
 
 Settings: `ssf_employee_rate = 5.125 %`, `ssf_employer_rate = 14.35 %`, `solidarity_fund_rate = 1 %`, PIT bands as above. No salary slips exist; figures from manual calculation.
@@ -62,7 +60,6 @@ Settings: `ssf_employee_rate = 5.125 %`, `ssf_employer_rate = 14.35 %`, `solidar
 | Solidarity Fund | 1,000 × 1 % | 10.00 |
 | taxable | 1,000 − 51.25 − 10 | 938.75 |
 | PIT annual | 938.75 × 12 = 11,265 ≤ 12,000 → 11,265 × 5 % = 563.25 ÷ 12 | **46.94** |
-| Jehad Tax | 1,000 > 100 → 1,000 × 3 % | **30.00** |
 
 ### Example 2 — LYD 3,000 gross
 
@@ -73,7 +70,6 @@ Settings: `ssf_employee_rate = 5.125 %`, `ssf_employer_rate = 14.35 %`, `solidar
 | Solidarity Fund | 3,000 × 1 % | 30.00 |
 | taxable | 2,816.25 |
 | PIT annual | 2,816.25 × 12 = 33,795; PIT = 12,000 × 5 % + (33,795 − 12,000) × 10 % = 600 + 2,179.5 = 2,779.5 ÷ 12 | **231.63** |
-| Jehad Tax | 3,000 × 3 % | **90.00** |
 
 ### Example 3 — LYD 6,000 gross
 
@@ -84,7 +80,6 @@ Settings: `ssf_employee_rate = 5.125 %`, `ssf_employer_rate = 14.35 %`, `solidar
 | Solidarity Fund | 6,000 × 1 % | 60.00 |
 | taxable | 5,632.50 |
 | PIT annual | 67,590; PIT = 600 + (67,590 − 12,000) × 10 % = 600 + 5,559 = 6,159 ÷ 12 | **513.25** |
-| Jehad Tax | 6,000 × 3 % | **180.00** |
 
 ## Salary structure and components created by setup
 
@@ -99,7 +94,6 @@ Settings: `ssf_employee_rate = 5.125 %`, `ssf_employer_rate = 14.35 %`, `solidar
 | SSF Employee | SSFe | Deduction | Yes | No |
 | SSF Employer | SSFr | Employer Contribution | No | No |
 | Solidarity Fund | SOL | Deduction | No | No |
-| Jehad Tax | JHD | Deduction | No | No |
 
 ## Reports
 
@@ -108,9 +102,9 @@ Settings: `ssf_employee_rate = 5.125 %`, `ssf_employer_rate = 14.35 %`, `solidar
 
 ## Edge cases and known limitations
 
-1. **`jehad_tax_rate` field is unused** — The DocType has a `jehad_tax_rate` field (default 4 %), but `calculators/libya.py` uses a hardcoded tiered function (`_compute_jehad`, lines 108–116). Changing `jehad_tax_rate` in the UI has no effect on calculations.
+1. **Jehad Tax abolished** — Effective 14 July 2025, the Jehad Tax was cancelled by Libyan authorities (EY Tax News Update 2025-1651; Orbitax). The `_compute_jehad` method and all Jehad Tax results have been removed from the calculator. The `jehad_tax_rate` DocType field has been removed. For salary slips processed before that date, historical computed amounts on submitted slips remain in the database and are not altered.
 
-2. **Jehad Tax at realistic salaries is always 3 %** — The tiered thresholds (LYD 50, LYD 100) are trivially small; any monthly salary above LYD 100 (i.e., virtually all formal-sector salaries) falls in the 3 % band.
+2. **SSF 5.125 % / 14.35 % and Solidarity 1 % are verified** — PwC Worldwide Tax Summaries Libya (May 2026 edition) confirms these rates. No change required.
 
 3. **No Libya employees on site** — No salary slips exist. All figures are from manual calculation.
 

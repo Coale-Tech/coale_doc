@@ -12,7 +12,7 @@ The registry key is `Central African Republic` (`engine/registry.py:43`) and the
 | Component (as emitted) | Who pays | Basis | Rate / cap as coded | Settings field |
 |---|---|---|---|---|
 | CNSS Employee | Employee | min(gross, `cnss_ceiling` or `minimum_wage` × 8) | `cnss_employee_rate` or 3% | `cnss_employee_rate`, `cnss_ceiling`, `minimum_wage` |
-| CNSS Employer | Employer | min(gross, `cnss_ceiling` or `minimum_wage` × 8) | `cnss_employer_rate` or 14% | `cnss_employer_rate`, `cnss_ceiling`, `minimum_wage` |
+| CNSS Employer | Employer | min(gross, `cnss_ceiling` or `minimum_wage` × 8) | `cnss_employer_rate` or 19% (12% family + 3% risks + 4% pension) | `cnss_employer_rate`, `cnss_ceiling`, `minimum_wage` |
 | PIT | Employee | (gross − CNSS Employee) × 12 | `pit_bands` rows if populated; hardcoded annual brackets 10%/20%/30% above 600,000 | `pit_bands` |
 
 With the live `cnss_ceiling` of 600,000, CNSS contributions cap at 600,000 a month.
@@ -31,8 +31,8 @@ The form's Currency fields show the site default currency symbol (`Sh`), but the
 | Enabled | `enabled` | Check | 1 | 1 | No code reads this field. The switch that takes effect is **Payroll Africa Settings > Enable Central African Republic** (`enable_central_african_republic`). |
 | **CNSS** section | | | | | |
 | CNSS Employee Rate | `cnss_employee_rate` | Percent | 3 | 3 | — |
-| CNSS Employer Rate | `cnss_employer_rate` | Percent | 14 | 19 | — |
-| CNSS Ceiling (XAF) | `cnss_ceiling` | Currency | 0 | 600,000 | Read when non-zero; then used as the CNSS contribution ceiling. Falls back to `minimum_wage` × 8 when zero or empty. |
+| CNSS Employer Rate | `cnss_employer_rate` | Percent | 19 | 19 | 12% family + 3% occupational risks + 4% old-age pension (Sage 2025 / Africa HR). |
+| CNSS Ceiling (XAF) | `cnss_ceiling` | Currency | 600,000 | 600,000 | Legal fixed ceiling (XAF/month). Falls back to `minimum_wage` × 8 when zero or empty. |
 | Monthly Minimum Wage (XAF) | `minimum_wage` | Currency | 50000 | 50,000 | Ceiling = this × 8. |
 | **PIT** section | | | | | |
 | Tax-Free Threshold (XAF) | `pit_threshold` | Currency | 0 | 0 | Not read by the calculator. |
@@ -54,9 +54,9 @@ These are annual amounts. They match the brackets hardcoded in the calculator. W
 
 `compute()` (`calculators/central_african_republic.py:12-28`):
 
-1. Ceiling: `cnss_ceiling` when non-zero (live: 600,000); otherwise (`minimum_wage` or 50,000) × 8 (lines 14-21).
+1. Ceiling: `cnss_ceiling` when non-zero (default and live: 600,000); otherwise (`minimum_wage` or 50,000) × 8.
 2. Base = min(gross, ceiling).
-3. CNSS Employee = base × (`cnss_employee_rate` or 3)/100; CNSS Employer = base × (`cnss_employer_rate` or 14)/100 (lines 22-25).
+3. CNSS Employee = base × (`cnss_employee_rate` or 3)/100; CNSS Employer = base × (`cnss_employer_rate` or 19)/100.
 4. Taxable = max(gross − CNSS Employee, 0).
 
 `_compute_pit(taxable)` (lines 30-50):
@@ -101,7 +101,8 @@ Build a CAR salary structure manually; see [Salary components and structures](..
 ## Edge cases and known limitations
 
 1. **`pit_threshold` is not read.** Setting `pit_threshold` has no effect; PIT is zero when annual taxable ≤ 600,000 (hardcoded in `_compute_pit`).
-2. **Employer rate default mismatch.** The DocType JSON default is 14%, but setup seeds 19% and the code fallback is 14%. On this site the live value is 19% (seeded by setup).
+
+> **Unverified:** ACFPE professional training contribution (employer 2%) and CDS social dialogue contribution (employer 10%) have been cited by a single source. These are not modelled. An administrator should verify the current statutory basis before applying them.
 
 ## Related pages
 
