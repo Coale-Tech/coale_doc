@@ -94,5 +94,5 @@ If it shows `inactive`, start it with `bench start` (development) or ensure the 
 
 All scheduler errors land in **Desk → Error Log**. Filter `Method` = `POS Task Error` to isolate Coale POS scheduler failures from other framework errors.
 
-![Error Log filtered to POS Task Error](../images/administration-troubleshooting-01-error-log.png)
-*Error Log list showing POS Task Error entries.*
+![Error Log list filtered on Method containing POS](../images/administration-troubleshooting-01-error-log.png)
+*Error Log list filtered on Method containing `POS`. Scheduler failures appear here as `POS Task Error` entries.*

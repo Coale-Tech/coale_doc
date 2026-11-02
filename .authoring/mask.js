@@ -6,7 +6,7 @@
 // same-origin iframes (print previews), then keeps a MutationObserver running so Vue re-renders stay masked.
 // Always call `await page.evaluate(() => window.__mask())` just before each screenshot.
 (() => {
-  const MAP = [[/Upande Limited/gi, "CoaleTech"], [/UPANDE LIMITED/g, "COALETECH"], [/ - VEL\b/g, " - CT"], [/\b[AP]\d{9}[A-Z]\b/g, "P000000000A"]];
+  const MAP = [[/Upande Limited/gi, "CoaleTech"], [/UPANDE LIMITED/g, "COALETECH"], [/ - VEL\b/g, " - CT"], [/\b[AP]\d{9}[A-Z]\b/g, "P000000000A"], [/mathias@abc\.com/gi, "cashier@example.com"], [/sajmustafa@hotmail\.com/gi, "admin@example.com"]];
   const fix = (s) => MAP.reduce((a, [r, t]) => a.replace(r, t), s);
   const ATTRS = ["title", "alt", "aria-label", "data-value", "placeholder"];
   const run = (doc) => {

@@ -15,7 +15,10 @@ Fields are inserted after `stock_uom` in a dedicated **Coale POS** section.
 | Secondary Barcode | `custom_barcode_2` | Data | — | Alternative barcode for the same item (e.g. a case barcode vs. unit barcode). Also validated for uniqueness. |
 | POS Display Image | `custom_pos_item_image` | Attach Image | — | Image shown in the POS product grid. Displayed as a thumbnail on item cards. Falls back to the standard Item `image` field if blank. |
 
-![Item form showing Coale POS section with barcode and image fields](../images/custom-fields-01-item-form.png)
+![Custom Field list filtered to DocType Item and module Coale POS](../images/custom-fields-01-item-form.png)
+*Custom Field list showing the Coale POS fields on Item.*
+
+> **Note:** When the Kenya eTIMS Compliance app is installed, it owns `custom_barcode` (label **Barcode**, inside the eTIMS Information tab, shown only when **Update Item To eTIMS** is ticked). The list above therefore shows only the fields Coale POS itself creates: `coale_pos_section`, `custom_barcode_2` and `custom_pos_item_image`. The **Coale POS** section on the Item form stays empty and hidden on such sites.
 
 ## POS Profile
 
