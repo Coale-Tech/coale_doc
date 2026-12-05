@@ -1,6 +1,6 @@
 // Screenshot helper (Playwright, headless Chromium). Usage in a node script run with `node x.mjs`:
 //   import { open, shot, elShot } from "/Users/mac/ERPNext/coale_docs/.authoring/capture.mjs";
-//   const [b, p] = await open("http://127.0.0.1:8044", "docs-bot1@coale.tech", 1440, 900);   // logs in with /tmp/docsbot.pw
+//   const [b, p] = await open("http://127.0.0.1:8044", "docs@coale.tech", 1440, 900);   // logs in with /tmp/docsbot.pw
 //   await p.goto(BASE + "/desk/<slug>", { waitUntil: "load" }); await p.waitForSelector(".layout-main-section");
 //   await shot(p, "/Users/mac/ERPNext/coale_docs/<app>/images/<name>.png");            // whole viewport (or {fullPage:true})
 //   await elShot(p, ".layout-main-section", "/.../<name>.png");                          // one element

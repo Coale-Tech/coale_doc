@@ -5,7 +5,7 @@ order: 30
 
 This page lists every HTTP method the app exposes and every call the traveller portal (`/journeyguard`) makes. All methods are called as `POST /api/method/<dotted path>` with a session cookie and the `X-Frappe-CSRF-Token` header (the portal page injects `window.csrf_token` from `www/journeyguard.py`), except the webhook, which is `allow_guest` and signature-protected. Errors come back in Frappe's standard envelope (`exc_type`, `_server_messages` or `exception`); the exception class decides the HTTP status (`ValidationError` 417, `PermissionError` 403, `AuthenticationError` 401, anything else 500).
 
-Verification in this page: every "live" statement was reproduced on the sandbox by calling the function as `docs-bot1@coale.tech` (roles: Journey HR Manager, Security Officer, TRM Manager, Journey Manager, Journey Executive, Journey Security Officer) or as Administrator. Nothing that sends mail, SMS or push was triggered.
+Verification in this page: every "live" statement was reproduced on the sandbox by calling the function as `docs@coale.tech` (roles: Journey HR Manager, Security Officer, TRM Manager, Journey Manager, Journey Executive, Journey Security Officer) or as Administrator. Nothing that sends mail, SMS or push was triggered.
 
 ![Portal: My Journeys](../images/portal-desktop-01-journeys.png)
 
@@ -178,7 +178,7 @@ Inbound provider webhook, `allow_guest=True`. Full description, header and body 
 
 ## Portal data calls (Frappe's generic API)
 
-These are the calls the Vue pages make to `frappe.client.*`; they respect normal DocType permissions. Verified on the sandbox with `docs-bot1@coale.tech`, which holds the desk roles but not the **Traveler** role:
+These are the calls the Vue pages make to `frappe.client.*`; they respect normal DocType permissions. Verified on the sandbox with `docs@coale.tech`, which holds the desk roles but not the **Traveler** role:
 
 | Page | Request | Result on the sandbox |
 |---|---|---|

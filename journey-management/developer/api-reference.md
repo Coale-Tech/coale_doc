@@ -109,7 +109,7 @@ Returns the keys `journey_plan`, `title`, `journey_status`, `last_known_location
 - `recent_checkins`: up to 20 Info **Comments** on the journey, newest first, each `{content, creation}`. Despite the name these are **all** Info comments, so they include geofence breach comments, threat alert comments and the "ending soon" reminder, not only check-ins.
 - `active_alerts`: up to 10 **Error Log** rows whose `method` field matches `LIKE '%<escaped journey name>%'`. The filter is built with `frappe.db.escape`, which adds its own quotes, so the pattern contains literal quote characters, and geofence Error Log rows store the zone name in `method`, not the journey name. On the sandbox this returns no rows for a journey that has geofence breaches. The TRM Command Center depends on this list.
 
-Known failure: for non-administrators the call raises `AttributeError: module 'frappe' has no attribute 'has_role'` (reproduced as `docs-bot1`); the TRM Command Center alert panel and the portal Journey Detail page depend on it.
+Known failure: for non-administrators the call raises `AttributeError: module 'frappe' has no attribute 'has_role'` (reproduced as `docs@coale.tech`); the TRM Command Center alert panel and the portal Journey Detail page depend on it.
 
 ## sos_alert
 
@@ -147,7 +147,7 @@ The email loop addresses users through `Has Role` rows with the role name `Secur
 | `risk_distribution` | list of `{rating, count}` over submitted journeys grouped by `overall_risk_rating` |
 | `monthly_incidents` | list of `{month: "YYYY-MM", count}` for submitted Incident Reports dated in the last 6 months |
 
-Sandbox output (as `docs-bot1`): `active_journeys` 2, `high_risk_journeys` 1, `open_incidents` 0, `risk_assessment_rate` 178.9, `briefing_ack_rate` 55.1. The rate over 100 comes from there being more submitted Risk Assessments than submitted journeys.
+Sandbox output (as `docs@coale.tech`): `active_journeys` 2, `high_risk_journeys` 1, `open_incidents` 0, `risk_assessment_rate` 178.9, `briefing_ack_rate` 55.1. The rate over 100 comes from there being more submitted Risk Assessments than submitted journeys.
 
 ## register_device_token
 

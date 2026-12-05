@@ -33,7 +33,7 @@ Every item you sell or move in stock must be registered with KRA before eTIMS ac
 
 5. The `before_save` hook `item.autofill_tims_info` fills the eTIMS fields and registers the item. If your login is not a branch user, the save stops:
 
-   ![Error dialog: Creator 'docs-bot@coale.tech' is not a registered eTIMS Branch User](../images/item-registration-04-branch-user-error.png)
+   ![Error dialog: Creator 'docs@coale.tech' is not a registered eTIMS Branch User](../images/item-registration-04-branch-user-error.png)
 
    The full validation (`validate_item_for_etims`) reports every problem at once:
 
