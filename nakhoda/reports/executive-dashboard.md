@@ -5,6 +5,8 @@ order: 20
 
 The Executive dashboard (**Overview** in the sidebar, route `/nakhoda/executive-dashboard`) gives a leader one screen for the whole company: headline figures, a health score, and the handful of metrics that are off target. It reads from the other dashboards' data, so every number can be traced to one of the pages in this section.
 
+![Executive dashboard with health score, headline metrics and monthly revenue](../images/executive-dashboard-01-overview.png)
+
 ## Who uses it
 
 Owners, finance directors and department heads. Access follows the departments you can read (below), so a sales manager sees the sales and customer sections and not payroll.

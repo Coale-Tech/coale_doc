@@ -5,6 +5,8 @@ order: 30
 
 This dashboard (**Revenue & Customers**, route `/nakhoda/revenue-customers-intelligence`) joins what used to be separate Sales, Customer Intelligence and Customer 360 pages. The old addresses `/customer-intelligence`, `/customer-360` and `/sales-intelligence` redirect here. It answers: how much did we sell, at what margin, who buys, who is about to stop, and what should the sales team do next.
 
+![Revenue and Customers dashboard with net sales, gross margin, days sales outstanding and net sales by month](../images/revenue-and-customers-01-overview.png)
+
 ## Who uses it
 
 Sales managers, credit controllers and account managers.

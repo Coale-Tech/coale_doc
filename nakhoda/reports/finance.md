@@ -5,6 +5,8 @@ order: 40
 
 The Finance dashboard (route `/nakhoda/financial-intelligence`) reads your General Ledger, Payment Ledger and Asset register to show where the money is, how long customers and suppliers take to pay, and where cash is heading. It also absorbs the former Strategic Finance and Budget Variance pages: `/strategic-finance-intelligence` and `/budget-variance-intelligence` redirect here.
 
+![Finance dashboard with net profit, revenue, liquid cash, receivables, payables and net profit by month](../images/finance-01-overview.png)
+
 ## Who uses it
 
 Finance directors, accountants and credit controllers.

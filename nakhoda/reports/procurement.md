@@ -5,6 +5,8 @@ order: 60
 
 The Procurement dashboard (route `/nakhoda/procurement-intelligence`) shows what you buy, from whom, how reliably they deliver, and where your supply base is exposed. It reads Purchase Invoices, Purchase Orders, Purchase Receipts and Stock Ledger Entries.
 
+![Procurement dashboard with spend, active suppliers, on-time delivery and monthly spend](../images/procurement-01-overview.png)
+
 ## Who uses it
 
 Procurement managers, buyers and finance staff who approve supplier payments.
