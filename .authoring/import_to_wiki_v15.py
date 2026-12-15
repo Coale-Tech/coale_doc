@@ -26,10 +26,14 @@ LINK = re.compile(r"(!?\[[^\]]*\]\()\s*(<[^>]+>|[^)\s]+)((?:\s+[^)]*)?\))")
 def run(root, apps=None):
 	root = Path(root)
 	# Wiki queues a search-index rebuild on every page save; do it once at the end.
-	import wiki.wiki.doctype.wiki_page.wiki_page as wp
+	import importlib
 
-	rebuild = wp.build_index_in_background
-	wp.build_index_in_background = lambda: None
+	saved = []
+	for name in ("wiki_page", "search"):
+		mod = importlib.import_module(f"wiki.wiki.doctype.wiki_page.{name}")
+		if hasattr(mod, "build_index_in_background"):
+			saved.append((mod, mod.build_index_in_background))
+			mod.build_index_in_background = lambda: None
 	try:
 		app_dirs = sorted(d for d in root.iterdir() if d.is_dir() and not d.name.startswith(".") and (d / "README.md").exists())
 		if apps:
@@ -52,8 +56,10 @@ def run(root, apps=None):
 			_upsert_space(None, {"README.md": pages["README.md"]})
 		frappe.db.commit()
 	finally:
-		wp.build_index_in_background = rebuild
-	rebuild()
+		for mod, fn in saved:
+			mod.build_index_in_background = fn
+	if saved:
+		saved[-1][1]()
 	print(f"Imported {len(pages)} pages, {len(images)} images.")
 
 
