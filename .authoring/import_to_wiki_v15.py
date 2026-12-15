@@ -30,7 +30,10 @@ def run(root, apps=None):
 
 	saved = []
 	for name in ("wiki_page", "search"):
-		mod = importlib.import_module(f"wiki.wiki.doctype.wiki_page.{name}")
+		try:
+			mod = importlib.import_module(f"wiki.wiki.doctype.wiki_page.{name}")
+		except ImportError:
+			continue
 		if hasattr(mod, "build_index_in_background"):
 			saved.append((mod, mod.build_index_in_background))
 			mod.build_index_in_background = lambda: None
